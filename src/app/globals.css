@@ -1,0 +1,238 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --deep-teal: #0C2E2A;
+  --teal-night: #123B34;
+  --teal-shadow: #144D43;
+  --teal-deep: #1E6C5D;
+  --teal: #2E8C77;
+  --mint: #7BD5C2;
+  --mint-light: #9FE7D6;
+  --mint-pale: #BDF0E3;
+  --near-white: #D8F8ED;
+  --paper: #F4FBF9;
+  --mist: #DFEFEA;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-inter), var(--font-ibm-arabic), system-ui, -apple-system, sans-serif;
+  background-color: var(--paper);
+  color: var(--deep-teal);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+.serif-brand {
+  font-family: var(--font-jakarta), var(--font-inter), var(--font-ibm-arabic), sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.hairline-teal {
+  border-color: rgba(46, 140, 119, 0.35);
+}
+
+.hairline-top {
+  border-top: 1px solid rgba(46, 140, 119, 0.3);
+}
+
+.hairline-bottom {
+  border-bottom: 1px solid rgba(46, 140, 119, 0.3);
+}
+
+/* Luxury Dark Teal Architectural Surface */
+.surface-dark {
+  background-color: var(--deep-teal);
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(30, 108, 93, 0.28) 0%, transparent 55%),
+    radial-gradient(circle at 12% 85%, rgba(20, 77, 67, 0.35) 0%, transparent 50%);
+  color: var(--paper);
+}
+
+.surface-night {
+  background-color: var(--teal-night);
+  color: var(--paper);
+}
+
+.surface-mist {
+  background-color: var(--mist);
+  color: var(--deep-teal);
+}
+
+.surface-paper {
+  background-color: var(--paper);
+  color: var(--deep-teal);
+}
+
+/* Brand Buttons — Exclusively from the 11-shade palette */
+.btn-mint {
+  background-color: var(--mint);
+  color: var(--deep-teal);
+  font-weight: 700;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-mint:hover {
+  background-color: var(--mint-light);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -6px rgba(123, 213, 194, 0.35);
+}
+
+.btn-deep-teal {
+  background-color: var(--deep-teal);
+  color: var(--paper);
+  font-weight: 700;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-deep-teal:hover {
+  background-color: var(--teal-shadow);
+  transform: translateY(-1px);
+}
+
+.btn-outline-mint {
+  border: 1px solid rgba(123, 213, 194, 0.45);
+  color: var(--paper);
+  background-color: rgba(18, 59, 52, 0.5);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-outline-mint:hover {
+  border-color: var(--mint);
+  background-color: var(--teal-shadow);
+}
+
+.btn-outline-teal {
+  border: 1px solid var(--teal);
+  color: var(--deep-teal);
+  background-color: transparent;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-outline-teal:hover {
+  background-color: var(--deep-teal);
+  color: var(--paper);
+}
+
+/* Custom Range Sliders in Brand Mint & Teal */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  background: rgba(46, 140, 119, 0.3);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  background: rgba(46, 140, 119, 0.3);
+  border-radius: 999px;
+}
+
+input[type="range"]::-moz-range-track {
+  height: 8px;
+  background: rgba(46, 140, 119, 0.3);
+  border-radius: 999px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--deep-teal);
+  border: 3px solid var(--mint);
+  box-shadow: 0 2px 8px rgba(12, 46, 42, 0.3);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--deep-teal);
+  border: 3px solid var(--mint);
+  box-shadow: 0 2px 8px rgba(12, 46, 42, 0.3);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+/* Marquee Animation */
+@keyframes marqueeScroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marqueeScrollRtl {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 38s linear infinite;
+}
+
+html[dir="rtl"] .marquee-track {
+  animation-name: marqueeScrollRtl;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Seal Slow Rotation */
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spin-slow {
+  animation: slowSpin 36s linear infinite;
+}
+
+/* Smooth Page Fade */
+.fade-enter {
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+html[lang="ar"] body {
+  font-family: var(--font-ibm-arabic), var(--font-inter), system-ui, sans-serif;
+}
+
+html[lang="ar"] .serif-brand {
+  font-family: var(--font-ibm-arabic), var(--font-jakarta), sans-serif;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+/* Custom Scrollbar in Deep Teal & Mist */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--mist); }
+::-webkit-scrollbar-thumb { background: var(--teal-shadow); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--deep-teal); }

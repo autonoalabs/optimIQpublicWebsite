@@ -1,0 +1,401 @@
+'use client';
+
+import React, { useCallback, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { Loader2 } from 'lucide-react';
+import { FilmPlayer } from './FilmPlayer';
+import { FirmCalculator } from './Calculators';
+import { useLanguage } from '@/context/LanguageContext';
+
+const FIRM_SLIDES = {
+  en: [
+    {
+      eyebrow: 'FOR CONSULTING FIRMS · THE CHALLENGE',
+      headline: 'Lost the Bid to a Bigger Name?',
+      sub: 'Clients often pick the logo before comparing delivery.',
+      ctaText: 'See How to Change That',
+      action: 'next' as const,
+      boxTitle: 'COMPETE ON VERIFIED PROOF',
+      boxBody: 'Stop losing mandates to global logos when your practitioners have stronger hands-on delivery records.',
+    },
+    {
+      eyebrow: 'FOR CONSULTING FIRMS · THE PIPELINE',
+      headline: 'More of the Right Clients and Projects.',
+      sub: 'We bring you projects that fit your strengths.',
+      ctaText: 'Register Your Firm',
+      action: 'form' as const,
+      boxTitle: 'QUALIFIED MANDATE FLOW',
+      boxBody: "Receive pre-scoped client opportunities matched to your boutique firm's exact sector and domain strengths.",
+    },
+    {
+      eyebrow: 'FOR CONSULTING FIRMS · THE SCALE',
+      headline: 'Team Full? Say Yes Anyway.',
+      sub: 'Add verified experts when you need them. No fixed cost.',
+      ctaText: "See What You're Missing",
+      action: 'calc' as const,
+      boxTitle: 'ANNUAL WIN-BACK POTENTIAL',
+      boxBody: '$700K – $1M with $0 extra permanent salary cost.',
+    },
+  ],
+  ar: [
+    {
+      eyebrow: 'لشركات الاستشارات · التحدي',
+      headline: 'هل خسرت المناقصة لصالح اسم أكبر؟',
+      sub: 'كثيراً ما يختار العملاء الشعار الشهير قبل مقارنة جودة التنفيذ.',
+      ctaText: 'اكتشف كيف تغيّر ذلك',
+      action: 'next' as const,
+      boxTitle: 'نافس بالإنجاز الموثّق',
+      boxBody: 'توقف عن خسارة العقود لصالح الشعارات الكبرى بينما يمتلك فريقك سجل تنفيذ ميداني أقوى.',
+    },
+    {
+      eyebrow: 'لشركات الاستشارات · الفرص المتوافقة',
+      headline: 'المزيد من العملاء والمشاريع المناسبة.',
+      sub: 'نوصلك بالمشاريع التي تتوافق مع نقاط قوتك وتخصصك.',
+      ctaText: 'سجّل شركتك الآن',
+      action: 'form' as const,
+      boxTitle: 'تدفق مشاريع مؤهلة',
+      boxBody: 'احصل على فرص مشاريع محددة النطاق تتطابق تماماً مع خبرات شركتك القطاعية والمهنية.',
+    },
+    {
+      eyebrow: 'لشركات الاستشارات · التوسع المرن',
+      headline: 'فريقك ممتلئ؟ قل نعم رغم ذلك.',
+      sub: 'أضف خبراء موثّقين متى احتجت إليهم، دون أي تكاليف رواتب ثابتة.',
+      ctaText: 'احسب قيمة الفرص الفائتة',
+      action: 'calc' as const,
+      boxTitle: 'إمكانية استعادة الأعمال سنوياً',
+      boxBody: '$700K – $1M مع $0 تكلفة رواتب دائمة إضافية.',
+    },
+  ],
+};
+
+export function FirmsClient() {
+  const { lang, isAr } = useLanguage();
+  const router = useRouter();
+  const [slideIdx, setSlideIdx] = useState(0);
+
+  const [winBack, setWinBack] = useState('$700K – $1M');
+  const handleCalcChange = useCallback((data: { winBack: string }) => {
+    setWinBack(data.winBack);
+  }, []);
+
+  const [firmName, setFirmName] = useState('');
+  const [contactNameTitle, setContactNameTitle] = useState('');
+  const [workEmail, setWorkEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [needType, setNeedType] = useState('Both');
+  const [primaryDomain, setPrimaryDomain] = useState('Strategy & Growth');
+  const [firmSize, setFirmSize] = useState('11–50 practitioners');
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+
+  const slide = FIRM_SLIDES[lang][slideIdx];
+
+  const handleSlideCta = () => {
+    if (slide.action === 'next') setSlideIdx(1);
+    else if (slide.action === 'form') {
+      document.getElementById('firm-req-form')?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      document.getElementById('firm-calc-sec')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg('');
+    if (!firmName.trim() || !contactNameTitle.trim() || !workEmail.trim() || !phone.trim()) {
+      setErrorMsg(
+        isAr ? 'يرجى تعبئة جميع الحقول المطلوبة (*).' : 'Please complete all required fields (*).'
+      );
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/submissions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          kind: 'firm',
+          firmName,
+          contactNameTitle,
+          workEmail,
+          phone,
+          needType,
+          primaryDomain,
+          firmSize,
+          estimatedWinback: winBack,
+          language: lang,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setErrorMsg(data.error || 'Unable to submit right now.');
+        setSubmitting(false);
+        return;
+      }
+      router.push('/thank-you?type=firm');
+    } catch {
+      setErrorMsg('Network error while submitting. Please try again.');
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="fade-enter">
+      {/* HERO */}
+      <section className="surface-dark py-16 lg:py-20 hairline-bottom">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#7BD5C2]">
+                {slide.eyebrow}
+              </div>
+              <h1 className="serif-brand text-4xl sm:text-5xl font-bold text-[#F4FBF9]">
+                {slide.headline}
+              </h1>
+              <p className="text-base sm:text-lg text-[#DFEFEA] max-w-xl">{slide.sub}</p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <button type="button" onClick={handleSlideCta} className="btn-mint px-7 py-3.5 rounded-xl text-sm">
+                  {slide.ctaText}
+                </button>
+                <a href="#firm-calc-sec" className="btn-outline-mint px-6 py-3.5 rounded-xl text-sm">
+                  {isAr ? 'حاسبة نمو الشركات' : 'Firm Win-Back Calculator'}
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 bg-[#123B34] border border-[#2E8C77] rounded-3xl p-7 space-y-4">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#7BD5C2]">
+                {slide.boxTitle}
+              </div>
+              <p className="text-sm text-[#F4FBF9] leading-relaxed">{slide.boxBody}</p>
+              <div className="flex gap-2 pt-2">
+                {[0, 1, 2].map((idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setSlideIdx(idx)}
+                    className={
+                      slideIdx === idx
+                        ? 'px-4 py-2 rounded-xl text-xs font-bold bg-[#7BD5C2] text-[#0C2E2A]'
+                        : 'px-4 py-2 rounded-xl text-xs font-semibold bg-[#0C2E2A] text-[#DFEFEA] border border-[#2E8C77]/50'
+                    }
+                  >
+                    0{idx + 1}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FILM 4 */}
+      <section className="py-16 surface-paper hairline-bottom">
+        <div className="max-w-5xl mx-auto px-4 space-y-6">
+          <div className="text-center space-y-2">
+            <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#2E8C77]">
+              {isAr ? 'فيلم شركات الاستشارات' : 'PARTNER FIRM FILM'}
+            </div>
+            <h2 className="serif-brand text-3xl font-bold text-[#0C2E2A]">
+              {isAr ? 'انمُ أكثر دون توظيف المزيد' : 'Grow Bigger Without Hiring More'}
+            </h2>
+          </div>
+          <FilmPlayer
+            filmNumber={4}
+            titleEn="FILM 04 · FOR CONSULTING FIRMS"
+            titleAr="فيلم 04 · لشركات الاستشارات"
+            duration="1:00"
+          />
+        </div>
+      </section>
+
+      {/* CALCULATOR */}
+      <section id="firm-calc-sec" className="py-20 surface-mist hairline-bottom scroll-mt-24">
+        <div className="max-w-6xl mx-auto px-4 space-y-8">
+          <div className="max-w-2xl space-y-2">
+            <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#1E6C5D]">
+              {isAr ? 'حاسبة استعادة الإيرادات' : 'FIRM WIN-BACK CALCULATOR'}
+            </div>
+            <h2 className="serif-brand text-3xl sm:text-4xl font-bold text-[#0C2E2A]">
+              {isAr ? 'كم من العمل فات شركتك العام الماضي؟' : 'See What Your Firm Could Win Back'}
+            </h2>
+          </div>
+          <FirmCalculator onChange={handleCalcChange} />
+        </div>
+      </section>
+
+      {/* FIRM REGISTRATION FORM */}
+      <section id="firm-req-form" className="py-20 surface-paper scroll-mt-24">
+        <div className="max-w-4xl mx-auto px-4">
+          <div className="bg-[#DFEFEA]/40 rounded-3xl p-8 sm:p-10 border border-[#2E8C77]/40 shadow-lg">
+            <h2 className="serif-brand text-3xl font-bold text-[#0C2E2A]">
+              {isAr ? 'سجّل شركتك الاستشارية' : 'Register Your Firm'}
+            </h2>
+            <p className="text-sm text-[#144D43] mt-1 mb-6">
+              {isAr ? 'يستغرق دقيقة واحدة تقريباً.' : 'About a minute.'}
+            </p>
+
+            <div className="mb-6 p-4 rounded-xl bg-[#0C2E2A] text-[#F4FBF9] text-xs flex flex-wrap justify-between items-center gap-2">
+              <span>
+                <strong className="text-[#7BD5C2]">
+                  {isAr ? 'تقدير استعادة الإيرادات:' : 'Firm Win-Back Estimate:'}
+                </strong>{' '}
+                <span className="font-bold text-[#7BD5C2]">{winBack}</span>{' '}
+                {isAr ? 'إمكانية سنوية' : 'annual potential'}
+              </span>
+              <span className="text-[#7BD5C2] font-bold">✓ {isAr ? 'مرفق' : 'Attached'}</span>
+            </div>
+
+            {errorMsg && (
+              <div className="mb-4 p-3.5 rounded-xl bg-red-50 border border-red-300 text-red-900 text-xs font-semibold">
+                {errorMsg}
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="firm-name" className="block text-xs font-bold uppercase text-[#0C2E2A] mb-1">
+                    {isAr ? 'اسم الشركة *' : 'Firm name *'}
+                  </label>
+                  <input
+                    id="firm-name"
+                    type="text"
+                    required
+                    value={firmName}
+                    onChange={(e) => setFirmName(e.target.value)}
+                    placeholder="Your consulting firm"
+                    className="w-full px-4 py-3 rounded-xl border border-[#2E8C77]/50 bg-[#F4FBF9] text-sm"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="firm-contact-title" className="block text-xs font-bold uppercase text-[#0C2E2A] mb-1">
+                    {isAr ? 'اسمك والمسمى الوظيفي *' : 'Your name & title *'}
+                  </label>
+                  <input
+                    id="firm-contact-title"
+                    type="text"
+                    required
+                    value={contactNameTitle}
+                    onChange={(e) => setContactNameTitle(e.target.value)}
+                    placeholder="Managing Partner / Director"
+                    className="w-full px-4 py-3 rounded-xl border border-[#2E8C77]/50 bg-[#F4FBF9] text-sm"
+                  />
+                </div>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="firm-work-email" className="block text-xs font-bold uppercase text-[#0C2E2A] mb-1">
+                    {isAr ? 'البريد الإلكتروني للعمل *' : 'Work email *'}
+                  </label>
+                  <input
+                    id="firm-work-email"
+                    type="email"
+                    required
+                    value={workEmail}
+                    onChange={(e) => setWorkEmail(e.target.value)}
+                    placeholder="partner@firm.com"
+                    className="w-full px-4 py-3 rounded-xl border border-[#2E8C77]/50 bg-[#F4FBF9] text-sm"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="firm-phone" className="block text-xs font-bold uppercase text-[#0C2E2A] mb-1">
+                    {isAr ? 'رقم الهاتف / واتساب *' : 'Phone / WhatsApp *'}
+                  </label>
+                  <input
+                    id="firm-phone"
+                    type="tel"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+971 / +966 / +91 ..."
+                    className="w-full px-4 py-3 rounded-xl border border-[#2E8C77]/50 bg-[#F4FBF9] text-sm"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <span className="block text-xs font-bold uppercase text-[#0C2E2A] mb-2">
+                  {isAr ? 'ما الذي تحتاجه؟ *' : 'What do you need? *'}
+                </span>
+                <div className="flex flex-wrap gap-2" role="group" aria-label={isAr ? 'ما الذي تحتاجه' : 'What do you need'}>
+                  {['New clients', 'Extra capacity', 'Both'].map((need) => (
+                    <button
+                      key={need}
+                      type="button"
+                      onClick={() => setNeedType(need)}
+                      className={
+                        needType === need
+                          ? 'px-4 py-2 rounded-full text-xs font-bold bg-[#0C2E2A] text-[#F4FBF9]'
+                          : 'px-4 py-2 rounded-full text-xs font-semibold bg-[#F4FBF9] border border-[#2E8C77]/50 text-[#0C2E2A]'
+                      }
+                    >
+                      {need}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="firm-primary-domain" className="block text-xs font-bold uppercase text-[#0C2E2A] mb-1">
+                    {isAr ? 'المجال الرئيسي' : 'Primary domain'}
+                  </label>
+                  <select
+                    id="firm-primary-domain"
+                    value={primaryDomain}
+                    onChange={(e) => setPrimaryDomain(e.target.value)}
+                    className="w-full px-4 py-3 rounded-xl border border-[#2E8C77]/50 bg-[#F4FBF9] text-sm"
+                  >
+                    <option>Strategy &amp; Growth</option>
+                    <option>Digital Transformation</option>
+                    <option>Finance &amp; Operations</option>
+                    <option>AI &amp; Emerging Tech</option>
+                    <option>Supply Chain &amp; ESG</option>
+                    <option>Revenue Enhancement</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="firm-size" className="block text-xs font-bold uppercase text-[#0C2E2A] mb-1">
+                    {isAr ? 'حجم الشركة' : 'Firm size'}
+                  </label>
+                  <select
+                    id="firm-size"
+                    value={firmSize}
+                    onChange={(e) => setFirmSize(e.target.value)}
+                    className="w-full px-4 py-3 rounded-xl border border-[#2E8C77]/50 bg-[#F4FBF9] text-sm"
+                  >
+                    <option>1–10 practitioners</option>
+                    <option>11–50 practitioners</option>
+                    <option>51–100 practitioners</option>
+                    <option>101–200 practitioners</option>
+                    <option>200+ practitioners</option>
+                  </select>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={submitting}
+                aria-busy={submitting}
+                className="btn-deep-teal px-7 py-4 rounded-xl text-sm disabled:opacity-60 inline-flex items-center gap-2"
+              >
+                {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                <span>
+                  {submitting
+                    ? isAr
+                      ? 'جارٍ الإرسال...'
+                      : 'Submitting...'
+                    : isAr
+                      ? 'سجّل شركتك'
+                      : 'Register Your Firm'}
+                </span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
