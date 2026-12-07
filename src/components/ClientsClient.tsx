@@ -6,36 +6,46 @@ import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
 import { FilmPlayer } from './FilmPlayer';
 import { ClientCalculator } from './Calculators';
+import { HeroSplitSlider, type HeroSlideItem } from './HeroSplitSlider';
 import { useLanguage } from '@/context/LanguageContext';
 
-const CLIENT_SLIDES = {
+const CLIENT_SLIDES: Record<'en' | 'ar', HeroSlideItem[]> = {
   en: [
     {
       eyebrow: 'FOR ORGANIZATIONS · THE PROBLEM',
       headline: 'Great CV. Wrong Fit?',
       sub: 'Anyone can write a great CV. Results are harder to fake.',
       ctaText: 'See How We Fix It',
-      action: 'next' as const,
-      boxTitle: 'BEYOND PAPER CREDENTIALS',
-      boxBody: '40 unverified CVs with identical polish vs. 3 shortlisted specialists verified on real past client outcomes.',
+      action: 'next',
+      image: '/images/hero/hero-1-proven.jpg',
+      imageAlt: 'Executive in tailored suit in a modern glass building representing verified leadership',
+      badge: 'BEYOND PAPER CREDENTIALS',
+      captionTitle: '3 Shortlisted Specialists Verified on Outcomes',
+      captionMeta: 'Replacing 40 unverified CVs with proven past delivery',
     },
     {
       eyebrow: 'FOR ORGANIZATIONS · THE FIX',
       headline: 'Proven Before You Meet Them.',
       sub: "Every expert is checked on what they've actually delivered.",
       ctaText: 'Share Your Requirement',
-      action: 'form' as const,
-      boxTitle: 'THREE-STAGE EVALUATION',
-      boxBody: '01 · Knowledge confirmed · 02 · Behaviour tested under pressure · 03 · Past clients called directly.',
+      action: 'form',
+      image: '/images/hero/hero-3-consultants.jpg',
+      imageAlt: 'Modern dark-teal glass advisory suite representing rigorous three-stage evaluation',
+      badge: 'THREE-STAGE EVALUATION',
+      captionTitle: 'Knowledge · Behaviour · Direct Client Calls',
+      captionMeta: 'Independent vetting before your first interview',
     },
     {
       eyebrow: 'FOR ORGANIZATIONS · THE PROOF',
       headline: 'Pay for Expertise, Not the Logo.',
       sub: 'Senior talent without big-firm overhead.',
       ctaText: 'See What You Could Keep',
-      action: 'calc' as const,
-      boxTitle: 'ON A $500K TRANSFORMATION MANDATE',
-      boxBody: '$180K – $240K retained by eliminating brand overhead & delivery risk.',
+      action: 'calc',
+      image: '/images/hero/hero-2-clients.jpg',
+      imageAlt: 'GCC financial district skyline at dusk representing high-value enterprise transformation',
+      badge: 'ON A $500K MANDATE',
+      captionTitle: '$180K – $240K Avg. Value Retained',
+      captionMeta: 'Eliminating brand overhead and delivery risk',
     },
   ],
   ar: [
@@ -44,27 +54,36 @@ const CLIENT_SLIDES = {
       headline: 'سيرة ذاتية رائعة.. واختيار غير مناسب؟',
       sub: 'يمكن لأي شخص كتابة سيرة ذاتية متقنة، لكن النتائج الفعلية يصعب تزييفها.',
       ctaText: 'اكتشف كيف نعالج ذلك',
-      action: 'next' as const,
-      boxTitle: 'ما وراء السير الذاتية الورقية',
-      boxBody: '40 سيرة ذاتية غير موثّقة مقابل قائمة مختصرة من 3 خبراء تم التحقق من نتائجهم الفعلية.',
+      action: 'next',
+      image: '/images/hero/hero-1-proven.jpg',
+      imageAlt: 'مستشار تنفيذي في مكتب زجاجي حديث يرمز إلى الكفاءة المُثبتة بالإنجاز',
+      badge: 'ما وراء السير الذاتية الورقية',
+      captionTitle: 'قائمة مختصرة من 3 خبراء موثّقين بالنتائج',
+      captionMeta: 'بدلاً من فرز عشرات السير الذاتية غير الموثّقة',
     },
     {
       eyebrow: 'للمؤسسات · الحل',
       headline: 'مُثبَتون قبل أن تلتقيهم.',
       sub: 'يتم تقييم كل خبير بناءً على ما أنجزه فعلياً على أرض الواقع.',
       ctaText: 'شاركنا متطلبات مشروعك',
-      action: 'form' as const,
-      boxTitle: 'تقييم دقيق من ثلاث مراحل',
-      boxBody: '01 · التحقق من المعرفة · 02 · اختبار السلوك تحت الضغط · 03 · التواصل المباشر مع العملاء السابقين.',
+      action: 'form',
+      image: '/images/hero/hero-3-consultants.jpg',
+      imageAlt: 'مكتب استشاري زجاجي حديث يرمز إلى التقييم المهني الدقيق',
+      badge: 'تقييم دقيق من ثلاث مراحل',
+      captionTitle: 'المعرفة · السلوك · التواصل مع العملاء السابقين',
+      captionMeta: 'تحقق مستقل وشامل قبل الاجتماع الأول',
     },
     {
       eyebrow: 'للمؤسسات · الإثبات',
       headline: 'ادفع مقابل الخبرة، لا مقابل الشعار.',
       sub: 'كفاءات قيادية متمرسة دون النفقات الإدارية الباهظة للشركات الكبرى.',
       ctaText: 'احسب ما يمكنك توفيره',
-      action: 'calc' as const,
-      boxTitle: 'في مشروع تحول مؤسسي بقيمة $500K',
-      boxBody: '$180K – $240K قيمة محتفظ بها عبر إلغاء نفقات العلامات الكبرى وتقليل مخاطر التنفيذ.',
+      action: 'calc',
+      image: '/images/hero/hero-2-clients.jpg',
+      imageAlt: 'أفق الحي المالي في الخليج وقت الغسق يرمز إلى مشاريع التحول المؤسسي',
+      badge: 'في مشروع تحول بقيمة $500K',
+      captionTitle: '$180K – $240K متوسط القيمة الموفّرة',
+      captionMeta: 'توفير نفقات العلامات الكبرى وتقليل مخاطر التنفيذ',
     },
   ],
 };
@@ -84,7 +103,6 @@ const DOMAINS = [
 export function ClientsClient() {
   const { lang, isAr } = useLanguage();
   const router = useRouter();
-  const [slideIdx, setSlideIdx] = useState(0);
 
   const [benchmark, setBenchmark] = useState({ budget: '$500K', totalKept: '$180K – $240K' });
   const handleCalcChange = useCallback((data: { budget: string; totalKept: string }) => {
@@ -101,12 +119,9 @@ export function ClientsClient() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-  const slides = CLIENT_SLIDES[lang];
-  const slide = slides[slideIdx];
-
-  const handleSlideCta = () => {
-    if (slide.action === 'next') setSlideIdx(1);
-    else if (slide.action === 'form') {
+  const handleSlideAction = (action: 'next' | 'form' | 'calc', goNext: () => void) => {
+    if (action === 'next') goNext();
+    else if (action === 'form') {
       document.getElementById('client-req-form')?.scrollIntoView({ behavior: 'smooth' });
     } else {
       document.getElementById('client-calc-sec')?.scrollIntoView({ behavior: 'smooth' });
@@ -156,53 +171,20 @@ export function ClientsClient() {
 
   return (
     <div className="fade-enter">
-      {/* HERO */}
-      <section className="surface-dark py-16 lg:py-20 hairline-bottom">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-5">
-              <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#7BD5C2]">
-                {slide.eyebrow}
-              </div>
-              <h1 className="serif-brand text-4xl sm:text-5xl font-bold text-[#F4FBF9]">
-                {slide.headline}
-              </h1>
-              <p className="text-base sm:text-lg text-[#DFEFEA] max-w-xl">{slide.sub}</p>
-              <div className="flex flex-wrap gap-3 pt-2">
-                <button type="button" onClick={handleSlideCta} className="btn-mint px-7 py-3.5 rounded-xl text-sm">
-                  {slide.ctaText}
-                </button>
-                <a href="#client-calc-sec" className="btn-outline-mint px-6 py-3.5 rounded-xl text-sm">
-                  {isAr ? 'حاسبة التوفير' : 'Value Calculator'}
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 bg-[#123B34] border border-[#2E8C77] rounded-3xl p-7 space-y-4">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#7BD5C2]">
-                {slide.boxTitle}
-              </div>
-              <p className="text-sm text-[#F4FBF9] leading-relaxed">{slide.boxBody}</p>
-              <div className="flex gap-2 pt-2">
-                {[0, 1, 2].map((idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setSlideIdx(idx)}
-                    className={
-                      slideIdx === idx
-                        ? 'px-4 py-2 rounded-xl text-xs font-bold bg-[#7BD5C2] text-[#0C2E2A]'
-                        : 'px-4 py-2 rounded-xl text-xs font-semibold bg-[#0C2E2A] text-[#DFEFEA] border border-[#2E8C77]/50'
-                    }
-                  >
-                    0{idx + 1}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* HERO IMAGE SLIDER */}
+      <HeroSplitSlider
+        slides={CLIENT_SLIDES[lang]}
+        onSlideAction={handleSlideAction}
+        secondaryCta={{
+          label: isAr ? 'حاسبة التوفير' : 'Value Calculator',
+          href: '#client-calc-sec',
+        }}
+        tabs={[
+          { idx: 0, label: isAr ? '01 · المشكلة' : '01 · The Problem' },
+          { idx: 1, label: isAr ? '02 · الحل' : '02 · The Fix' },
+          { idx: 2, label: isAr ? '03 · الإثبات' : '03 · The Proof' },
+        ]}
+      />
 
       {/* FILM 2 */}
       <section className="py-16 surface-paper hairline-bottom">

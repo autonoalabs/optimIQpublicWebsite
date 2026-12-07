@@ -5,36 +5,47 @@ import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
 import { FilmPlayer } from './FilmPlayer';
 import { ConsultantCalculator } from './Calculators';
+import { HeroSplitSlider, type HeroSlideItem } from './HeroSplitSlider';
 import { useLanguage } from '@/context/LanguageContext';
+import { MEMBERS_PORTAL_LOGIN_URL } from '@/lib/seo';
 
-const CONS_SLIDES = {
+const CONS_SLIDES: Record<'en' | 'ar', HeroSlideItem[]> = {
   en: [
     {
       eyebrow: 'FOR PRACTITIONERS · THE PROBLEM',
       headline: 'Great Work. Not Enough Projects?',
       sub: 'Too often, a famous logo beats real results.',
       ctaText: 'See How That Changes',
-      action: 'next' as const,
-      boxTitle: 'MERIT OVER LOGOS',
-      boxBody: 'When organizations hire on brand names alone, seasoned independent practitioners get overlooked. OptimIQ puts verified delivery first.',
+      action: 'next',
+      image: '/images/hero/hero-3-consultants.jpg',
+      imageAlt: 'Modern dark-teal glass advisory suite representing merit-first practitioner opportunities',
+      badge: 'MERIT OVER LOGOS',
+      captionTitle: 'Verified Delivery Beats Famous Brand Names',
+      captionMeta: 'Putting independent and regional specialists first',
     },
     {
       eyebrow: 'FOR PRACTITIONERS · THE STANDARD',
       headline: 'Your Results Speak First.',
       sub: 'Global firm, small firm or independent: one standard for all.',
       ctaText: 'Apply in 2 Minutes',
-      action: 'form' as const,
-      boxTitle: 'ONE CREDENTIAL FOR ALL',
-      boxBody: 'Earn your OptimIQ Certified tier once — Associate, Professional, Senior Practitioner, or Principal — and let pre-scoped mandates find you.',
+      action: 'form',
+      image: '/images/hero/hero-1-proven.jpg',
+      imageAlt: 'Executive in tailored suit representing OptimIQ Certified practitioner standing',
+      badge: 'ONE CREDENTIAL FOR ALL',
+      captionTitle: 'Associate · Professional · Senior · Principal',
+      captionMeta: 'Earn your OptimIQ Certified tier once and let mandates find you',
     },
     {
       eyebrow: 'FOR PRACTITIONERS · THE REWARD',
       headline: 'Better Projects. Global Clients. A Clear Path Up.',
       sub: 'Work with international experts and grow from Associate upward.',
       ctaText: 'See What You Could Earn',
-      action: 'calc' as const,
-      boxTitle: 'ILLUSTRATIVE ANNUAL UPSIDE',
-      boxBody: '+$30K – $40K with 30–40 extra matched project days per year.',
+      action: 'calc',
+      image: '/images/hero/hero-2-clients.jpg',
+      imageAlt: 'GCC financial district skyline at dusk representing global executive mandates',
+      badge: 'ILLUSTRATIVE ANNUAL UPSIDE',
+      captionTitle: '+$30K – $40K Projected Annual Earnings Upside',
+      captionMeta: 'With 30–40 extra matched project days per year',
     },
   ],
   ar: [
@@ -43,27 +54,36 @@ const CONS_SLIDES = {
       headline: 'إنجازات متميزة.. ولكن مشاريع أقل مما تستحق؟',
       sub: 'في كثير من الأحيان، يتغلب الشعار الشهير على النتائج الحقيقية.',
       ctaText: 'اكتشف كيف يتغير ذلك',
-      action: 'next' as const,
-      boxTitle: 'الكفاءة فوق الشعارات',
-      boxBody: 'في OptimIQ نضع الإنجاز الموثّق أولاً بعيداً عن الاعتماد على أسماء الشركات الكبرى فقط.',
+      action: 'next',
+      image: '/images/hero/hero-3-consultants.jpg',
+      imageAlt: 'مكتب استشاري زجاجي حديث يرمز إلى الكفاءة المهنية',
+      badge: 'الكفاءة فوق الشعارات',
+      captionTitle: 'الإنجاز الموثّق يتفوق على الأسماء الكبرى',
+      captionMeta: 'في OptimIQ نضع نتائجك الفعلية أولاً',
     },
     {
       eyebrow: 'للمستشارين والخبراء · المعيار الموحد',
       headline: 'نتائجك تتحدث أولاً.',
       sub: 'سواء كنت من شركة عالمية أو محلية أو مستقلاً: معيار واحد للجميع.',
       ctaText: 'قدّم طلبك في دقيقتين',
-      action: 'form' as const,
-      boxTitle: 'اعتماد مهني واحد للجميع',
-      boxBody: 'احصل على مستوى اعتماد OptimIQ مرة واحدة ودع المشاريع المناسبة تصل إليك.',
+      action: 'form',
+      image: '/images/hero/hero-1-proven.jpg',
+      imageAlt: 'مستشار تنفيذي يرمز إلى معيار اعتماد OptimIQ الموحد',
+      badge: 'اعتماد مهني واحد للجميع',
+      captionTitle: 'مشارك · محترف · ممارس أول · مستشار رئيسي',
+      captionMeta: 'احصل على اعتمادك مرة واحدة ودع المشاريع تصل إليك',
     },
     {
       eyebrow: 'للمستشارين والخبراء · العائد المهني',
       headline: 'مشاريع أفضل. عملاء عالميون. مسار واضح للارتقاء.',
       sub: 'اعمل ضمن فرق دولية متكاملة وارتقِ في مسارك المهني.',
       ctaText: 'احسب دخلك الإضافي المحتمل',
-      action: 'calc' as const,
-      boxTitle: 'العائد السنوي الإضافي التقديري',
-      boxBody: '+$30K – $40K مع 30 إلى 40 يوم عمل إضافي سنوياً.',
+      action: 'calc',
+      image: '/images/hero/hero-2-clients.jpg',
+      imageAlt: 'أفق الحي المالي في الخليج وقت الغسق يرمز إلى المشاريع العالمية',
+      badge: 'العائد السنوي الإضافي التقديري',
+      captionTitle: '+$30K – $40K عائد سنوي إضافي متوقع',
+      captionMeta: 'مع 30 إلى 40 يوم عمل إضافي سنوياً',
     },
   ],
 };
@@ -83,7 +103,6 @@ const DOMAINS = [
 export function ConsultantsClient() {
   const { lang, isAr } = useLanguage();
   const router = useRouter();
-  const [slideIdx, setSlideIdx] = useState(0);
 
   const [profile, setProfile] = useState({ level: 'Senior Practitioner', upside: '+$30K – $40K' });
   const handleCalcChange = useCallback((data: { level: string; upside: string }) => {
@@ -100,11 +119,9 @@ export function ConsultantsClient() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-  const slide = CONS_SLIDES[lang][slideIdx];
-
-  const handleSlideCta = () => {
-    if (slide.action === 'next') setSlideIdx(1);
-    else if (slide.action === 'form') {
+  const handleSlideAction = (action: 'next' | 'form' | 'calc', goNext: () => void) => {
+    if (action === 'next') goNext();
+    else if (action === 'form') {
       document.getElementById('consultant-app-form')?.scrollIntoView({ behavior: 'smooth' });
     } else {
       document.getElementById('expert-calc-sec')?.scrollIntoView({ behavior: 'smooth' });
@@ -154,53 +171,20 @@ export function ConsultantsClient() {
 
   return (
     <div className="fade-enter">
-      {/* HERO */}
-      <section className="surface-dark py-16 lg:py-20 hairline-bottom">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-5">
-              <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#7BD5C2]">
-                {slide.eyebrow}
-              </div>
-              <h1 className="serif-brand text-4xl sm:text-5xl font-bold text-[#F4FBF9]">
-                {slide.headline}
-              </h1>
-              <p className="text-base sm:text-lg text-[#DFEFEA] max-w-xl">{slide.sub}</p>
-              <div className="flex flex-wrap gap-3 pt-2">
-                <button type="button" onClick={handleSlideCta} className="btn-mint px-7 py-3.5 rounded-xl text-sm">
-                  {slide.ctaText}
-                </button>
-                <a href="#expert-calc-sec" className="btn-outline-mint px-6 py-3.5 rounded-xl text-sm">
-                  {isAr ? 'حاسبة العوائد' : 'Earnings Calculator'}
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 bg-[#123B34] border border-[#2E8C77] rounded-3xl p-7 space-y-4">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#7BD5C2]">
-                {slide.boxTitle}
-              </div>
-              <p className="text-sm text-[#F4FBF9] leading-relaxed">{slide.boxBody}</p>
-              <div className="flex gap-2 pt-2">
-                {[0, 1, 2].map((idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setSlideIdx(idx)}
-                    className={
-                      slideIdx === idx
-                        ? 'px-4 py-2 rounded-xl text-xs font-bold bg-[#7BD5C2] text-[#0C2E2A]'
-                        : 'px-4 py-2 rounded-xl text-xs font-semibold bg-[#0C2E2A] text-[#DFEFEA] border border-[#2E8C77]/50'
-                    }
-                  >
-                    0{idx + 1}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* HERO IMAGE SLIDER */}
+      <HeroSplitSlider
+        slides={CONS_SLIDES[lang]}
+        onSlideAction={handleSlideAction}
+        secondaryCta={{
+          label: isAr ? 'حاسبة العوائد' : 'Earnings Calculator',
+          href: '#expert-calc-sec',
+        }}
+        tabs={[
+          { idx: 0, label: isAr ? '01 · المشكلة' : '01 · The Problem' },
+          { idx: 1, label: isAr ? '02 · المعيار' : '02 · The Standard' },
+          { idx: 2, label: isAr ? '03 · العائد' : '03 · The Reward' },
+        ]}
+      />
 
       {/* FILM 3 */}
       <section className="py-16 surface-paper hairline-bottom">
@@ -389,23 +373,31 @@ export function ConsultantsClient() {
               </div>
 
               <div className="pt-3">
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  aria-busy={submitting}
-                  className="btn-deep-teal px-7 py-4 rounded-xl text-sm disabled:opacity-60 inline-flex items-center gap-2"
-                >
-                  {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
-                  <span>
-                    {submitting
-                      ? isAr
-                        ? 'جارٍ الإرسال...'
-                        : 'Submitting...'
-                      : isAr
-                        ? 'ابدأ طلبي'
-                        : 'Start My Application'}
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    aria-busy={submitting}
+                    className="btn-deep-teal px-7 py-4 rounded-xl text-sm disabled:opacity-60 inline-flex items-center gap-2"
+                  >
+                    {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                    <span>
+                      {submitting
+                        ? isAr
+                          ? 'جارٍ الإرسال...'
+                          : 'Submitting...'
+                        : isAr
+                          ? 'ابدأ طلبي'
+                          : 'Start My Application'}
+                    </span>
+                  </button>
+                  <span className="text-xs text-[#144D43]">
+                    {isAr ? 'مسجّل مسبقاً؟ ' : 'Already registered? '}
+                    <a href={MEMBERS_PORTAL_LOGIN_URL} className="text-[#0C2E2A] font-bold underline">
+                      {isAr ? 'دخول بوابة الأعضاء' : 'Members Portal Login'}
+                    </a>
                   </span>
-                </button>
+                </div>
                 <p className="text-xs text-[#144D43] mt-2">
                   {isAr
                     ? 'يبقى ملفك سرياً تماماً حتى يتطابق مع مشروع مناسب.'

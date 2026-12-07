@@ -41,11 +41,6 @@ export function CertifiedClient() {
                 <NineArcRiseMark className="w-full h-full" />
               </div>
               <div className="serif-brand text-xl font-bold text-[#F4FBF9]">OptimIQ Certified</div>
-              <div className="text-[10px] uppercase tracking-[0.14em] text-[#7BD5C2] mt-1 leading-snug">
-                {isAr
-                  ? 'خبرة عالمية | تأثير مترابط | نتائج مُثبتة'
-                  : 'Global Expertise | Connected Impact | Optimized Results'}
-              </div>
             </div>
           </div>
         </div>

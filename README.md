@@ -191,7 +191,7 @@ Every view from the original single-file static site was split into a dedicated,
 | `/calculators` | Standalone Interactive Benchmark Hub | Yes | — |
 | `/about` | Brand Philosophy & Regional Presence | Yes | `BreadcrumbList` |
 | `/contact` | Direct Contact Form & Regional Hubs | Yes | `BreadcrumbList` |
-| `/thank-you` | Post-Submission Confirmation | **No** (`noindex, nofollow`) | — |
+| `/thank-you` | Post-Submission Confirmation + Portal Login CTA | **No** (`noindex, nofollow`) | — |
 
 ### Technical SEO Endpoints
 - `/sitemap.xml` (`src/app/sitemap.ts`) — Lists all 8 indexable public routes with `changeFrequency` and `priority`.

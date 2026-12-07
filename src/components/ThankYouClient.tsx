@@ -3,7 +3,9 @@
 import React, { Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import { LogIn } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+import { MEMBERS_PORTAL_LOGIN_URL } from '@/lib/seo';
 
 function ThankYouInner() {
   const params = useSearchParams();
@@ -60,7 +62,19 @@ function ThankYouInner() {
           </span>
           <h1 className="serif-brand text-3xl sm:text-4xl font-bold text-[#0C2E2A]">{cfg.h}</h1>
           <p className="text-sm sm:text-base text-[#144D43] leading-relaxed">{cfg.s}</p>
+          <div className="p-4 rounded-2xl bg-[#DFEFEA]/70 border border-[#2E8C77]/35 text-xs sm:text-sm text-[#0C2E2A] leading-relaxed">
+            {isAr
+              ? 'ستصلك كلمة مرور مؤقتة في بريدك الإلكتروني المسجّل. استخدمها لتسجيل الدخول إلى بوابة أعضاء OptimIQ.'
+              : 'You will receive a temporary password in your registered email inbox. Use that temporary password to log in to the OptimIQ Members Portal.'}
+          </div>
           <div className="flex flex-wrap justify-center gap-3 pt-4">
+            <a
+              href={MEMBERS_PORTAL_LOGIN_URL}
+              className="btn-mint px-6 py-3.5 rounded-xl text-xs inline-flex items-center gap-2"
+            >
+              <LogIn className="w-4 h-4" />
+              <span>{isAr ? 'تسجيل الدخول لبوابة الأعضاء' : 'Login to Members Portal'}</span>
+            </a>
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent('optimiq:open-concept', { detail: cfg.cn }))}

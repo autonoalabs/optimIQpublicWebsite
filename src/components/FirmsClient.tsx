@@ -5,36 +5,47 @@ import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
 import { FilmPlayer } from './FilmPlayer';
 import { FirmCalculator } from './Calculators';
+import { HeroSplitSlider, type HeroSlideItem } from './HeroSplitSlider';
 import { useLanguage } from '@/context/LanguageContext';
+import { MEMBERS_PORTAL_LOGIN_URL } from '@/lib/seo';
 
-const FIRM_SLIDES = {
+const FIRM_SLIDES: Record<'en' | 'ar', HeroSlideItem[]> = {
   en: [
     {
       eyebrow: 'FOR CONSULTING FIRMS · THE CHALLENGE',
       headline: 'Lost the Bid to a Bigger Name?',
       sub: 'Clients often pick the logo before comparing delivery.',
       ctaText: 'See How to Change That',
-      action: 'next' as const,
-      boxTitle: 'COMPETE ON VERIFIED PROOF',
-      boxBody: 'Stop losing mandates to global logos when your practitioners have stronger hands-on delivery records.',
+      action: 'next',
+      image: '/images/hero/hero-4-firms.jpg',
+      imageAlt: 'Modern corporate tower facade representing boutique and mid-size consulting firm growth',
+      badge: 'COMPETE ON VERIFIED PROOF',
+      captionTitle: 'Outperform Global Logos With Proven Delivery',
+      captionMeta: 'Win mandates on verified practitioner outcomes',
     },
     {
       eyebrow: 'FOR CONSULTING FIRMS · THE PIPELINE',
       headline: 'More of the Right Clients and Projects.',
       sub: 'We bring you projects that fit your strengths.',
       ctaText: 'Register Your Firm',
-      action: 'form' as const,
-      boxTitle: 'QUALIFIED MANDATE FLOW',
-      boxBody: "Receive pre-scoped client opportunities matched to your boutique firm's exact sector and domain strengths.",
+      action: 'form',
+      image: '/images/hero/hero-2-clients.jpg',
+      imageAlt: 'GCC financial district skyline at dusk representing qualified enterprise mandates',
+      badge: 'QUALIFIED MANDATE FLOW',
+      captionTitle: 'Pre-Scoped Client Opportunities Matched to Your Practice',
+      captionMeta: 'Aligned to your firm sector and domain strengths',
     },
     {
       eyebrow: 'FOR CONSULTING FIRMS · THE SCALE',
       headline: 'Team Full? Say Yes Anyway.',
       sub: 'Add verified experts when you need them. No fixed cost.',
       ctaText: "See What You're Missing",
-      action: 'calc' as const,
-      boxTitle: 'ANNUAL WIN-BACK POTENTIAL',
-      boxBody: '$700K – $1M with $0 extra permanent salary cost.',
+      action: 'calc',
+      image: '/images/hero/hero-3-consultants.jpg',
+      imageAlt: 'Modern dark-teal glass advisory suite representing on-demand certified bench capacity',
+      badge: 'ANNUAL WIN-BACK POTENTIAL',
+      captionTitle: '$700K – $1M Annual Revenue Win-Back Potential',
+      captionMeta: 'Scale delivery on demand with $0 extra permanent payroll',
     },
   ],
   ar: [
@@ -43,27 +54,36 @@ const FIRM_SLIDES = {
       headline: 'هل خسرت المناقصة لصالح اسم أكبر؟',
       sub: 'كثيراً ما يختار العملاء الشعار الشهير قبل مقارنة جودة التنفيذ.',
       ctaText: 'اكتشف كيف تغيّر ذلك',
-      action: 'next' as const,
-      boxTitle: 'نافس بالإنجاز الموثّق',
-      boxBody: 'توقف عن خسارة العقود لصالح الشعارات الكبرى بينما يمتلك فريقك سجل تنفيذ ميداني أقوى.',
+      action: 'next',
+      image: '/images/hero/hero-4-firms.jpg',
+      imageAlt: 'واجهة برج مؤسسي حديث ترمز إلى نمو شركات الاستشارات',
+      badge: 'نافس بالإنجاز الموثّق',
+      captionTitle: 'تغلب على الشعارات الكبرى بسجل تنفيذ موثّق',
+      captionMeta: 'توقف عن خسارة العقود عندما يمتلك فريقك الخبرة الأقوى',
     },
     {
       eyebrow: 'لشركات الاستشارات · الفرص المتوافقة',
       headline: 'المزيد من العملاء والمشاريع المناسبة.',
       sub: 'نوصلك بالمشاريع التي تتوافق مع نقاط قوتك وتخصصك.',
       ctaText: 'سجّل شركتك الآن',
-      action: 'form' as const,
-      boxTitle: 'تدفق مشاريع مؤهلة',
-      boxBody: 'احصل على فرص مشاريع محددة النطاق تتطابق تماماً مع خبرات شركتك القطاعية والمهنية.',
+      action: 'form',
+      image: '/images/hero/hero-2-clients.jpg',
+      imageAlt: 'أفق الحي المالي في الخليج وقت الغسق يرمز إلى تدفق المشاريع المؤهلة',
+      badge: 'تدفق مشاريع مؤهلة',
+      captionTitle: 'فرص مشاريع محددة النطاق تتطابق مع تخصص شركتك',
+      captionMeta: 'شراكات مصممة لنقاط قوتك القطاعية',
     },
     {
       eyebrow: 'لشركات الاستشارات · التوسع المرن',
       headline: 'فريقك ممتلئ؟ قل نعم رغم ذلك.',
       sub: 'أضف خبراء موثّقين متى احتجت إليهم، دون أي تكاليف رواتب ثابتة.',
       ctaText: 'احسب قيمة الفرص الفائتة',
-      action: 'calc' as const,
-      boxTitle: 'إمكانية استعادة الأعمال سنوياً',
-      boxBody: '$700K – $1M مع $0 تكلفة رواتب دائمة إضافية.',
+      action: 'calc',
+      image: '/images/hero/hero-3-consultants.jpg',
+      imageAlt: 'مكتب استشاري زجاجي حديث يرمز إلى الطاقة الاستيعابية المرنة',
+      badge: 'إمكانية استعادة الأعمال سنوياً',
+      captionTitle: '$700K – $1M إمكانية استعادة الأعمال سنوياً',
+      captionMeta: 'مع $0 تكلفة رواتب دائمة إضافية',
     },
   ],
 };
@@ -71,7 +91,6 @@ const FIRM_SLIDES = {
 export function FirmsClient() {
   const { lang, isAr } = useLanguage();
   const router = useRouter();
-  const [slideIdx, setSlideIdx] = useState(0);
 
   const [winBack, setWinBack] = useState('$700K – $1M');
   const handleCalcChange = useCallback((data: { winBack: string }) => {
@@ -88,11 +107,9 @@ export function FirmsClient() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-  const slide = FIRM_SLIDES[lang][slideIdx];
-
-  const handleSlideCta = () => {
-    if (slide.action === 'next') setSlideIdx(1);
-    else if (slide.action === 'form') {
+  const handleSlideAction = (action: 'next' | 'form' | 'calc', goNext: () => void) => {
+    if (action === 'next') goNext();
+    else if (action === 'form') {
       document.getElementById('firm-req-form')?.scrollIntoView({ behavior: 'smooth' });
     } else {
       document.getElementById('firm-calc-sec')?.scrollIntoView({ behavior: 'smooth' });
@@ -141,53 +158,20 @@ export function FirmsClient() {
 
   return (
     <div className="fade-enter">
-      {/* HERO */}
-      <section className="surface-dark py-16 lg:py-20 hairline-bottom">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-5">
-              <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#7BD5C2]">
-                {slide.eyebrow}
-              </div>
-              <h1 className="serif-brand text-4xl sm:text-5xl font-bold text-[#F4FBF9]">
-                {slide.headline}
-              </h1>
-              <p className="text-base sm:text-lg text-[#DFEFEA] max-w-xl">{slide.sub}</p>
-              <div className="flex flex-wrap gap-3 pt-2">
-                <button type="button" onClick={handleSlideCta} className="btn-mint px-7 py-3.5 rounded-xl text-sm">
-                  {slide.ctaText}
-                </button>
-                <a href="#firm-calc-sec" className="btn-outline-mint px-6 py-3.5 rounded-xl text-sm">
-                  {isAr ? 'حاسبة نمو الشركات' : 'Firm Win-Back Calculator'}
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 bg-[#123B34] border border-[#2E8C77] rounded-3xl p-7 space-y-4">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#7BD5C2]">
-                {slide.boxTitle}
-              </div>
-              <p className="text-sm text-[#F4FBF9] leading-relaxed">{slide.boxBody}</p>
-              <div className="flex gap-2 pt-2">
-                {[0, 1, 2].map((idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setSlideIdx(idx)}
-                    className={
-                      slideIdx === idx
-                        ? 'px-4 py-2 rounded-xl text-xs font-bold bg-[#7BD5C2] text-[#0C2E2A]'
-                        : 'px-4 py-2 rounded-xl text-xs font-semibold bg-[#0C2E2A] text-[#DFEFEA] border border-[#2E8C77]/50'
-                    }
-                  >
-                    0{idx + 1}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* HERO IMAGE SLIDER */}
+      <HeroSplitSlider
+        slides={FIRM_SLIDES[lang]}
+        onSlideAction={handleSlideAction}
+        secondaryCta={{
+          label: isAr ? 'حاسبة نمو الشركات' : 'Firm Win-Back Calculator',
+          href: '#firm-calc-sec',
+        }}
+        tabs={[
+          { idx: 0, label: isAr ? '01 · التحدي' : '01 · The Challenge' },
+          { idx: 1, label: isAr ? '02 · الفرص' : '02 · The Pipeline' },
+          { idx: 2, label: isAr ? '03 · التوسع' : '03 · The Scale' },
+        ]}
+      />
 
       {/* FILM 4 */}
       <section className="py-16 surface-paper hairline-bottom">
@@ -375,23 +359,31 @@ export function FirmsClient() {
                 </div>
               </div>
 
-              <button
-                type="submit"
-                disabled={submitting}
-                aria-busy={submitting}
-                className="btn-deep-teal px-7 py-4 rounded-xl text-sm disabled:opacity-60 inline-flex items-center gap-2"
-              >
-                {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
-                <span>
-                  {submitting
-                    ? isAr
-                      ? 'جارٍ الإرسال...'
-                      : 'Submitting...'
-                    : isAr
-                      ? 'سجّل شركتك'
-                      : 'Register Your Firm'}
+              <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  aria-busy={submitting}
+                  className="btn-deep-teal px-7 py-4 rounded-xl text-sm disabled:opacity-60 inline-flex items-center gap-2"
+                >
+                  {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                  <span>
+                    {submitting
+                      ? isAr
+                        ? 'جارٍ الإرسال...'
+                        : 'Submitting...'
+                      : isAr
+                        ? 'سجّل شركتك'
+                        : 'Register Your Firm'}
+                  </span>
+                </button>
+                <span className="text-xs text-[#144D43]">
+                  {isAr ? 'مسجّل مسبقاً؟ ' : 'Already registered? '}
+                  <a href={MEMBERS_PORTAL_LOGIN_URL} className="text-[#0C2E2A] font-bold underline">
+                    {isAr ? 'دخول بوابة الأعضاء' : 'Members Portal Login'}
+                  </a>
                 </span>
-              </button>
+              </div>
             </form>
           </div>
         </div>

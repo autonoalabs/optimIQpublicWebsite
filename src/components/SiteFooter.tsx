@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { NineArcRiseMark, NineDotsTrail } from './BrandMark';
 import { useLanguage } from '@/context/LanguageContext';
+import { MEMBERS_PORTAL_LOGIN_URL } from '@/lib/seo';
 
 export function SiteFooter() {
   const { isAr } = useLanguage();
@@ -73,6 +74,9 @@ export function SiteFooter() {
             <Link href="/contact" className="block hover:text-[#7BD5C2] transition">
               {isAr ? 'تواصل معنا' : 'Contact Us'}
             </Link>
+            <a href={MEMBERS_PORTAL_LOGIN_URL} className="block font-semibold text-[#7BD5C2] hover:text-[#9FE7D6] transition">
+              {isAr ? 'دخول بوابة الأعضاء' : 'Members Portal Login'}
+            </a>
             <button type="button" onClick={openGuides} className="block hover:text-[#7BD5C2] transition text-start">
               {isAr ? 'المذكرات المفاهيمية والأدلة' : 'Concept Notes & Guides'}
             </button>

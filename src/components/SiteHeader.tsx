@@ -3,10 +3,11 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpen, ChevronDown, Menu, X } from 'lucide-react';
+import { BookOpen, ChevronDown, LogIn, Menu, X } from 'lucide-react';
 import { NineArcRiseMark } from './BrandMark';
 import { ConceptModal, type ConceptKind } from './ConceptModal';
 import { useLanguage } from '@/context/LanguageContext';
+import { MEMBERS_PORTAL_LOGIN_URL } from '@/lib/seo';
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -50,16 +51,24 @@ export function SiteHeader() {
 
   return (
     <>
-      <div className="bg-[#0C2E2A] text-[#DFEFEA] text-xs border-b border-[#2E8C77]/30 px-4 py-2.5">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-end gap-3">
-          <div className="flex items-center gap-2.5">
+      <div className="bg-[#0C2E2A] text-[#DFEFEA] text-xs border-b border-[#2E8C77]/30 px-3 sm:px-4 py-2.5">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-end gap-2 sm:gap-3">
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            <a
+              href={MEMBERS_PORTAL_LOGIN_URL}
+              className="px-3.5 py-1.5 rounded-full bg-[#123B34] border border-[#7BD5C2]/55 text-[#7BD5C2] hover:bg-[#1E6C5D] hover:text-[#F4FBF9] font-bold transition flex items-center gap-1.5 whitespace-nowrap"
+            >
+              <LogIn className="w-3.5 h-3.5" />
+              <span>{isAr ? 'دخول الأعضاء' : 'Members Login'}</span>
+            </a>
+
             <button
               type="button"
               onClick={() => {
                 setModalKind('clients');
                 setModalOpen(true);
               }}
-              className="px-3.5 py-1.5 rounded-full bg-[#144D43] border border-[#7BD5C2]/40 text-[#9FE7D6] hover:bg-[#1E6C5D] hover:text-[#F4FBF9] font-semibold transition flex items-center gap-1.5"
+              className="px-3.5 py-1.5 rounded-full bg-[#144D43] border border-[#7BD5C2]/40 text-[#9FE7D6] hover:bg-[#1E6C5D] hover:text-[#F4FBF9] font-semibold transition flex items-center gap-1.5 whitespace-nowrap"
             >
               <BookOpen className="w-3.5 h-3.5 text-[#7BD5C2]" />
               <span>{isAr ? 'المذكرات المفاهيمية والأدلة' : 'Concept Notes & Guides'}</span>
@@ -68,7 +77,7 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={toggleLang}
-              className="px-3.5 py-1.5 rounded-full bg-[#123B34] border border-[#2E8C77]/60 hover:border-[#7BD5C2] text-[#F4FBF9] font-semibold transition"
+              className="px-3.5 py-1.5 rounded-full bg-[#123B34] border border-[#2E8C77]/60 hover:border-[#7BD5C2] text-[#F4FBF9] font-semibold transition whitespace-nowrap"
             >
               {isAr ? 'English' : 'العربية'}
             </button>
@@ -87,11 +96,6 @@ export function SiteHeader() {
                 <span className="text-[#F4FBF9] font-semibold">Optim</span>
                 <span className="text-[#7BD5C2] font-bold">IQ</span>{' '}
                 <span className="text-[#F4FBF9] font-medium">Consultus</span>
-              </div>
-              <div className="text-[7.5px] sm:text-[10px] tracking-[0.02em] sm:tracking-[0.12em] uppercase text-[#9FE7D6] mt-1 font-medium leading-tight">
-                {isAr
-                  ? 'خبرة عالمية | تأثير مترابط | نتائج مُثبتة'
-                  : 'Global Expertise | Connected Impact | Optimized Results'}
               </div>
             </div>
           </Link>
@@ -188,6 +192,15 @@ export function SiteHeader() {
                       </span>
                       <span>{isAr ? '←' : '→'}</span>
                     </Link>
+                    <a
+                      href={MEMBERS_PORTAL_LOGIN_URL}
+                      className="w-full text-start px-4 py-2.5 hover:bg-[#144D43] flex items-center justify-between text-xs text-[#F4FBF9] font-semibold transition"
+                    >
+                      <span>
+                        {isAr ? 'مسجّل مسبقاً؟ دخول الأعضاء' : 'Already registered? Members Login'}
+                      </span>
+                      <span className="text-[#7BD5C2]">{isAr ? '←' : '→'}</span>
+                    </a>
                   </div>
                 </div>
               )}
@@ -221,6 +234,13 @@ export function SiteHeader() {
             >
               {isAr ? 'الحاسبات التفاعلية' : 'Interactive Calculators'}
             </Link>
+            <a
+              href={MEMBERS_PORTAL_LOGIN_URL}
+              className="flex items-center justify-between w-full text-start px-3.5 py-2.5 rounded-xl text-sm font-bold text-[#F4FBF9] bg-[#144D43] border border-[#7BD5C2]/40 hover:bg-[#1E6C5D]"
+            >
+              <span>{isAr ? 'بوابة الأعضاء — تسجيل الدخول' : 'Members Portal Login'}</span>
+              <LogIn className="w-4 h-4 text-[#7BD5C2]" />
+            </a>
           </div>
         )}
       </header>

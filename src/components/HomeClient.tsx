@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { FilmPlayer } from './FilmPlayer';
+import { HeroSplitSlider, type HeroSlideItem } from './HeroSplitSlider';
 import { useLanguage } from '@/context/LanguageContext';
 
-const HOME_SLIDES = {
+const HOME_SLIDES: Record<'en' | 'ar', HeroSlideItem[]> = {
   en: [
     {
       eyebrow: 'OPTIMIQ CONSULTUS',
@@ -13,11 +14,11 @@ const HOME_SLIDES = {
       sub: 'Real results beat a nice-looking CV. Every time.',
       ctaText: 'Watch the Film',
       ctaHref: '#home-video-sec',
-      badge: 'VERIFIED PRACTITIONER RECORD · CTQ 9.8 / 10',
-      cardTitle: 'Senior Practitioner #409',
-      cardTag: 'OPTIMIQ CERTIFIED',
-      cardDesc: '3 GCC Post-Merger Integrations Delivered · Client Outcomes Directly Confirmed',
-      checks: ['Knowledge ✓', 'Behaviour ✓', 'Judgement ✓'],
+      image: '/images/hero/hero-1-proven.jpg',
+      imageAlt: 'Tailored senior executive in a glass architectural office representing proven delivery',
+      badge: 'VERIFIED STANDARD · CTQ 9.8 / 10',
+      captionTitle: 'Senior Practitioners Evaluated Before Day One',
+      captionMeta: 'Knowledge · Behaviour · Direct Client Proof',
     },
     {
       eyebrow: 'FOR ORGANIZATIONS & BOARDS',
@@ -25,11 +26,11 @@ const HOME_SLIDES = {
       sub: 'Seasoned consultants, advisors and project managers, already verified.',
       ctaText: 'Find Your Expert',
       ctaHref: '/for-clients',
-      badge: 'SHORTLIST MATCH · RIYADH & DUBAI',
-      cardTitle: 'Lead Transformation Advisor',
-      cardTag: 'VERIFIED',
-      cardDesc: 'Confirmed Sovereign & Enterprise Delivery · Value Retained on $500K scope: $180K – $240K',
-      checks: ['14 Yrs Execution ✓', 'PMO Lead ✓', 'No Overhead ✓'],
+      image: '/images/hero/hero-2-clients.jpg',
+      imageAlt: 'GCC financial district skyline at dusk representing regional and enterprise advisory mandates',
+      badge: 'GCC & GLOBAL MANDATES',
+      captionTitle: 'Direct Senior Expertise Without Brand Overhead',
+      captionMeta: '$180K – $240K Avg. Value Retained on $500K Scope',
     },
     {
       eyebrow: 'FOR CONSULTANTS, ADVISORS & PMs',
@@ -37,11 +38,11 @@ const HOME_SLIDES = {
       sub: 'Better projects. Global clients. A clear path up.',
       ctaText: 'Apply in 2 Minutes',
       ctaHref: '/for-consultants',
-      badge: 'DIRECT MANDATE INVITATION · DIFC / RIYADH',
-      cardTitle: 'National Transformation PMO (6 Months)',
-      cardTag: 'MATCHED',
-      cardDesc: 'Matched on verified past delivery · Tier: Senior Practitioner · Projected Upside: +$30K – $40K',
-      checks: ['Direct Mandates ✓', 'Global Clients ✓', 'Clear Path Up ✓'],
+      image: '/images/hero/hero-3-consultants.jpg',
+      imageAlt: 'Modern dark-teal glass advisory suite representing direct mandate opportunities for practitioners',
+      badge: 'PRACTITIONER PATHWAY',
+      captionTitle: 'Merit-First Certification & Direct Mandates',
+      captionMeta: '+$30K – $40K Illustrative Annual Earnings Upside',
     },
     {
       eyebrow: 'FOR BOUTIQUE & MID-SIZE FIRMS',
@@ -49,11 +50,11 @@ const HOME_SLIDES = {
       sub: 'The right clients, and verified experts when you need them.',
       ctaText: 'Register Your Firm',
       ctaHref: '/for-consulting-firms',
+      image: '/images/hero/hero-4-firms.jpg',
+      imageAlt: 'Modern architectural corporate tower facade representing institutional consulting firm growth',
       badge: 'ON-DEMAND CERTIFIED BENCH',
-      cardTitle: 'Core Team + OptimIQ Certified Bench',
-      cardTag: '$0 PAYROLL',
-      cardDesc: 'Win back $700K – $1M/yr in missed work with zero extra permanent salary cost.',
-      checks: ['Firm Core ✓', '+OptimIQ Bench ✓', 'Your Brand ✓'],
+      captionTitle: 'Scale Firm Delivery With Zero Permanent Payroll',
+      captionMeta: '$700K – $1M Annual Win-Back Potential',
     },
   ],
   ar: [
@@ -63,11 +64,11 @@ const HOME_SLIDES = {
       sub: 'النتائج الحقيقية أقوى من سيرة ذاتية جميلة. في كل مرة.',
       ctaText: 'شاهد الفيلم التعريفي',
       ctaHref: '#home-video-sec',
-      badge: 'سجل ممارس موثّق · التقييم 9.8 / 10',
-      cardTitle: 'ممارس أول #409',
-      cardTag: 'مُعتمَد من OptimIQ',
-      cardDesc: 'إنجاز 3 مشاريع اندماج وتكامل في الخليج · نتائج مؤكدة مباشرة مع العملاء',
-      checks: ['المعرفة ✓', 'السلوك ✓', 'الحكم المهني ✓'],
+      image: '/images/hero/hero-1-proven.jpg',
+      imageAlt: 'مستشار تنفيذي في مكتب زجاجي حديث يرمز إلى الكفاءة المُثبتة بالإنجاز',
+      badge: 'معيار موثّق · التقييم 9.8 / 10',
+      captionTitle: 'ممارسون قياديون تم تقييمهم قبل اليوم الأول',
+      captionMeta: 'المعرفة · السلوك · التحقق المباشر مع العملاء',
     },
     {
       eyebrow: 'للمؤسسات والجهات الحكومية والشركات',
@@ -75,11 +76,11 @@ const HOME_SLIDES = {
       sub: 'مستشارون وخبراء استراتيجيون ومديرو مشاريع متمرسون، مُثبَتون قبل أن تلتقيهم.',
       ctaText: 'ابحث عن خبيرك',
       ctaHref: '/for-clients',
-      badge: 'قائمة مختصرة متوافقة · الرياض ودبي',
-      cardTitle: 'مستشار رئيسي للتحول المؤسسي',
-      cardTag: 'موثّق',
-      cardDesc: 'سجل تسليم موثّق · القيمة الموفّرة في مشروع $500K: $180K – $240K',
-      checks: ['14 عاماً تنفيذ ✓', 'قيادة PMO ✓', 'بلا نفقات زائدة ✓'],
+      image: '/images/hero/hero-2-clients.jpg',
+      imageAlt: 'أفق الحي المالي في الخليج وقت الغسق يرمز إلى المشاريع الاستشارية الإقليمية والدولية',
+      badge: 'مشاريع الخليج والعالم',
+      captionTitle: 'خبرة قيادية مباشرة دون النفقات الإدارية للشعارات',
+      captionMeta: '$180K – $240K متوسط القيمة الموفّرة في مشروع $500K',
     },
     {
       eyebrow: 'للمستشارين والخبراء الاستراتيجيين ومديري المشاريع',
@@ -87,11 +88,11 @@ const HOME_SLIDES = {
       sub: 'مشاريع أفضل. عملاء عالميون. مسار واضح للارتقاء.',
       ctaText: 'قدّم طلبك في دقيقتين',
       ctaHref: '/for-consultants',
-      badge: 'دعوة مباشرة لمشروع جديد · دبي / الرياض',
-      cardTitle: 'برنامج التحول الوطني وإدارة المشاريع (6 أشهر)',
-      cardTag: 'متطابق',
-      cardDesc: 'الترشيح بناءً على نتائجك الموثّقة · العائد السنوي الإضافي: +$30K – $40K',
-      checks: ['مشاريع مباشرة ✓', 'عملاء عالميون ✓', 'مسار ترقٍ واضح ✓'],
+      image: '/images/hero/hero-3-consultants.jpg',
+      imageAlt: 'مكتب استشاري زجاجي حديث يرمز إلى الفرص المباشرة للمستشارين المعتمدين',
+      badge: 'مسار الممارسين المعتمدين',
+      captionTitle: 'اعتماد مهني قائم على النتائج ومشاريع مباشرة',
+      captionMeta: '+$30K – $40K عائد سنوي إضافي متوقع',
     },
     {
       eyebrow: 'لشركات الاستشارات المتخصصة والمتوسطة',
@@ -99,11 +100,11 @@ const HOME_SLIDES = {
       sub: 'العملاء المناسبون، وخبراء موثّقون جاهزون متى احتجت إليهم.',
       ctaText: 'سجّل شركتك الآن',
       ctaHref: '/for-consulting-firms',
+      image: '/images/hero/hero-4-firms.jpg',
+      imageAlt: 'واجهة برج مؤسسي حديث ترمز إلى توسع شركات الاستشارات',
       badge: 'طاقة استيعابية مرنة ومعتمدة',
-      cardTitle: 'فريق الشركة + شبكة OptimIQ المعتمدة',
-      cardTag: '$0 رواتب إضافية',
-      cardDesc: 'استعد ما بين $700K – $1M سنوياً من المشاريع الفائتة دون رواتب ثابتة إضافية.',
-      checks: ['فريق الشركة ✓', '+OptimIQ ✓', 'علامتك لك ✓'],
+      captionTitle: 'توسّع في تنفيذ المشاريع دون رواتب ثابتة إضافية',
+      captionMeta: '$700K – $1M إمكانية استعادة الأعمال سنوياً',
     },
   ],
 };
@@ -122,115 +123,24 @@ const PRACTICE_DOMAINS = [
 
 export function HomeClient() {
   const { lang, isAr } = useLanguage();
-  const [slideIdx, setSlideIdx] = useState(0);
-
   const slides = HOME_SLIDES[lang];
-  const slide = slides[slideIdx];
 
   return (
     <div className="fade-enter">
-      {/* HERO MASTHEAD */}
-      <section className="surface-dark relative overflow-hidden py-16 lg:py-24 hairline-bottom">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#123B34] border border-[#2E8C77]/60 text-[11px] font-bold tracking-[0.18em] uppercase text-[#7BD5C2]">
-                <span>{slide.eyebrow}</span>
-              </div>
-
-              <h1 className="serif-brand text-4xl sm:text-5xl lg:text-[64px] font-bold leading-[1.08] text-[#F4FBF9]">
-                {slide.headline}
-              </h1>
-
-              <p className="text-lg sm:text-xl text-[#DFEFEA] max-w-2xl leading-relaxed">
-                {slide.sub}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                {slide.ctaHref.startsWith('#') ? (
-                  <a href={slide.ctaHref} className="btn-mint px-7 py-4 rounded-xl text-sm">
-                    {slide.ctaText}
-                  </a>
-                ) : (
-                  <Link href={slide.ctaHref} className="btn-mint px-7 py-4 rounded-xl text-sm">
-                    {slide.ctaText}
-                  </Link>
-                )}
-                <Link href="/calculators" className="btn-outline-mint px-6 py-4 rounded-xl text-sm">
-                  {isAr ? 'اعرف القيمة التي نضيفها' : 'Know the value we add'}
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="bg-[#123B34]/90 border border-[#2E8C77] rounded-3xl p-6 sm:p-7 shadow-2xl space-y-4">
-                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.16em] text-[#7BD5C2] pb-3 border-b border-[#2E8C77]/50">
-                  <span>{slide.badge}</span>
-                </div>
-                <div className="p-5 rounded-2xl bg-[#0C2E2A] border border-[#7BD5C2] text-[#F4FBF9] space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="serif-brand text-xl font-bold">{slide.cardTitle}</span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#7BD5C2] text-[#0C2E2A] text-[10px] font-extrabold whitespace-nowrap flex-shrink-0">
-                      {slide.cardTag}
-                    </span>
-                  </div>
-                  <p className="text-xs text-[#DFEFEA] leading-relaxed">{slide.cardDesc}</p>
-                  <div className="grid grid-cols-3 gap-2 pt-2 text-[11px] text-[#9FE7D6] text-center">
-                    {slide.checks.map((c) => (
-                      <div key={c} className="p-2 rounded bg-[#123B34]">
-                        {c}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setSlideIdx((prev) => (prev + 3) % 4)}
-                    className="px-3.5 py-2 rounded-lg bg-[#0C2E2A] border border-[#2E8C77] text-xs font-bold text-[#9FE7D6] hover:border-[#7BD5C2]"
-                  >
-                    ←
-                  </button>
-                  <span className="text-xs font-mono text-[#7BD5C2]">{slideIdx + 1} / 4</span>
-                  <button
-                    type="button"
-                    onClick={() => setSlideIdx((prev) => (prev + 1) % 4)}
-                    className="px-3.5 py-2 rounded-lg bg-[#0C2E2A] border border-[#2E8C77] text-xs font-bold text-[#9FE7D6] hover:border-[#7BD5C2]"
-                  >
-                    →
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Audience Selector Bar */}
-          <div className="mt-12 pt-8 border-t border-[#2E8C77]/35 flex flex-wrap gap-3">
-            {(
-              [
-                { idx: 0, en: '01 · Proven, Not Polished', ar: '01 · مُثبَتٌ بالإنجاز' },
-                { idx: 1, en: '02 · For Clients', ar: '02 · للعملاء' },
-                { idx: 2, en: '03 · For Consultants', ar: '03 · للمستشارين' },
-                { idx: 3, en: '04 · For Consulting Firms', ar: '04 · لشركات الاستشارات' },
-              ] as const
-            ).map((tab) => (
-              <button
-                key={tab.idx}
-                type="button"
-                onClick={() => setSlideIdx(tab.idx)}
-                className={
-                  slideIdx === tab.idx
-                    ? 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-[#7BD5C2] text-[#0C2E2A]'
-                    : 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-[#123B34] text-[#DFEFEA] border border-[#2E8C77]/50 hover:border-[#7BD5C2]'
-                }
-              >
-                {isAr ? tab.ar : tab.en}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* HERO MASTHEAD — ASYMMETRIC SPLIT (5-COL COPY / 7-COL EDITORIAL IMAGE SLIDER) */}
+      <HeroSplitSlider
+        slides={slides}
+        secondaryCta={{
+          label: isAr ? 'اعرف القيمة التي نضيفها' : 'Know the value we add',
+          href: '/calculators',
+        }}
+        tabs={[
+          { idx: 0, label: isAr ? '01 · مُثبَتٌ بالإنجاز' : '01 · Proven, Not Polished' },
+          { idx: 1, label: isAr ? '02 · للعملاء' : '02 · For Clients' },
+          { idx: 2, label: isAr ? '03 · للمستشارين' : '03 · For Consultants' },
+          { idx: 3, label: isAr ? '04 · لشركات الاستشارات' : '04 · For Consulting Firms' },
+        ]}
+      />
 
       {/* NINE ADVISORY DOMAINS TICKER (Moved upwards per client feedback) */}
       <section className="py-5 surface-mist hairline-bottom overflow-hidden">

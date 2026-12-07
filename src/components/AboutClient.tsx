@@ -59,7 +59,7 @@ export function AboutClient() {
                 <div className="serif-brand text-2xl font-bold text-[#F4FBF9]">
                   Optim<span className="text-[#7BD5C2]">IQ</span> Consultus
                 </div>
-                <div className="text-[10px] uppercase tracking-[0.14em] text-[#9FE7D6]">
+                <div className="text-[10px] uppercase tracking-[0.14em] text-[#9FE7D6] mt-1">
                   {isAr
                     ? 'خبرة عالمية | تأثير مترابط | نتائج مُثبتة'
                     : 'Global Expertise | Connected Impact | Optimized Results'}
