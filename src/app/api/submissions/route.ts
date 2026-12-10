@@ -1,6 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { insertRow } from '@/lib/db';
+import { DuplicateEmailError, createUser } from '@/lib/createUser';
+import {
+  checkRateLimit,
+  getClientIp,
+  isBotSubmission,
+  isPayloadTooLarge,
+  isSafeProfileUrl,
+  verifySameOrigin,
+} from '@/lib/security';
 
 const langSchema = z.enum(['en', 'ar']).default('en');
 
@@ -26,7 +35,12 @@ const consultantSchema = z.object({
   phone: z.string().trim().min(5, 'Phone or WhatsApp is required').max(64),
   experienceYears: z.string().trim().min(1).max(40),
   mainDomain: z.string().trim().min(2).max(120),
-  profileUrl: z.string().trim().min(4, 'LinkedIn URL or CV link is required').max(512),
+  profileUrl: z
+    .string()
+    .trim()
+    .min(4, 'LinkedIn URL or CV link is required')
+    .max(512)
+    .refine(isSafeProfileUrl, 'Invalid profile URL scheme'),
   startingTier: z.string().trim().max(80).optional().default(''),
   estimatedUpside: z.string().trim().max(60).optional().default(''),
   language: langSchema,
@@ -64,7 +78,45 @@ const submissionSchema = z.discriminatedUnion('kind', [
 
 export async function POST(req: NextRequest) {
   try {
+    if (!verifySameOrigin(req)) {
+      return NextResponse.json(
+        { ok: false, error: 'Cross-origin request rejected.' },
+        { status: 403 }
+      );
+    }
+
+    if (isPayloadTooLarge(req, 32_768)) {
+      return NextResponse.json(
+        { ok: false, error: 'Request payload is too large.' },
+        { status: 413 }
+      );
+    }
+
+    const ip = getClientIp(req);
+    const rate = checkRateLimit(`submissions:${ip}`, 8, 10 * 60 * 1000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { ok: false, error: 'Too many submissions. Please wait a few minutes and try again.' },
+        { status: 429, headers: { 'Retry-After': String(rate.retryAfterSec) } }
+      );
+    }
+
     const body = await req.json();
+
+    if (
+      body &&
+      typeof body === 'object' &&
+      isBotSubmission({
+        websiteHp: typeof body.websiteHp === 'string' ? body.websiteHp : undefined,
+        formLoadedAt: typeof body.formLoadedAt === 'number' ? body.formLoadedAt : undefined,
+      })
+    ) {
+      return NextResponse.json(
+        { ok: false, error: 'Submission rejected by automated spam protection.' },
+        { status: 400 }
+      );
+    }
+
     const parsed = submissionSchema.safeParse(body);
 
     if (!parsed.success) {
@@ -82,6 +134,22 @@ export async function POST(req: NextRequest) {
     let insertId = 0;
 
     if (data.kind === 'client') {
+      const account = await createUser({
+        userType: 'client',
+        email: data.workEmail,
+        language: data.language,
+        profile: {
+          contactName: data.fullName,
+          organizationName: data.organization,
+          phone: data.phone,
+          needType: data.needType,
+          domainArea: data.domainArea,
+          summary: data.summary,
+          plannedBudget: data.plannedBudget,
+          estimatedValueKept: data.estimatedValueKept,
+        },
+      });
+
       insertId = await insertRow(
         `INSERT INTO client_inquiries
          (full_name, work_email, phone, organization, need_type, domain_area, summary, planned_budget, estimated_value_kept, language)
@@ -99,7 +167,38 @@ export async function POST(req: NextRequest) {
           data.language,
         ]
       );
-    } else if (data.kind === 'consultant') {
+
+      return NextResponse.json(
+        {
+          ok: true,
+          id: insertId,
+          kind: data.kind,
+          userId: account.userId,
+          publicId: account.publicId,
+          profileId: account.profileId,
+        },
+        { status: 201 }
+      );
+    }
+
+    if (data.kind === 'consultant') {
+      const account = await createUser({
+        userType: 'consultant',
+        email: data.workEmail,
+        language: data.language,
+        profile: {
+          fullName: data.fullName,
+          phone: data.phone,
+          roles: [data.roleType],
+          roleType: data.roleType,
+          experienceYears: data.experienceYears,
+          mainDomain: data.mainDomain,
+          profileUrl: data.profileUrl,
+          startingTier: data.startingTier,
+          estimatedUpside: data.estimatedUpside,
+        },
+      });
+
       insertId = await insertRow(
         `INSERT INTO consultant_applications
          (role_type, full_name, work_email, phone, experience_years, main_domain, profile_url, starting_tier, estimated_upside, language)
@@ -117,7 +216,36 @@ export async function POST(req: NextRequest) {
           data.language,
         ]
       );
-    } else if (data.kind === 'firm') {
+
+      return NextResponse.json(
+        {
+          ok: true,
+          id: insertId,
+          kind: data.kind,
+          userId: account.userId,
+          publicId: account.publicId,
+          profileId: account.profileId,
+        },
+        { status: 201 }
+      );
+    }
+
+    if (data.kind === 'firm') {
+      const account = await createUser({
+        userType: 'firm',
+        email: data.workEmail,
+        language: data.language,
+        profile: {
+          firmLegalName: data.firmName,
+          contactName: data.contactNameTitle,
+          phone: data.phone,
+          needType: data.needType,
+          primaryDomain: data.primaryDomain,
+          firmSize: data.firmSize,
+          estimatedWinback: data.estimatedWinback,
+        },
+      });
+
       insertId = await insertRow(
         `INSERT INTO firm_partnerships
          (firm_name, contact_name_title, work_email, phone, need_type, primary_domain, firm_size, estimated_winback, language)
@@ -134,17 +262,39 @@ export async function POST(req: NextRequest) {
           data.language,
         ]
       );
-    } else {
-      insertId = await insertRow(
-        `INSERT INTO contact_messages
-         (full_name, email, phone, sender_role, message, language)
-         VALUES (?, ?, ?, ?, ?, ?)`,
-        [data.fullName, data.email, data.phone, data.senderRole, data.message, data.language]
+
+      return NextResponse.json(
+        {
+          ok: true,
+          id: insertId,
+          kind: data.kind,
+          userId: account.userId,
+          publicId: account.publicId,
+          profileId: account.profileId,
+        },
+        { status: 201 }
       );
     }
 
+    insertId = await insertRow(
+      `INSERT INTO contact_messages
+       (full_name, email, phone, sender_role, message, language)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [data.fullName, data.email, data.phone, data.senderRole, data.message, data.language]
+    );
+
     return NextResponse.json({ ok: true, id: insertId, kind: data.kind }, { status: 201 });
   } catch (error) {
+    if (error instanceof DuplicateEmailError) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            'An account with this email is already registered. Please log in to the Members Portal.',
+        },
+        { status: 409 }
+      );
+    }
     console.error('Submission API error:', error);
     return NextResponse.json(
       {

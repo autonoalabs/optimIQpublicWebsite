@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { NineArcRiseMark } from './BrandMark';
+import { FilmPlayer } from './FilmPlayer';
 import { useLanguage } from '@/context/LanguageContext';
 
 export function AboutClient() {
@@ -72,6 +73,24 @@ export function AboutClient() {
               <div className="text-[#7BD5C2] font-bold pt-1">optimiqconsultus.com</div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="py-16 surface-dark hairline-bottom">
+        <div className="max-w-5xl mx-auto px-4 space-y-6">
+          <div className="text-center space-y-2">
+            <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#7BD5C2]">
+              {isAr ? 'الفيلم التعريفي' : 'BRAND FILM'}
+            </div>
+            <h2 className="serif-brand text-3xl font-bold text-[#F4FBF9]">
+              {isAr ? 'لماذا تتفوّق النتائج على السير الذاتية' : 'Why Proven Execution Beats Nice CVs'}
+            </h2>
+          </div>
+          <FilmPlayer
+            filmNumber={5}
+            titleEn="FILM 05 · ABOUT OPTIMIQ CONSULTUS"
+            titleAr="الفيلم 05 · عن OPTIMIQ CONSULTUS"
+          />
         </div>
       </section>
 

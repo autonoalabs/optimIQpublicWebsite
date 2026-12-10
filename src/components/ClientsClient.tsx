@@ -118,6 +118,8 @@ export function ClientsClient() {
   const [summary, setSummary] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [websiteHp, setWebsiteHp] = useState('');
+  const [formLoadedAt] = useState(() => Date.now());
 
   const handleSlideAction = (action: 'next' | 'form' | 'calc', goNext: () => void) => {
     if (action === 'next') goNext();
@@ -154,6 +156,8 @@ export function ClientsClient() {
           plannedBudget: benchmark.budget,
           estimatedValueKept: benchmark.totalKept,
           language: lang,
+          websiteHp,
+          formLoadedAt,
         }),
       });
       const data = await res.json();
@@ -268,13 +272,19 @@ export function ClientsClient() {
               <span className="text-[#7BD5C2] font-bold">✓ {isAr ? 'مرتبط' : 'Linked'}</span>
             </div>
 
-            {errorMsg && (
-              <div className="mb-4 p-3.5 rounded-xl bg-red-50 border border-red-300 text-red-900 text-xs font-semibold">
-                {errorMsg}
-              </div>
-            )}
-
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+              <div className="sr-only" aria-hidden="true">
+                <label htmlFor="client-website-hp">Company Website</label>
+                <input
+                  id="client-website-hp"
+                  name="websiteHp"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={websiteHp}
+                  onChange={(e) => setWebsiteHp(e.target.value)}
+                />
+              </div>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="client-full-name" className="block text-xs font-bold uppercase text-[#0C2E2A] mb-1">
@@ -390,6 +400,12 @@ export function ClientsClient() {
                   className="w-full px-4 py-3 rounded-xl border border-[#2E8C77]/50 bg-[#F4FBF9] text-sm"
                 />
               </div>
+
+              {errorMsg && (
+                <div role="alert" className="p-3.5 rounded-xl bg-red-50 border border-red-300 text-red-900 text-xs font-semibold">
+                  {errorMsg}
+                </div>
+              )}
 
               <div className="pt-3 flex flex-wrap items-center justify-between gap-4">
                 <button

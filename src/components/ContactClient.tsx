@@ -16,6 +16,8 @@ export function ContactClient() {
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [websiteHp, setWebsiteHp] = useState('');
+  const [formLoadedAt] = useState(() => Date.now());
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,6 +41,8 @@ export function ContactClient() {
           senderRole,
           message,
           language: lang,
+          websiteHp,
+          formLoadedAt,
         }),
       });
       const data = await res.json();
@@ -82,13 +86,19 @@ export function ContactClient() {
               {isAr ? 'نرد خلال يوم عمل واحد.' : 'We reply within 1 business day.'}
             </p>
 
-            {errorMsg && (
-              <div className="mb-4 p-3.5 rounded-xl bg-red-50 border border-red-300 text-red-900 text-xs font-semibold">
-                {errorMsg}
-              </div>
-            )}
-
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+              <div className="sr-only" aria-hidden="true">
+                <label htmlFor="contact-website-hp">Company Website</label>
+                <input
+                  id="contact-website-hp"
+                  name="websiteHp"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={websiteHp}
+                  onChange={(e) => setWebsiteHp(e.target.value)}
+                />
+              </div>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="contact-full-name" className="block text-xs font-bold uppercase text-[#0C2E2A] mb-1">
@@ -167,6 +177,12 @@ export function ContactClient() {
                 />
               </div>
 
+              {errorMsg && (
+                <div role="alert" className="p-3.5 rounded-xl bg-red-50 border border-red-300 text-red-900 text-xs font-semibold">
+                  {errorMsg}
+                </div>
+              )}
+
               <button
                 type="submit"
                 disabled={submitting}
@@ -206,13 +222,9 @@ export function ContactClient() {
                 </a>
               </div>
               <div>
-                <strong className="text-[#7BD5C2]">Direct Lines:</strong>{' '}
+                <strong className="text-[#7BD5C2]">Direct Line:</strong>{' '}
                 <a href="tel:+919168772020" className="text-[#F4FBF9] font-semibold">
                   +91 9168772020
-                </a>{' '}
-                ·{' '}
-                <a href="tel:+97140000000" className="text-[#F4FBF9] font-semibold">
-                  +971 4 000 0000
                 </a>
               </div>
             </div>
