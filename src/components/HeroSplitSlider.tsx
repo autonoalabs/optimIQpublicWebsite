@@ -115,49 +115,52 @@ export function HeroSplitSlider({
 
           {/* RIGHT: LARGE HERO IMAGE SLIDER */}
           <div className="lg:col-span-7">
-            <div className="relative w-full aspect-[16/10] lg:h-[460px] xl:h-[520px] lg:aspect-auto rounded-3xl overflow-hidden border border-[#7BD5C2]/30 shadow-[0_32px_80px_-20px_rgba(0,0,0,0.65)] bg-[#123B34]">
-              {slides.map((item, idx) => {
-                const isActive = idx === safeIdx;
-                return (
-                  <div
-                    key={`${item.image}-${idx}`}
-                    aria-hidden={!isActive}
-                    className={`absolute inset-0 transition-all duration-700 ease-out ${
-                      isActive
-                        ? 'opacity-100 scale-100 z-10'
-                        : 'opacity-0 scale-[1.03] z-0 pointer-events-none'
-                    }`}
-                  >
-                    <Image
-                      src={item.image}
-                      alt={item.imageAlt}
-                      fill
-                      priority={idx === 0}
-                      sizes="(max-width: 1024px) 100vw, 58vw"
-                      className="object-cover object-center"
-                    />
-                    <div className="absolute inset-0 bg-[#0C2E2A]/20 mix-blend-multiply" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0C2E2A]/95 via-[#0C2E2A]/20 to-[#0C2E2A]/15" />
-                  </div>
-                );
-              })}
+            <div className="relative rounded-3xl overflow-hidden border border-[#7BD5C2]/30 shadow-[0_32px_80px_-20px_rgba(0,0,0,0.65)] bg-[#123B34]">
+              {/* Image stage: unobstructed on mobile, full-bleed canvas on sm+ */}
+              <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] lg:h-[460px] xl:h-[520px] lg:aspect-auto overflow-hidden">
+                {slides.map((item, idx) => {
+                  const isActive = idx === safeIdx;
+                  return (
+                    <div
+                      key={`${item.image}-${idx}`}
+                      aria-hidden={!isActive}
+                      className={`absolute inset-0 transition-all duration-700 ease-out ${
+                        isActive
+                          ? 'opacity-100 scale-100 z-10'
+                          : 'opacity-0 scale-[1.03] z-0 pointer-events-none'
+                      }`}
+                    >
+                      <Image
+                        src={item.image}
+                        alt={item.imageAlt}
+                        fill
+                        priority={idx === 0}
+                        sizes="(max-width: 1024px) 100vw, 58vw"
+                        className="object-cover object-center"
+                      />
+                      <div className="absolute inset-0 bg-[#0C2E2A]/15 sm:bg-[#0C2E2A]/20 mix-blend-multiply" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0C2E2A]/45 via-transparent to-[#0C2E2A]/20 sm:from-[#0C2E2A]/95 sm:via-[#0C2E2A]/20 sm:to-[#0C2E2A]/15" />
+                    </div>
+                  );
+                })}
 
-              {/* Top-start category pill */}
-              <div className="absolute top-4 start-4 sm:top-5 sm:start-5 z-20">
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0C2E2A]/75 backdrop-blur-md border border-[#7BD5C2]/35 text-[10px] font-bold tracking-[0.16em] uppercase text-[#9FE7D6]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#7BD5C2]" />
-                  <span>{slide.badge}</span>
-                </span>
+                {/* Top-start category pill */}
+                <div className="absolute top-3 start-3 sm:top-5 sm:start-5 z-20">
+                  <span className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-[#0C2E2A]/80 backdrop-blur-md border border-[#7BD5C2]/35 text-[10px] font-bold tracking-[0.16em] uppercase text-[#9FE7D6]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#7BD5C2]" />
+                    <span>{slide.badge}</span>
+                  </span>
+                </div>
               </div>
 
-              {/* Bottom floating glassmorphic caption & controls */}
-              <div className="absolute bottom-4 inset-x-4 sm:bottom-5 sm:inset-x-5 z-20">
-                <div className="backdrop-blur-md bg-[#0C2E2A]/80 border border-[#7BD5C2]/30 rounded-2xl px-4 py-3 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              {/* Caption & controls: docked cleanly below image on mobile, floating glassmorphic bar on sm+ */}
+              <div className="relative sm:absolute sm:bottom-5 sm:inset-x-5 z-20">
+                <div className="bg-[#0E332D] border-t border-[#7BD5C2]/20 px-4 py-3.5 sm:backdrop-blur-md sm:bg-[#0C2E2A]/80 sm:border sm:border-[#7BD5C2]/30 sm:rounded-2xl sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="serif-brand text-sm sm:text-base font-bold text-[#F4FBF9] truncate">
+                    <div className="serif-brand text-sm sm:text-base font-bold text-[#F4FBF9] sm:truncate leading-snug">
                       {slide.captionTitle}
                     </div>
-                    <div className="text-[11px] sm:text-xs text-[#9FE7D6] truncate mt-0.5">
+                    <div className="text-[11px] sm:text-xs text-[#9FE7D6] sm:truncate mt-0.5 leading-snug">
                       {slide.captionMeta}
                     </div>
                   </div>
