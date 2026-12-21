@@ -33,7 +33,10 @@ Production-ready, SEO-optimized, bilingual (**English LTR / Arabic RTL**) web ap
 | Styling | **Tailwind CSS** + Custom CSS | `3.4.17` |
 | Icons | **Lucide React** | `^0.460.0` |
 | Validation | **Zod** | `^3.23.8` |
-| Database | **MySQL** (`mysql2/promise`) | `^3.11.5` (MySQL 8.0+ compatible) |
+| Auth Hashing | **bcryptjs** | `^3.0.3` (cost 12 for portal account provisioning) |
+| Email | **Nodemailer** | SMTP welcome emails with temporary portal password |
+| AI Assistant | **Google GenAI SDK** (`@google/genai`) | Optional, gated by `AI_ASSISTANT_ENABLED` |
+| Database | **MySQL** (`mysql2/promise`) | `^3.11.5` (MySQL 8.0+ compatible; schema owned by backend repo) |
 | Fonts | `next/font/google` | `Plus Jakarta Sans`, `Inter`, `IBM Plex Sans Arabic` |
 
 ---
@@ -52,17 +55,19 @@ OptimIQ_Public_Website/
 ├── tailwind.config.ts                # 11-color brand palette & CSS font-variable mapping
 ├── tsconfig.json                     # TypeScript compiler config (`@/*` -> `./src/*`)
 ├── optimiq_public_website_2.html     # Original static HTML reference snapshot
-├── README.md                         # Project documentation & Git branching strategy
+├── README.md                         # Project documentation, DevOps guide & Git branching strategy
 │
-├── db/
-│   └── schema.sql                    # MySQL database & 4-table DDL schema
+├── scripts/
+│   ├── check-env.mjs                 # Pre-build/pre-deploy environment validator (no secrets printed)
+│   └── upload-rag-doc.mjs            # Optional Gemini File Search RAG uploader
 │
 └── src/
     ├── app/                          # Next.js App Router (routes, metadata, SEO, APIs)
     │   ├── globals.css               # Tailwind layers, brand CSS variables, sliders, marquee
-    │   ├── layout.tsx                # Root SSR layout, fonts, global JSON-LD, Header/Footer
+    │   ├── layout.tsx                # Root SSR layout, fonts, global JSON-LD, Header/Footer, AI widget
     │   ├── loading.tsx               # App Router route-transition loading spinner
     │   ├── page.tsx                  # `/` Home route + metadata
+    │   ├── apple-icon.tsx            # Dynamic Apple touch icon
     │   ├── icon.tsx                  # Dynamic 64x64 Edge-rendered favicon (`/icon`)
     │   ├── opengraph-image.tsx       # Dynamic 1200x630 Edge-rendered OG card (`/opengraph-image`)
     │   ├── manifest.ts               # Web App Manifest (`/manifest.webmanifest`)
@@ -79,11 +84,14 @@ OptimIQ_Public_Website/
     │   ├── thank-you/page.tsx        # `/thank-you` route (`noindex, nofollow`)
     │   │
     │   └── api/
-    │       ├── health/route.ts       # `GET /api/health` — MySQL & schema connectivity check
-    │       └── submissions/route.ts  # `POST /api/submissions` — Zod-validated form persistence
+    │       ├── assistant/route.ts    # `POST /api/assistant` — Gemini assistant (gated by `AI_ASSISTANT_ENABLED`)
+    │       ├── health/route.ts       # `GET /api/health` — MySQL connectivity check (`SELECT 1`, no DDL)
+    │       ├── submissions/route.ts  # `POST /api/submissions` — intake persistence + account creation + email
+    │       └── users/route.ts        # `POST /api/users` — direct transactional user creation API
     │
     ├── components/                   # Reusable UI & page client components
     │   ├── AboutClient.tsx           # About page UI + visiting card replica
+    │   ├── AiAssistantWidget.tsx     # Floating AI assistant widget (disabled when `AI_ASSISTANT_ENABLED = false`)
     │   ├── BrandMark.tsx             # `NineArcRiseMark` & `NineDotsTrail` brand SVGs
     │   ├── Calculators.tsx           # `ClientCalculator`, `ConsultantCalculator`, `FirmCalculator`
     │   ├── CalculatorsHubClient.tsx  # Tabbed calculator hub (`/calculators`)
@@ -92,9 +100,11 @@ OptimIQ_Public_Website/
     │   ├── ConceptModal.tsx          # Bilingual Executive Concept Notes & Guides modal
     │   ├── ConsultantsClient.tsx     # For Consultants page UI + calculator + application form
     │   ├── ContactClient.tsx         # Contact page UI + direct lines + contact form
-    │   ├── FilmPlayer.tsx            # Interactive 16:9 storyboard film player (Films 1–5)
+    │   ├── FaqSection.tsx            # Bilingual FAQ accordion + AI assistant CTA
+    │   ├── FilmPlayer.tsx            # Interactive 16:9 storyboard / YouTube video player
     │   ├── FirmsClient.tsx           # For Consulting Firms page UI + calculator + registration form
-    │   ├── HomeClient.tsx            # Home page UI (Hero slider, domains ticker, Selection Gap)
+    │   ├── HeroVideoSection.tsx      # Hero manual-only text slider + static video player
+    │   ├── HomeClient.tsx            # Home page UI (HeroVideoSection, domains ticker, Selection Gap)
     │   ├── JsonLd.tsx                # `<script type="application/ld+json">` renderer
     │   ├── SiteFooter.tsx            # Global footer with links, contact details, NineDotsTrail
     │   ├── SiteHeader.tsx            # Top utility ribbon, sticky header, Get Started menu, drawer
@@ -105,12 +115,19 @@ OptimIQ_Public_Website/
     │
     ├── data/
     │   ├── calculators.ts            # Pure benchmark math models & currency/range formatters
+    │   ├── faqs.ts                   # Bilingual page FAQs + `AI_ASSISTANT_ENABLED` toggle
     │   └── films.ts                  # Bilingual storyboard scenes for Films 1 through 5
     │
     └── lib/
-        ├── db.ts                     # Pooled `mysql2/promise` client & `ensureSchema()` bootstrap
-        └── seo.ts                    # `buildPageMetadata()` canonical, hreflang, OG & Twitter helper
+        ├── createUser.ts             # Transactional portal user creation (aligned to backend `cta_*` schema)
+        ├── db.ts                     # Pooled `mysql2/promise` client & `checkConnection()` (no DDL)
+        ├── email.ts                  # Bilingual Nodemailer welcome email with temporary password
+        ├── env.ts                    # Centralized `APP_ENV`, runtime URL, and SMTP config resolver
+        ├── security.ts               # Rate limiting, same-origin check, honeypot/timing, URL validation
+        └── seo.ts                    # `buildPageMetadata()`, `SITE_URL`, `MEMBERS_PORTAL_LOGIN_URL`
 ```
+
+> **Note:** Database schema definitions and incremental SQL migrations live in the **Members Portal backend repository** (`optimiq_ctq_backend`, `db/migrations/`). This website connects to the same shared MySQL database and runs no DDL statements at runtime.
 
 ---
 
@@ -157,12 +174,21 @@ src/app/layout.tsx (SSR Root + Fonts + Organization/WebSite JSON-LD)
 ## 4. File-by-File Code Reference
 
 ### `src/lib/`
-- **`src/lib/seo.ts`**: Exports `SITE_URL`, `SITE_NAME`, and `buildPageMetadata()`. Automatically sets canonical URLs, `en`/`ar`/`x-default` `alternates.languages`, Googlebot snippet/preview directives, OpenGraph, and Twitter card metadata.
-- **`src/lib/db.ts`**: Manages a singleton `mysql2/promise` connection pool (`globalThis.__optimiqMysqlPool`) with `utf8mb4`, `allowPublicKeyRetrieval` support for MySQL 8 `caching_sha2_password`, and `ensureSchema()` which auto-creates the database and all 4 tables if absent.
+- **`src/lib/env.ts`**: Centralized environment resolver (`APP_ENV` = `local` | `development` | `production`), runtime `SITE_URL` / `MEMBERS_PORTAL_LOGIN_URL` getters, SMTP validator, and automatic `[LOCAL]` / `[DEV]` email subject prefixes. Blocks `http://` and `localhost` URLs when `APP_ENV=production`.
+- **`src/lib/seo.ts`**: Exports `SITE_URL`, `SITE_NAME`, `MEMBERS_PORTAL_LOGIN_URL`, and `buildPageMetadata()` (canonical URLs, `en`/`ar`/`x-default` `hreflang`, Googlebot preview directives, OpenGraph, Twitter cards).
+- **`src/lib/db.ts`**: Singleton `mysql2/promise` connection pool (`DATABASE_URL` or `MYSQL_*`), `checkConnection()` (`SELECT 1`), and `insertRow()`. Performs **no** `CREATE DATABASE` / `CREATE TABLE` DDL; all schema migrations live in the backend repo.
+- **`src/lib/createUser.ts`**: Transactional portal account creation (`users` with `must_change_password = 1` + bcrypt cost-12 hash of a 14-char temp password, `organizations` for firm/client, `user_roles`, snake_case `cta_*` profile row, `user_selected_roles` matching `code` or `name`, and `cta_account_profiles`).
+- **`src/lib/email.ts`**: Sends bilingual (EN/AR) HTML-escaped welcome emails with the temporary password via Nodemailer. Never logs or returns plaintext passwords.
+- **`src/lib/security.ts`**: In-memory per-IP rate limiting, same-origin CSRF check, payload size guard, safe URL scheme validation, and honeypot/timing bot protection.
 
 ### `src/data/`
 - **`src/data/calculators.ts`**: Contains `CALC_MODEL` constants and pure calculation functions (`calcClients`, `calcExperts`, `calcFirms`), currency formatting (`fmtCurrency`, `formatRange`), and Arabic tier labels (`LEVEL_AR`).
+- **`src/data/faqs.ts`**: Typed bilingual (`en` / `ar`) page FAQs plus the single **`AI_ASSISTANT_ENABLED`** feature toggle (`false` disables the floating widget, FAQ CTA button, and `/api/assistant` with `503`).
 - **`src/data/films.ts`**: Typed bilingual (`en` / `ar`) scene definitions (`time`, `ost`, `vis`, `vo`) for Films `1`–`5`.
+
+### `src/components/`
+- **`HeroVideoSection.tsx`**: Manual-only hero text slider (Previous/Next arrows and indicator dots; no auto-advance) paired with `FilmPlayer`.
+- **`AiAssistantWidget.tsx` & `FaqSection.tsx`**: Bilingual FAQ accordion and AI assistant button/widget controlled by `AI_ASSISTANT_ENABLED` in `src/data/faqs.ts`.
 
 ### `src/context/`
 - **`src/context/LanguageContext.tsx`**: Provides `useLanguage()` (`{ lang, isAr, setLang, toggleLang }`). Initializes from `?lang=ar` query param or `localStorage` (`optimiq_lang`) and synchronizes `<html lang="..." dir="...">`.
@@ -214,22 +240,27 @@ Every view from the original single-file static site was split into a dedicated,
 
 ## 7. Database & API Layer (MySQL)
 
-### Schema (`db/schema.sql`)
-Database name: `optimiq_consultus` (`utf8mb4_unicode_ci`).
+### Schema Ownership (Single Source of Truth)
+This repository **does not own or auto-create database tables**. All schema definitions and incremental migrations (`CREATE TABLE IF NOT EXISTS`, `ALTER TABLE`) are owned by the **Members Portal backend repository** (`optimiq_ctq_backend`, `db/migrations/`).
 
-| Table | Source Route | Key Columns |
+Database: `optimiq_consultus` (`utf8mb4_unicode_ci`). Run migrations from the backend repo with `npm run db:migrate` before deploying schema changes.
+
+| Intake Table (Migration `017`) | Source Route | Purpose |
 |---|---|---|
-| `client_inquiries` | `/for-clients` | `full_name`, `work_email`, `phone`, `organization`, `need_type`, `domain_area`, `summary`, `planned_budget`, `estimated_value_kept`, `language`, `created_at` |
-| `consultant_applications` | `/for-consultants` | `role_type`, `full_name`, `work_email`, `phone`, `experience_years`, `main_domain`, `profile_url`, `starting_tier`, `estimated_upside`, `language`, `created_at` |
-| `firm_partnerships` | `/for-consulting-firms` | `firm_name`, `contact_name_title`, `work_email`, `phone`, `need_type`, `primary_domain`, `firm_size`, `estimated_winback`, `language`, `created_at` |
-| `contact_messages` | `/contact` | `full_name`, `email`, `phone`, `sender_role`, `message`, `language`, `created_at` |
+| `client_inquiries` | `/for-clients` | Raw client inquiry + calculator estimates + language |
+| `consultant_applications` | `/for-consultants` | Raw consultant application + calculator estimates + language |
+| `firm_partnerships` | `/for-consulting-firms` | Raw firm partnership request + calculator estimates + language |
+| `contact_messages` | `/contact` | General inquiries (does **not** create a portal login) |
+
+For `/for-clients`, `/for-consultants`, and `/for-consulting-firms`, `createUser.ts` also provisions the user's login in the shared portal tables (`users` with `must_change_password = 1`, `organizations` for firm/client, `user_roles`, snake_case `cta_client_leads` / `cta_candidates` / `cta_consulting_firms`, `user_selected_roles` for consultants, and `cta_account_profiles`). On first login to the Members Portal, the user is forced to replace their temporary password.
 
 ### API Endpoints
-- **`GET /api/health`** (`src/app/api/health/route.ts`)
-  - Calls `ensureSchema()` and `SELECT 1`. Returns `200 {"status":"ok","database":"connected"}` or `503 {"status":"degraded","database":"disconnected"}`.
-- **`POST /api/submissions`** (`src/app/api/submissions/route.ts`)
-  - Validates payloads using a Zod discriminated union (`kind: 'client' | 'consultant' | 'firm' | 'contact'`).
-  - Returns `201 {"ok":true,"id":<insertId>,"kind":"..."}` on success, `400` on validation errors, and a safe generic `500` message on server failure.
+- **`GET /api/health`** (`src/app/api/health/route.ts`) — Runs `SELECT 1` via `checkConnection()` (no DDL). Returns `200 {"status":"ok","database":"connected"}` or `503 {"status":"degraded","database":"disconnected"}`.
+- **`POST /api/submissions`** (`src/app/api/submissions/route.ts`) — Zod-validated discriminated union (`kind: 'client' | 'consultant' | 'firm' | 'contact'`).
+  - Creates the portal account (except `contact`), inserts into the intake table, sends the welcome email with the temporary password via SMTP, and returns `201 {"ok":true,"id":<id>,"kind":"...","emailSent":true|false}` (plus `userId`, `publicId`, `profileId` for account kinds).
+  - Never returns or logs the plaintext temporary password. Returns `409` on duplicate email, `400` on validation/bot check failure, `403` on cross-origin POST, `429` on rate limit.
+- **`POST /api/users`** (`src/app/api/users/route.ts`) — Direct transactional user creation endpoint (optional `INTERNAL_API_KEY` header `x-api-key`).
+- **`POST /api/assistant`** (`src/app/api/assistant/route.ts`) — Gemini AI Assistant endpoint (returns `503` while `AI_ASSISTANT_ENABLED = false`).
 
 ---
 
@@ -264,36 +295,53 @@ Strictly uses the 11-color **Nine Arc Rise** palette defined in `tailwind.config
 
 ---
 
-## 10. Local Setup, Scripts & Testing
+## 10. Local Setup, Environment Matrix & DevOps Guide
 
 ### 1. Prerequisites
 - **Node.js 20.x** (`node -v`)
-- **MySQL 8.0+** running locally
+- **MySQL 8.0+** migrated with the Members Portal backend repo (`npm run db:migrate`)
 
-### 2. Environment Configuration
+### 2. Environment Configuration (Local / Dev / Production)
+
+`.env.local` is gitignored and applies **only locally**. For **Dev/Staging** and **Production**, configure the same variables directly in your hosting platform's environment settings (e.g., Azure App Service → Environment variables).
+
 ```bash
 cp .env.example .env.local
 ```
-Update `.env.local`:
-```env
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-MYSQL_HOST=127.0.0.1
-MYSQL_PORT=3306
-MYSQL_USER=root
-MYSQL_PASSWORD=your_mysql_password
-MYSQL_DATABASE=optimiq_consultus
-```
 
-### 3. Install & Run
+| Variable | Scope | Local | Development / Staging | Production |
+|---|---|---|---|---|
+| `APP_ENV` | Runtime | `local` | `development` | `production` |
+| `NEXT_PUBLIC_SITE_URL` | **Build-time** | `http://localhost:3000` | `https://<dev-web-domain>` | `https://optimiqconsultus.com` |
+| `SITE_URL` | Runtime | `http://localhost:3000` | `https://<dev-web-domain>` | `https://optimiqconsultus.com` |
+| `NEXT_PUBLIC_MEMBERS_LOGIN_URL` | **Build-time** | `http://localhost:3001/login` | `https://<dev-portal-domain>/login` | `https://<prod-portal-domain>/login` |
+| `MEMBERS_PORTAL_LOGIN_URL` | Runtime (emails/APIs) | `http://localhost:3001/login` | `https://<dev-portal-domain>/login` | `https://<prod-portal-domain>/login` |
+| `MYSQL_HOST` / `PORT` / `USER` / `PASSWORD` / `DATABASE` *(or `DATABASE_URL`)* | Runtime | `127.0.0.1:3306` / `optimiq_consultus` | Shared dev DB | Shared prod DB (**never `u177010155_optimiq_sitedb`**) |
+| `SMTP_HOST` / `PORT` / `USER` / `PASSWORD` / `FROM` / `SECURE` | Runtime | Hostinger/SMTP (`465` + `true`, or `587` + `false`) | Same 6-key contract | Same 6-key contract |
+| `INTERNAL_API_KEY` *(optional)* | Runtime | Optional | Set if exposing `/api/users` | Set if exposing `/api/users` |
+| `GEMINI_API_KEY` *(optional)* | Runtime | Only if `AI_ASSISTANT_ENABLED = true` | Optional | Optional |
+
+**Important DevOps rules:**
+- **Rebuild & redeploy** whenever `NEXT_PUBLIC_SITE_URL` or `NEXT_PUBLIC_MEMBERS_LOGIN_URL` changes (Next.js bakes `NEXT_PUBLIC_*` at build time). `SITE_URL` and `MEMBERS_PORTAL_LOGIN_URL` take effect immediately at runtime for emails and APIs.
+- **Email safety:** When `APP_ENV=local` or `development`, welcome email subjects are prefixed with `[LOCAL]` or `[DEV]`. When `APP_ENV=production`, `src/lib/env.ts` blocks `http://` and `localhost` portal URLs.
+- **Sender match:** `SMTP_FROM` domain must match your authenticated SMTP mailbox domain.
+- **Never commit `.env.local`** or log/expose secrets.
+
+### 3. Install, Validate & Run
 ```bash
 npm install
-npm run dev       # Clears stale .next cache via predev, then starts dev server
+npm run check:env   # Validates URLs, DB vars, SMTP completeness & HTTPS/localhost rules
+npm run dev         # Clears stale .next cache via predev, then starts dev server
 ```
-Or for production:
+For production / CI:
 ```bash
-npm run build     # Typechecks, lints, and builds production bundle
-npm run start     # Serves production build on port 3000
+npm run check:env
+npm run typecheck
+npm run lint
+npm run build
+npm run start       # Serves production build
 ```
+Verify after deployment: `GET https://<domain>/api/health` → `200 {"status":"ok","database":"connected"}`.
 
 ### 4. Available Scripts
 | Script | Purpose |
@@ -304,6 +352,7 @@ npm run start     # Serves production build on port 3000
 | `npm run start` | Starts Next.js production server |
 | `npm run lint` | Runs ESLint (`next/core-web-vitals`) |
 | `npm run typecheck` | Runs `tsc --noEmit` |
+| `npm run check:env` | Validates environment configuration safely (never prints secret values) |
 
 ---
 
