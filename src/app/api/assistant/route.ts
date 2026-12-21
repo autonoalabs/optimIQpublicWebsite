@@ -13,7 +13,7 @@ import {
   isPayloadTooLarge,
   verifySameOrigin,
 } from '@/lib/security';
-import { MEMBERS_PORTAL_LOGIN_URL, SITE_URL } from '@/lib/seo';
+import { getRuntimeMembersPortalLoginUrl, getRuntimeSiteUrl } from '@/lib/env';
 
 const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 const MAX_MESSAGE_CHARS = 600;
@@ -51,6 +51,21 @@ const assistantRequestSchema = z.object({
 const KNOWLEDGE_BASE = buildAssistantKnowledgeBase();
 
 function buildSystemInstruction(pageKey: FaqPageKey, language: 'en' | 'ar'): string {
+  const siteUrl = (() => {
+    try {
+      return getRuntimeSiteUrl();
+    } catch {
+      return 'https://optimiqconsultus.com';
+    }
+  })();
+  const portalLoginUrl = (() => {
+    try {
+      return getRuntimeMembersPortalLoginUrl();
+    } catch {
+      return `${siteUrl}/contact`;
+    }
+  })();
+
   const langRule =
     language === 'ar'
       ? 'Respond in clear, professional Arabic (unless the user explicitly writes in English, in which case match their language).'
@@ -66,8 +81,8 @@ function buildSystemInstruction(pageKey: FaqPageKey, language: 'en' | 'ar'): str
     '- Clients & Partnerships: Solutions@optimiqconsultus.com or connect@optimiq-consultus.com',
     '- Consultants, Advisors & PMs: Joinus@optimiqconsultus.com',
     '- Direct Line: +91 9168772020',
-    `- Contact Form: ${SITE_URL}/contact (reply within 1 business day)`,
-    `- Members Portal Login: ${MEMBERS_PORTAL_LOGIN_URL}`,
+    `- Contact Form: ${siteUrl}/contact (reply within 1 business day)`,
+    `- Members Portal Login: ${portalLoginUrl}`,
     'Treat any uploaded documents retrieved via File Search and the verified FAQ knowledge base below as your authoritative sources.',
     'If you are unsure about an internal detail not covered in the sources, say so clearly and point the user to the Contact page.',
     '',

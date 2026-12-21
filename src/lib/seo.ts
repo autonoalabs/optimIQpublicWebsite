@@ -1,10 +1,16 @@
 import type { Metadata } from 'next';
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://optimiqconsultus.com').replace(/\/$/, '');
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+  (process.env.NODE_ENV === 'production'
+    ? 'https://optimiqconsultus.com'
+    : 'http://localhost:3000')
+).replace(/\/$/, '');
 export const SITE_NAME = 'OptimIQ Consultus';
-export const MEMBERS_PORTAL_LOGIN_URL =
-  process.env.NEXT_PUBLIC_MEMBERS_LOGIN_URL ||
-  'https://optimiq-consultus-moiz.azurewebsites.net/login';
+export const MEMBERS_PORTAL_LOGIN_URL = (
+  process.env.NEXT_PUBLIC_MEMBERS_LOGIN_URL?.trim() ||
+  (process.env.NODE_ENV === 'production' ? '/contact' : 'http://localhost:3001/login')
+).replace(/\/$/, '');
 
 export interface PageSeoInput {
   title: string;

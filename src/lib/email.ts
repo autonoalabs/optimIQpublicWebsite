@@ -1,5 +1,9 @@
 import nodemailer from 'nodemailer';
-import { MEMBERS_PORTAL_LOGIN_URL } from '@/lib/seo';
+import {
+  getEnvironmentEmailPrefix,
+  getRuntimeMembersPortalLoginUrl,
+  getSmtpConfig,
+} from '@/lib/env';
 
 export interface WelcomeEmailPayload {
   email: string;
@@ -11,7 +15,7 @@ export interface WelcomeEmailPayload {
 
 export interface WelcomeEmailResult {
   sent: boolean;
-  reason?: 'smtp_not_configured' | 'send_failed';
+  reason?: 'smtp_not_configured' | 'portal_url_invalid' | 'send_failed';
 }
 
 function escapeHtml(value: string): string {
@@ -21,36 +25,6 @@ function escapeHtml(value: string): string {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
-}
-
-function getSmtpConfig() {
-  const host = process.env.SMTP_HOST?.trim();
-  const user = process.env.SMTP_USER?.trim();
-  const pass = process.env.SMTP_PASSWORD?.trim();
-  const from = process.env.SMTP_FROM?.trim();
-  const port = Number(process.env.SMTP_PORT || 587);
-
-  if (
-    !host ||
-    !user ||
-    !pass ||
-    !from ||
-    !Number.isInteger(port) ||
-    port < 1 ||
-    port > 65535
-  ) {
-    return null;
-  }
-
-  const secure = process.env.SMTP_SECURE === 'true';
-  return {
-    host,
-    port,
-    secure,
-    requireTLS: !secure,
-    auth: { user, pass },
-    from,
-  };
 }
 
 /**
@@ -67,16 +41,29 @@ export async function sendWelcomeTempPasswordEmail(
     return { sent: false, reason: 'smtp_not_configured' };
   }
 
-  const loginUrl = MEMBERS_PORTAL_LOGIN_URL;
+  let loginUrl: string;
+  try {
+    loginUrl = getRuntimeMembersPortalLoginUrl();
+  } catch (error) {
+    console.error(
+      'Welcome email aborted due to invalid portal URL config:',
+      error instanceof Error ? error.message : 'unknown error'
+    );
+    return { sent: false, reason: 'portal_url_invalid' };
+  }
+
+  const subjectPrefix = getEnvironmentEmailPrefix();
   const safeName = escapeHtml(payload.fullName);
   const safeEmail = escapeHtml(payload.email);
   const safeTempPassword = escapeHtml(payload.temporaryPassword);
   const safeLoginUrl = escapeHtml(loginUrl);
 
   const isAr = payload.language === 'ar';
-  const subject = isAr
-    ? 'بيانات الدخول المؤقتة إلى بوابة أعضاء OptimIQ Consultus'
-    : 'Your OptimIQ Consultus Members Portal temporary login';
+  const subject = `${subjectPrefix}${
+    isAr
+      ? 'بيانات الدخول المؤقتة إلى بوابة أعضاء OptimIQ Consultus'
+      : 'Your OptimIQ Consultus Members Portal temporary login'
+  }`;
 
   const text = isAr
     ? [
