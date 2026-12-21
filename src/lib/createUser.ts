@@ -1,7 +1,7 @@
 import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
 import type { ResultSetHeader, RowDataPacket } from 'mysql2/promise';
-import { ensureSchema, getPool } from '@/lib/db';
+import { getPool } from '@/lib/db';
 
 export type UserType = 'consultant' | 'firm' | 'client';
 
@@ -68,6 +68,11 @@ function emptyToNull(val: string | undefined | null): string | null {
   return trimmed.length > 0 ? trimmed : null;
 }
 
+function clip(val: string | undefined | null, maxLen: number): string | null {
+  const cleaned = emptyToNull(val);
+  return cleaned ? cleaned.slice(0, maxLen) : null;
+}
+
 /**
  * Generates a cryptographically random temporary password (14 chars, within 10–100 limit).
  */
@@ -127,9 +132,7 @@ export async function createUser(payload: CreateUserPayload): Promise<CreateUser
   const passwordHash = await bcrypt.hash(plainPassword, 12);
   const publicId = crypto.randomUUID();
   const mustChangePassword = isTempPassword ? 1 : 0;
-  const language = payload.language === 'ar' ? 'ar' : 'en';
 
-  await ensureSchema();
   const pool = getPool();
   const conn = await pool.getConnection();
 
@@ -215,22 +218,21 @@ export async function createUser(payload: CreateUserPayload): Promise<CreateUser
     if (payload.userType === 'consultant') {
       const [candRes] = await conn.execute<ResultSetHeader>(
         `INSERT INTO cta_candidates (
-          user_id, email, contact_type, contact_value, fullName,
-          role_type, experience_years, main_domain, profile_url,
-          starting_tier, estimated_upside, language
-        ) VALUES (?, ?, 'Email', ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          user_id, roles, contact_type, contact_value, full_name, professional_email,
+          country_of_residence, nationality, primary_domain_of_expertise,
+          years_total_industry_experience, linkedin_profile_url
+        ) VALUES (?, ?, 'Email', ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           userId,
+          JSON.stringify(selectedRoles),
           email,
+          clip(fullName, 255),
           email,
-          fullName,
-          emptyToNull(payload.profile.roleType || selectedRoles[0]),
-          emptyToNull(payload.profile.experienceYears),
-          emptyToNull(payload.profile.mainDomain),
-          emptyToNull(payload.profile.profileUrl),
-          emptyToNull(payload.profile.startingTier),
-          emptyToNull(payload.profile.estimatedUpside),
-          language,
+          clip(payload.profile.countryOfResidence, 100),
+          clip(payload.profile.nationality, 100),
+          clip(payload.profile.mainDomain, 100),
+          clip(payload.profile.experienceYears, 20),
+          clip(payload.profile.profileUrl, 255),
         ]
       );
       profileId = candRes.insertId;
@@ -240,8 +242,8 @@ export async function createUser(payload: CreateUserPayload): Promise<CreateUser
         const trimmedRole = roleName.trim();
         if (!trimmedRole) continue;
         const [scoringRows] = await conn.execute<RowDataPacket[]>(
-          'SELECT id FROM ctq_scoring_roles WHERE code = ? LIMIT 1',
-          [trimmedRole]
+          'SELECT id FROM ctq_scoring_roles WHERE code = ? OR name = ? LIMIT 1',
+          [trimmedRole, trimmedRole]
         );
         if (scoringRows.length > 0) {
           await conn.execute(
@@ -253,45 +255,42 @@ export async function createUser(payload: CreateUserPayload): Promise<CreateUser
     } else if (payload.userType === 'firm') {
       const [firmRes] = await conn.execute<ResultSetHeader>(
         `INSERT INTO cta_consulting_firms (
-          user_id, organization_id, email, contact_type, contact_value,
-          firmLegalName, contactName, need_type, primary_domain,
-          firm_size, estimated_winback, language
-        ) VALUES (?, ?, ?, 'Email', ?, ?, ?, ?, ?, ?, ?, ?)`,
+          user_id, organization_id, email, firm_legal_name, contact_name,
+          primary_service_domains, total_firm_headcount, phone_country_code, phone_number
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           userId,
           organizationId,
           email,
-          email,
-          emptyToNull(payload.profile.firmLegalName),
-          emptyToNull(payload.profile.contactName || payload.profile.fullName),
-          emptyToNull(payload.profile.needType),
-          emptyToNull(payload.profile.primaryDomain),
-          emptyToNull(payload.profile.firmSize),
-          emptyToNull(payload.profile.estimatedWinback),
-          language,
+          clip(payload.profile.firmLegalName, 150),
+          clip(payload.profile.contactName || payload.profile.fullName, 150),
+          payload.profile.primaryDomain
+            ? JSON.stringify([payload.profile.primaryDomain])
+            : null,
+          clip(payload.profile.firmSize, 40),
+          clip(payload.profile.phoneCountryCode, 10),
+          clip(payload.profile.phoneNumber || payload.profile.phone, 30),
         ]
       );
       profileId = firmRes.insertId;
     } else {
       const [clientRes] = await conn.execute<ResultSetHeader>(
         `INSERT INTO cta_client_leads (
-          user_id, organization_id, email, contact_type, contact_value,
-          organizationName, contactName, need_type, domain_area,
-          summary, planned_budget, estimated_value_kept, language
-        ) VALUES (?, ?, ?, 'Email', ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          user_id, organization_id, email, organization_name, contact_name,
+          phone_country_code, phone_number, engagement_type, project_description,
+          primary_area_of_need
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           userId,
           organizationId,
           email,
-          email,
-          emptyToNull(payload.profile.organizationName),
-          emptyToNull(payload.profile.contactName || payload.profile.fullName),
-          emptyToNull(payload.profile.needType),
-          emptyToNull(payload.profile.domainArea),
+          clip(payload.profile.organizationName, 150),
+          clip(payload.profile.contactName || payload.profile.fullName, 150),
+          clip(payload.profile.phoneCountryCode, 10),
+          clip(payload.profile.phoneNumber || payload.profile.phone, 30),
+          clip(payload.profile.needType, 80),
           emptyToNull(payload.profile.summary),
-          emptyToNull(payload.profile.plannedBudget),
-          emptyToNull(payload.profile.estimatedValueKept),
-          language,
+          clip(payload.profile.domainArea, 150),
         ]
       );
       profileId = clientRes.insertId;

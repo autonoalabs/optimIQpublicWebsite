@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { insertRow } from '@/lib/db';
 import { DuplicateEmailError, createUser } from '@/lib/createUser';
+import { sendWelcomeTempPasswordEmail } from '@/lib/email';
 import {
   checkRateLimit,
   getClientIp,
@@ -168,6 +169,16 @@ export async function POST(req: NextRequest) {
         ]
       );
 
+      const emailResult = account.temporaryPassword
+        ? await sendWelcomeTempPasswordEmail({
+            email: data.workEmail,
+            fullName: data.fullName,
+            userType: 'client',
+            temporaryPassword: account.temporaryPassword,
+            language: data.language,
+          })
+        : { sent: false };
+
       return NextResponse.json(
         {
           ok: true,
@@ -176,6 +187,7 @@ export async function POST(req: NextRequest) {
           userId: account.userId,
           publicId: account.publicId,
           profileId: account.profileId,
+          emailSent: emailResult.sent,
         },
         { status: 201 }
       );
@@ -217,6 +229,16 @@ export async function POST(req: NextRequest) {
         ]
       );
 
+      const emailResult = account.temporaryPassword
+        ? await sendWelcomeTempPasswordEmail({
+            email: data.workEmail,
+            fullName: data.fullName,
+            userType: 'consultant',
+            temporaryPassword: account.temporaryPassword,
+            language: data.language,
+          })
+        : { sent: false };
+
       return NextResponse.json(
         {
           ok: true,
@@ -225,6 +247,7 @@ export async function POST(req: NextRequest) {
           userId: account.userId,
           publicId: account.publicId,
           profileId: account.profileId,
+          emailSent: emailResult.sent,
         },
         { status: 201 }
       );
@@ -263,6 +286,16 @@ export async function POST(req: NextRequest) {
         ]
       );
 
+      const emailResult = account.temporaryPassword
+        ? await sendWelcomeTempPasswordEmail({
+            email: data.workEmail,
+            fullName: data.contactNameTitle,
+            userType: 'firm',
+            temporaryPassword: account.temporaryPassword,
+            language: data.language,
+          })
+        : { sent: false };
+
       return NextResponse.json(
         {
           ok: true,
@@ -271,6 +304,7 @@ export async function POST(req: NextRequest) {
           userId: account.userId,
           publicId: account.publicId,
           profileId: account.profileId,
+          emailSent: emailResult.sent,
         },
         { status: 201 }
       );
