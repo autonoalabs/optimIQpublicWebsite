@@ -2,101 +2,158 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { NineArcRiseMark, NineDotsTrail } from './BrandMark';
 import { useLanguage } from '@/context/LanguageContext';
-import { MEMBERS_PORTAL_LOGIN_URL } from '@/lib/seo';
+import { useMembersPortalLoginUrl } from '@/context/RuntimeConfigContext';
 
 export function SiteFooter() {
   const { isAr } = useLanguage();
+  const membersLoginUrl = useMembersPortalLoginUrl();
 
   const openGuides = () => {
     window.dispatchEvent(new CustomEvent('optimiq:open-concept', { detail: 'clients' }));
   };
 
   return (
-    <footer className="bg-[#0C2E2A] text-[#DFEFEA] border-t border-[#2E8C77]/40 mt-auto">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
-        <div className="grid md:grid-cols-4 gap-8 pb-10 border-b border-[#2E8C77]/30">
-          <div className="md:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
+    <footer className="surface-dark border-t border-[#7BD5C2]/20 mt-auto overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pb-16 space-y-12">
+        <div className="grid md:grid-cols-12 gap-10 pb-12 border-b border-[#7BD5C2]/15">
+          <div className="md:col-span-5 space-y-5">
+            <div className="flex items-center gap-3.5">
               <div className="w-10 h-10 flex-shrink-0">
                 <NineArcRiseMark className="w-full h-full" />
               </div>
               <div>
-                <div className="serif-brand text-2xl">
-                  <span className="text-[#F4FBF9] font-semibold">Optim</span>
-                  <span className="text-[#7BD5C2] font-bold">IQ</span>{' '}
-                  <span className="text-[#F4FBF9]">Consultus</span>
+                <div className="serif-brand text-2xl font-medium text-[#F5F7F5]">
+                  Optim<span className="text-[#7BD5C2] italic font-normal">IQ</span> Consultus
                 </div>
-                <div className="text-[10px] uppercase tracking-[0.14em] text-[#9FE7D6]">
+                <div className="mono-label text-[9px] text-[#9EB9B0] mt-1">
                   {isAr
-                    ? 'خبرة عالمية | تأثير مترابط | نتائج مُثبتة'
-                    : 'Global Expertise | Connected Impact | Optimized Results'}
+                    ? 'خبرة عالمية · تأثير مترابط · نتائج مُثبتة'
+                    : 'Global Expertise · Connected Impact · Optimized Results'}
                 </div>
               </div>
             </div>
-            <p className="text-xs text-[#DFEFEA]/85 max-w-md leading-relaxed">
+            <p className="text-[13px] text-[#B8D0C8] max-w-sm leading-[1.7]">
               {isAr
                 ? 'منصة تنفيذية تربط المؤسسات في الخليج والعالم بمستشارين وخبراء استراتيجيين ومديري مشاريع وشركات استشارية معتمدة ومُثبَتة بالإنجاز الفعلي.'
-                : 'Global advisory & executive network connecting GCC and international organizations with pre-evaluated consultants, strategic advisors, project managers, and boutique consulting firms.'}
+                : 'A global advisory network connecting GCC and international organizations with pre-evaluated consultants, strategic advisors, project managers, and boutique firms.'}
             </p>
-            <NineDotsTrail className="w-64 h-4 pt-1" />
+            <NineDotsTrail className="w-56 h-4 pt-1" />
           </div>
 
-          <div className="space-y-2.5 text-xs">
-            <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#7BD5C2] mb-2">
+          <div className="md:col-span-2 md:col-start-7 space-y-3">
+            <div className="mono-label text-[10px] text-[#7BD5C2] pb-2 border-b border-[#7BD5C2]/15">
               {isAr ? 'المسارات' : 'Pathways'}
             </div>
-            <Link href="/for-clients" className="block hover:text-[#7BD5C2] transition">
-              {isAr ? 'للعملاء (المؤسسات)' : 'For Clients'}
-            </Link>
-            <Link href="/for-consultants" className="block hover:text-[#7BD5C2] transition">
-              {isAr ? 'للمستشارين والخبراء' : 'For Consultants'}
-            </Link>
-            <Link href="/for-consulting-firms" className="block hover:text-[#7BD5C2] transition">
-              {isAr ? 'لشركات الاستشارات' : 'For Consulting Firms'}
-            </Link>
-            <Link href="/certified" className="block hover:text-[#7BD5C2] transition">
-              {isAr ? 'اعتماد OptimIQ' : 'OptimIQ Certified'}
-            </Link>
-            <Link href="/calculators" className="block hover:text-[#7BD5C2] transition">
-              {isAr ? 'الحاسبات التفاعلية' : 'Interactive Calculators'}
-            </Link>
+            <ul className="space-y-2.5 text-[13px] text-[#C6DCD5]">
+              <li>
+                <Link href="/for-clients" className="hover:text-[#7BD5C2] transition">
+                  {isAr ? 'للعملاء' : 'For Clients'}
+                </Link>
+              </li>
+              <li>
+                <Link href="/for-consultants" className="hover:text-[#7BD5C2] transition">
+                  {isAr ? 'للمستشارين' : 'For Consultants'}
+                </Link>
+              </li>
+              <li>
+                <Link href="/for-consulting-firms" className="hover:text-[#7BD5C2] transition">
+                  {isAr ? 'لشركات الاستشارات' : 'For Consulting Firms'}
+                </Link>
+              </li>
+              <li>
+                <Link href="/certified" className="hover:text-[#7BD5C2] transition">
+                  {isAr ? 'اعتماد OptimIQ' : 'OptimIQ Certified'}
+                </Link>
+              </li>
+              <li>
+                <Link href="/calculators" className="hover:text-[#7BD5C2] transition">
+                  {isAr ? 'الحاسبات التفاعلية' : 'Value Calculators'}
+                </Link>
+              </li>
+            </ul>
           </div>
 
-          <div className="space-y-2.5 text-xs">
-            <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#7BD5C2] mb-2">
-              {isAr ? 'الشركة والتواصل' : 'Company & Contact'}
+          <div className="md:col-span-2 space-y-3">
+            <div className="mono-label text-[10px] text-[#7BD5C2] pb-2 border-b border-[#7BD5C2]/15">
+              {isAr ? 'المؤسسة' : 'Institution'}
             </div>
-            <Link href="/about" className="block hover:text-[#7BD5C2] transition">
-              {isAr ? 'عن OptimIQ Consultus' : 'About OptimIQ Consultus'}
-            </Link>
-            <Link href="/contact" className="block hover:text-[#7BD5C2] transition">
-              {isAr ? 'تواصل معنا' : 'Contact Us'}
-            </Link>
-            <a href={MEMBERS_PORTAL_LOGIN_URL} className="block font-semibold text-[#7BD5C2] hover:text-[#9FE7D6] transition">
-              {isAr ? 'دخول بوابة الأعضاء' : 'Members Portal Login'}
-            </a>
-            <button type="button" onClick={openGuides} className="block hover:text-[#7BD5C2] transition text-start">
-              {isAr ? 'المذكرات المفاهيمية والأدلة' : 'Concept Notes & Guides'}
-            </button>
-            <div className="pt-2 text-[#9FE7D6]">
-              <div>Solutions@optimiqconsultus.com</div>
-              <div>Joinus@optimiqconsultus.com</div>
-              <div className="mt-1 font-semibold text-[#F4FBF9]">India · UAE · Saudi Arabia</div>
+            <ul className="space-y-2.5 text-[13px] text-[#C6DCD5]">
+              <li>
+                <Link href="/about" className="hover:text-[#7BD5C2] transition">
+                  {isAr ? 'عن OptimIQ' : 'About OptimIQ'}
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-[#7BD5C2] transition">
+                  {isAr ? 'تواصل معنا' : 'Contact'}
+                </Link>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={openGuides}
+                  className="hover:text-[#7BD5C2] transition text-start"
+                >
+                  {isAr ? 'المذكرات والأدلة' : 'Concept Notes'}
+                </button>
+              </li>
+              <li>
+                <a
+                  href={membersLoginUrl}
+                  className="inline-flex items-center gap-1 text-[#7BD5C2] hover:text-[#F5F7F5] transition font-medium"
+                >
+                  <span>{isAr ? 'بوابة الأعضاء' : 'Members Login'}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-3 space-y-3">
+            <div className="mono-label text-[10px] text-[#7BD5C2] pb-2 border-b border-[#7BD5C2]/15">
+              {isAr ? 'قنوات التواصل' : 'Direct Desks'}
+            </div>
+            <div className="space-y-2 text-[12px] text-[#B8D0C8]">
+              <a
+                href="mailto:Solutions@optimiqconsultus.com"
+                className="block hover:text-[#7BD5C2] transition break-all"
+                dir="ltr"
+              >
+                Solutions@optimiqconsultus.com
+              </a>
+              <a
+                href="mailto:Joinus@optimiqconsultus.com"
+                className="block hover:text-[#7BD5C2] transition break-all"
+                dir="ltr"
+              >
+                Joinus@optimiqconsultus.com
+              </a>
+              <div className="pt-2 text-[12px] font-medium text-[#F5F7F5]">
+                {isAr ? 'الهند · الإمارات · السعودية' : 'India · UAE · Saudi Arabia'}
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 text-[11px] text-[#9FE7D6]/80">
-          <div>
+        {/* Monumental understated typographic colophon */}
+        <div
+          aria-hidden="true"
+          dir="ltr"
+          className="select-none pointer-events-none serif-brand text-[clamp(2.4rem,9.2vw,8.4rem)] leading-[0.88] tracking-[-0.04em] text-[#F5F7F5]/[0.045] font-medium text-center py-2 px-2 whitespace-nowrap overflow-hidden"
+        >
+          Optim<span className="italic">IQ</span> Consultus
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-4 sm:pe-44 border-t border-[#7BD5C2]/15 text-[11px] text-[#8FB0A6]">
+          <div className="tabular-nums">
             © {new Date().getFullYear()} OptimIQ Consultus.{' '}
             {isAr ? 'جميع الحقوق محفوظة.' : 'All rights reserved.'}
           </div>
-          <div>
-            {isAr
-              ? 'خبرة عالمية · تأثير مترابط · نتائج مُثبتة'
-              : 'Global Expertise · Connected Impact · Optimized Results'}
+          <div className="mono-label text-[10px]">
+            {isAr ? 'مُثبَتٌ بالإنجاز، لا بالمظهر.' : 'Proven, Not Polished.'}
           </div>
         </div>
       </div>

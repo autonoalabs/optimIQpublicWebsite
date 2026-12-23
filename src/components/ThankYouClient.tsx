@@ -3,19 +3,22 @@
 import React, { Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { CheckCircle2, LogIn } from 'lucide-react';
+import { Check, LogIn } from 'lucide-react';
+import { NineArcRiseMark } from './BrandMark';
 import { useLanguage } from '@/context/LanguageContext';
-import { MEMBERS_PORTAL_LOGIN_URL } from '@/lib/seo';
+import { useMembersPortalLoginUrl } from '@/context/RuntimeConfigContext';
 
 function ThankYouInner() {
   const params = useSearchParams();
   const { isAr } = useLanguage();
+  const membersLoginUrl = useMembersPortalLoginUrl();
   const rawType = params.get('type') || 'client';
   const kind =
     rawType === 'consultant' || rawType === 'firm' || rawType === 'contact' ? rawType : 'client';
 
   const cfg = {
     client: {
+      idx: '01 · Client Inquiry',
       h: isAr ? 'شكراً لك. فريقنا يعمل على طلبك.' : "Thank You. We're On It.",
       s: isAr
         ? 'سنتواصل معك خلال يوم عمل واحد. إليك دليل العملاء والمذكرة المفاهيمية.'
@@ -24,68 +27,85 @@ function ThankYouInner() {
       cn: 'clients' as const,
     },
     consultant: {
-      h: isAr ? 'تم استلام طلبك. تحقّق من بريدك الإلكتروني وهاتفك.' : "You're In. Check Your Email and Phone.",
+      idx: '02 · Practitioner Intake',
+      h: isAr ? 'تم استلام طلبك. تحقّق من بريدك الإلكتروني وهاتفك.' : "You're In. Check Your Email.",
       s: isAr
         ? 'قم بتأكيد البريد والهاتف لفتح ملف المرحلة الثانية (CTQ). يمكنك الحفظ والمتابعة في أي وقت.'
-        : 'Verify both to unlock your Stage 2 CTQ profile. Save and resume anytime.',
+        : 'Verify your credentials to unlock your Stage 2 CTQ profile. Save and resume anytime.',
       btn: isAr ? 'افتح دليل الممارس المهني' : "Open Professional's Guide",
       cn: 'experts' as const,
     },
     firm: {
+      idx: '03 · Firm Registration',
       h: isAr ? 'شكراً لك. لننمُ معاً.' : "Thank You. Let's Grow Together.",
       s: isAr
         ? 'سيتواصل معك فريق الشراكات لدينا خلال يوم عمل واحد.'
-        : 'Our partnerships team will call within 1 business day.',
+        : 'Our partnerships team will reach out within 1 business day.',
       btn: isAr ? 'افتح دليل شراكة الشركات' : 'Open Firm Partnership Guide',
       cn: 'firms' as const,
     },
     contact: {
-      h: isAr ? 'شكراً لتواصلك معنا.' : 'Thank You. Message Received.',
+      idx: '04 · Direct Inquiry',
+      h: isAr ? 'شكراً لتواصلك معنا.' : 'Message Received.',
       s: isAr
         ? 'تم استلام رسالتك بنجاح، وسيتواصل معك فريقنا خلال يوم عمل واحد.'
         : 'Your message has been received. Our team will respond within 1 business day.',
-      btn: isAr ? 'استعرض المذكرات المفاهيمية' : 'Explore Concept Notes & Guides',
+      btn: isAr ? 'استعرض المذكرات المفاهيمية' : 'Explore Concept Notes',
       cn: 'clients' as const,
     },
   }[kind];
 
   return (
-    <div className="fade-enter py-20 surface-mist min-h-[70vh] flex items-center">
-      <div className="max-w-2xl mx-auto px-4 w-full">
-        <div className="bg-[#F4FBF9] rounded-3xl p-8 sm:p-12 border border-[#2E8C77]/40 shadow-xl text-center space-y-5">
-          <div className="mx-auto w-14 h-14 rounded-full bg-[#1F9D6A]/15 border border-[#1F9D6A]/35 flex items-center justify-center text-[#1F9D6A]">
-            <CheckCircle2 className="w-8 h-8" aria-label={isAr ? 'نجاح' : 'Success'} />
+    <div className="fade-enter py-24 lg:py-32 surface-paper min-h-[72vh] flex items-center">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 w-full space-y-8">
+        <div className="flex items-center justify-between gap-4 pb-6 border-b border-[#061A17]">
+          <div className="flex items-center gap-3">
+            <span className="w-7 h-7 flex items-center justify-center bg-[#061A17] text-[#7BD5C2]">
+              <Check className="w-4 h-4" aria-label={isAr ? 'نجاح' : 'Success'} />
+            </span>
+            <span className="mono-label text-[10px] text-[#1E6C5D]">{cfg.idx}</span>
           </div>
-          <h1 className="serif-brand text-3xl sm:text-4xl font-bold text-[#0C2E2A]">{cfg.h}</h1>
-          <p className="text-sm sm:text-base text-[#144D43] leading-relaxed">{cfg.s}</p>
+          <NineArcRiseMark className="w-8 h-8 opacity-85" />
+        </div>
+
+        <h1 className="serif-brand text-4xl sm:text-6xl font-normal text-[#061A17] leading-[1.04]">
+          {cfg.h}
+        </h1>
+
+        <p className="text-[16px] sm:text-[17px] text-[#47615A] leading-[1.72] max-w-2xl">
+          {cfg.s}
+        </p>
+
+        {kind !== 'contact' && (
+          <p className="py-5 border-t border-b border-[#C6D4CE] text-[14px] text-[#061A17] leading-[1.7] max-w-2xl">
+            {isAr
+              ? 'ستصلك كلمة مرور مؤقتة في بريدك الإلكتروني المسجّل. استخدمها لتسجيل الدخول إلى بوابة أعضاء OptimIQ.'
+              : 'A temporary password has been dispatched to your registered email inbox. Use it to sign in to the OptimIQ Members Portal and complete onboarding.'}
+          </p>
+        )}
+
+        <div className="flex flex-wrap items-center gap-3 pt-2">
           {kind !== 'contact' && (
-            <div className="p-4 rounded-2xl bg-[#DFEFEA]/70 border border-[#2E8C77]/35 text-xs sm:text-sm text-[#0C2E2A] leading-relaxed">
-              {isAr
-                ? 'ستصلك كلمة مرور مؤقتة في بريدك الإلكتروني المسجّل. استخدمها لتسجيل الدخول إلى بوابة أعضاء OptimIQ.'
-                : 'You will receive a temporary password in your registered email inbox. Use that temporary password to log in to the OptimIQ Members Portal.'}
-            </div>
-          )}
-          <div className="flex flex-wrap justify-center gap-3 pt-4">
-            {kind !== 'contact' && (
-              <a
-                href={MEMBERS_PORTAL_LOGIN_URL}
-                className="btn-mint px-6 py-3.5 rounded-xl text-xs inline-flex items-center gap-2"
-              >
-                <LogIn className="w-4 h-4" />
-                <span>{isAr ? 'تسجيل الدخول لبوابة الأعضاء' : 'Login to Members Portal'}</span>
-              </a>
-            )}
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new CustomEvent('optimiq:open-concept', { detail: cfg.cn }))}
-              className="btn-deep-teal px-6 py-3.5 rounded-xl text-xs"
+            <a
+              href={membersLoginUrl}
+              className="btn-mint rounded-[2px] px-5 py-3 text-[12px] inline-flex items-center gap-2 whitespace-nowrap"
             >
-              {cfg.btn}
-            </button>
-            <Link href="/" className="btn-outline-teal px-6 py-3.5 rounded-xl text-xs">
-              {isAr ? 'العودة للرئيسية' : 'Back to Home'}
-            </Link>
-          </div>
+              <LogIn className="w-3.5 h-3.5" />
+              <span>{isAr ? 'تسجيل الدخول لبوابة الأعضاء' : 'Login to Members Portal'}</span>
+            </a>
+          )}
+          <button
+            type="button"
+            onClick={() =>
+              window.dispatchEvent(new CustomEvent('optimiq:open-concept', { detail: cfg.cn }))
+            }
+            className="btn-deep-teal rounded-[2px] px-5 py-3 text-[12px] whitespace-nowrap"
+          >
+            {cfg.btn}
+          </button>
+          <Link href="/" className="btn-outline-teal rounded-[2px] px-5 py-3 text-[12px] whitespace-nowrap">
+            {isAr ? 'العودة للرئيسية' : 'Back to Home'}
+          </Link>
         </div>
       </div>
     </div>
@@ -96,10 +116,14 @@ export function ThankYouClient() {
   return (
     <Suspense
       fallback={
-        <div className="py-20 surface-mist min-h-[70vh] flex items-center justify-center px-4" role="status" aria-live="polite">
-          <div className="max-w-2xl w-full bg-[#F4FBF9] rounded-3xl p-10 border border-[#2E8C77]/40 shadow-xl flex flex-col items-center gap-4">
-            <div className="w-10 h-10 rounded-full border-4 border-[#DFEFEA] border-t-[#2E8C77] animate-spin" />
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#144D43]">
+        <div
+          className="py-20 surface-paper min-h-[70vh] flex items-center justify-center px-4"
+          role="status"
+          aria-live="polite"
+        >
+          <div className="flex flex-col items-center gap-4">
+            <div className="w-8 h-8 border-2 border-[#C6D4CE] border-t-[#061A17] animate-spin" />
+            <span className="mono-label text-[10px] text-[#47615A]">
               Loading confirmation...
             </span>
           </div>

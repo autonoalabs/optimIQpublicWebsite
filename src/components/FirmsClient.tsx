@@ -5,30 +5,35 @@ import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
 import { FirmCalculator } from './Calculators';
 import { HeroVideoSection, type HeroTextSlide } from './HeroVideoSection';
+import { BenefitFlowSection } from './BenefitFlowSection';
 import { FaqSection } from './FaqSection';
+import { EditorialReveal } from './motion/MotionPrimitives';
 import { useLanguage } from '@/context/LanguageContext';
-import { MEMBERS_PORTAL_LOGIN_URL } from '@/lib/seo';
+import { useMembersPortalLoginUrl } from '@/context/RuntimeConfigContext';
 
 const FIRM_SLIDES: Record<'en' | 'ar', HeroTextSlide[]> = {
   en: [
     {
-      eyebrow: 'FOR CONSULTING FIRMS · THE CHALLENGE',
-      headline: 'Lost the Bid to a Bigger Name?',
-      sub: 'Clients often pick the logo before comparing delivery.',
+      eyebrow: 'For Consulting Firms · The Challenge',
+      headline: 'Lost the Bid',
+      headlineItalic: 'to a Bigger Name?',
+      sub: 'Clients often default to the logo before comparing actual delivery strength.',
       ctaText: 'See How to Change That',
       action: 'next',
     },
     {
-      eyebrow: 'FOR CONSULTING FIRMS · THE PIPELINE',
-      headline: 'More of the Right Clients and Projects.',
-      sub: 'We bring you projects that fit your strengths.',
+      eyebrow: 'For Consulting Firms · The Pipeline',
+      headline: 'More of the',
+      headlineItalic: 'Right Mandates.',
+      sub: 'We connect your firm directly with projects aligned to your core practice.',
       ctaText: 'Register Your Firm',
       action: 'form',
     },
     {
-      eyebrow: 'FOR CONSULTING FIRMS · THE SCALE',
-      headline: 'Team Full? Say Yes Anyway.',
-      sub: 'Add verified experts when you need them. No fixed cost.',
+      eyebrow: 'For Consulting Firms · The Scale',
+      headline: 'Team Full?',
+      headlineItalic: 'Say Yes Anyway.',
+      sub: 'Plug in verified certified specialists on demand — zero extra permanent payroll.',
       ctaText: "See What You're Missing",
       action: 'calc',
     },
@@ -60,6 +65,7 @@ const FIRM_SLIDES: Record<'en' | 'ar', HeroTextSlide[]> = {
 
 export function FirmsClient() {
   const { lang, isAr } = useLanguage();
+  const membersLoginUrl = useMembersPortalLoginUrl();
   const router = useRouter();
 
   const [winBack, setWinBack] = useState('$700K – $1M');
@@ -132,7 +138,6 @@ export function FirmsClient() {
 
   return (
     <div className="fade-enter">
-      {/* HERO TEXT SLIDER + SINGLE STATIC VIDEO */}
       <HeroVideoSection
         slides={FIRM_SLIDES[lang]}
         onSlideAction={handleSlideAction}
@@ -144,218 +149,243 @@ export function FirmsClient() {
         videoTitleEn="FILM 04 · FOR CONSULTING FIRMS"
         videoTitleAr="فيلم 04 · لشركات الاستشارات"
         duration="1:00"
+        backgroundImage="/images/hero/hero-4-firms.jpg"
       />
 
-      {/* CALCULATOR */}
-      <section id="firm-calc-sec" className="py-20 surface-mist hairline-bottom scroll-mt-24">
-        <div className="max-w-6xl mx-auto px-4 space-y-8">
-          <div className="max-w-2xl space-y-2">
-            <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#1E6C5D]">
-              {isAr ? 'حاسبة استعادة الإيرادات' : 'FIRM WIN-BACK CALCULATOR'}
+      <section id="firm-calc-sec" className="py-24 lg:py-28 bg-[#E6ECE9] scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <EditorialReveal className="max-w-2xl space-y-3">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
+              <span className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? 'حاسبة استعادة الإيرادات' : 'Firm Win-Back Calculator'}
+              </span>
             </div>
-            <h2 className="serif-brand text-3xl sm:text-4xl font-bold text-[#0C2E2A]">
-              {isAr ? 'كم من العمل فات شركتك العام الماضي؟' : 'See What Your Firm Could Win Back'}
+            <h2 className="serif-brand text-3xl sm:text-[2.9rem] leading-[1.06] font-normal text-[#061A17]">
+              {isAr ? 'كم من العمل فات شركتك العام الماضي؟' : 'See what your firm'}{' '}
+              {!isAr && <em className="italic text-[#1E6C5D]">could win back.</em>}
             </h2>
-          </div>
+          </EditorialReveal>
           <FirmCalculator onChange={handleCalcChange} />
         </div>
       </section>
 
-      {/* FIRM REGISTRATION FORM */}
-      <section id="firm-req-form" className="py-20 surface-paper scroll-mt-24">
-        <div className="max-w-4xl mx-auto px-4">
-          <div className="bg-[#DFEFEA]/40 rounded-3xl p-8 sm:p-10 border border-[#2E8C77]/40 shadow-lg">
-            <h2 className="serif-brand text-3xl font-bold text-[#0C2E2A]">
+      {/* ANIMATED FIRM BENEFITS FLOW */}
+      <BenefitFlowSection domain="firms" id="firm-flow" />
+
+      <section id="firm-req-form" className="py-24 lg:py-32 surface-paper scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+          <EditorialReveal className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
+              <span className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? 'تسجيل الشركاء' : 'Firm Partnership Intake'}
+              </span>
+            </div>
+            <h2 className="serif-brand text-3xl sm:text-[2.7rem] leading-[1.06] font-normal text-[#061A17]">
               {isAr ? 'سجّل شركتك الاستشارية' : 'Register Your Firm'}
             </h2>
-            <p className="text-sm text-[#144D43] mt-1 mb-6">
-              {isAr ? 'يستغرق دقيقة واحدة تقريباً.' : 'About a minute.'}
+            <p className="text-[15px] text-[#47615A] leading-[1.72]">
+              {isAr
+                ? 'يستغرق دقيقة واحدة تقريباً.'
+                : 'Takes about a minute. Our partnerships desk replies within 1 business day.'}
             </p>
 
-            <div className="mb-6 p-4 rounded-xl bg-[#0C2E2A] text-[#F4FBF9] text-xs flex flex-wrap justify-between items-center gap-2">
-              <span>
-                <strong className="text-[#7BD5C2]">
-                  {isAr ? 'تقدير استعادة الإيرادات:' : 'Firm Win-Back Estimate:'}
-                </strong>{' '}
-                <span className="font-bold text-[#7BD5C2]">{winBack}</span>{' '}
-                {isAr ? 'إمكانية سنوية' : 'annual potential'}
-              </span>
-              <span className="text-[#7BD5C2] font-bold">✓ {isAr ? 'مرفق' : 'Attached'}</span>
+            <div className="pt-6 border-t border-[#C6D4CE] space-y-3 text-[13px]">
+              <div className="flex items-center justify-between">
+                <span className="mono-label text-[10px] text-[#1E6C5D]">
+                  {isAr ? 'تقدير استعادة الإيرادات' : 'Win-Back Estimate'}
+                </span>
+                <span className="mono-label text-[10px] text-[#061A17]">✓ {isAr ? 'مرفق' : 'Attached'}</span>
+              </div>
+              <div className="flex justify-between py-2 border-b border-[#DCE5E1]">
+                <span className="text-[#47615A]">{isAr ? 'إمكانية سنوية' : 'Annual Potential'}</span>
+                <strong className="text-[#1E6C5D] tabular-nums" dir="ltr">
+                  {winBack}
+                </strong>
+              </div>
+            </div>
+          </EditorialReveal>
+
+          <form onSubmit={handleSubmit} className="lg:col-span-8 space-y-8" noValidate>
+            <div className="sr-only" aria-hidden="true">
+              <label htmlFor="firm-website-hp">Company Website</label>
+              <input
+                id="firm-website-hp"
+                name="websiteHp"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={websiteHp}
+                onChange={(e) => setWebsiteHp(e.target.value)}
+              />
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-              <div className="sr-only" aria-hidden="true">
-                <label htmlFor="firm-website-hp">Company Website</label>
+            <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+              <div>
+                <label htmlFor="firm-name" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'اسم الشركة *' : 'Firm name *'}
+                </label>
                 <input
-                  id="firm-website-hp"
-                  name="websiteHp"
+                  id="firm-name"
                   type="text"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  value={websiteHp}
-                  onChange={(e) => setWebsiteHp(e.target.value)}
+                  required
+                  value={firmName}
+                  onChange={(e) => setFirmName(e.target.value)}
+                  placeholder="Your consulting firm"
+                  className="editorial-input"
                 />
               </div>
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="firm-name" className="block text-xs font-bold uppercase text-[#0C2E2A] mb-1">
-                    {isAr ? 'اسم الشركة *' : 'Firm name *'}
-                  </label>
-                  <input
-                    id="firm-name"
-                    type="text"
-                    required
-                    value={firmName}
-                    onChange={(e) => setFirmName(e.target.value)}
-                    placeholder="Your consulting firm"
-                    className="w-full px-4 py-3 rounded-xl border border-[#2E8C77]/50 bg-[#F4FBF9] text-sm"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="firm-contact-title" className="block text-xs font-bold uppercase text-[#0C2E2A] mb-1">
-                    {isAr ? 'اسمك والمسمى الوظيفي *' : 'Your name & title *'}
-                  </label>
-                  <input
-                    id="firm-contact-title"
-                    type="text"
-                    required
-                    value={contactNameTitle}
-                    onChange={(e) => setContactNameTitle(e.target.value)}
-                    placeholder="Managing Partner / Director"
-                    className="w-full px-4 py-3 rounded-xl border border-[#2E8C77]/50 bg-[#F4FBF9] text-sm"
-                  />
-                </div>
-              </div>
-
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="firm-work-email" className="block text-xs font-bold uppercase text-[#0C2E2A] mb-1">
-                    {isAr ? 'البريد الإلكتروني للعمل *' : 'Work email *'}
-                  </label>
-                  <input
-                    id="firm-work-email"
-                    type="email"
-                    required
-                    value={workEmail}
-                    onChange={(e) => setWorkEmail(e.target.value)}
-                    placeholder="partner@firm.com"
-                    className="w-full px-4 py-3 rounded-xl border border-[#2E8C77]/50 bg-[#F4FBF9] text-sm"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="firm-phone" className="block text-xs font-bold uppercase text-[#0C2E2A] mb-1">
-                    {isAr ? 'رقم الهاتف / واتساب *' : 'Phone / WhatsApp *'}
-                  </label>
-                  <input
-                    id="firm-phone"
-                    type="tel"
-                    required
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+971 / +966 / +91 ..."
-                    className="w-full px-4 py-3 rounded-xl border border-[#2E8C77]/50 bg-[#F4FBF9] text-sm"
-                  />
-                </div>
-              </div>
-
               <div>
-                <span className="block text-xs font-bold uppercase text-[#0C2E2A] mb-2">
-                  {isAr ? 'ما الذي تحتاجه؟ *' : 'What do you need? *'}
-                </span>
-                <div className="flex flex-wrap gap-2" role="group" aria-label={isAr ? 'ما الذي تحتاجه' : 'What do you need'}>
-                  {['New clients', 'Extra capacity', 'Both'].map((need) => (
-                    <button
-                      key={need}
-                      type="button"
-                      onClick={() => setNeedType(need)}
-                      className={
-                        needType === need
-                          ? 'px-4 py-2 rounded-full text-xs font-bold bg-[#0C2E2A] text-[#F4FBF9]'
-                          : 'px-4 py-2 rounded-full text-xs font-semibold bg-[#F4FBF9] border border-[#2E8C77]/50 text-[#0C2E2A]'
-                      }
-                    >
-                      {need}
-                    </button>
-                  ))}
-                </div>
+                <label htmlFor="firm-contact-title" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'اسمك والمسمى الوظيفي *' : 'Your name & title *'}
+                </label>
+                <input
+                  id="firm-contact-title"
+                  type="text"
+                  required
+                  value={contactNameTitle}
+                  onChange={(e) => setContactNameTitle(e.target.value)}
+                  placeholder="Managing Partner / Director"
+                  className="editorial-input"
+                />
               </div>
+            </div>
 
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="firm-primary-domain" className="block text-xs font-bold uppercase text-[#0C2E2A] mb-1">
-                    {isAr ? 'المجال الرئيسي' : 'Primary domain'}
-                  </label>
-                  <select
-                    id="firm-primary-domain"
-                    value={primaryDomain}
-                    onChange={(e) => setPrimaryDomain(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-[#2E8C77]/50 bg-[#F4FBF9] text-sm"
-                  >
-                    <option>Strategy &amp; Growth</option>
-                    <option>Digital Transformation</option>
-                    <option>Finance &amp; Operations</option>
-                    <option>AI &amp; Emerging Tech</option>
-                    <option>Supply Chain &amp; ESG</option>
-                    <option>Revenue Enhancement</option>
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="firm-size" className="block text-xs font-bold uppercase text-[#0C2E2A] mb-1">
-                    {isAr ? 'حجم الشركة' : 'Firm size'}
-                  </label>
-                  <select
-                    id="firm-size"
-                    value={firmSize}
-                    onChange={(e) => setFirmSize(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-[#2E8C77]/50 bg-[#F4FBF9] text-sm"
-                  >
-                    <option>1–10 practitioners</option>
-                    <option>11–50 practitioners</option>
-                    <option>51–100 practitioners</option>
-                    <option>101–200 practitioners</option>
-                    <option>200+ practitioners</option>
-                  </select>
-                </div>
+            <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+              <div>
+                <label htmlFor="firm-work-email" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'البريد الإلكتروني للعمل *' : 'Work email *'}
+                </label>
+                <input
+                  id="firm-work-email"
+                  type="email"
+                  required
+                  value={workEmail}
+                  onChange={(e) => setWorkEmail(e.target.value)}
+                  placeholder="partner@firm.com"
+                  className="editorial-input"
+                />
               </div>
+              <div>
+                <label htmlFor="firm-phone" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'رقم الهاتف / واتساب *' : 'Phone / WhatsApp *'}
+                </label>
+                <input
+                  id="firm-phone"
+                  type="tel"
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+971 / +966 / +91 ..."
+                  className="editorial-input"
+                />
+              </div>
+            </div>
 
-              {errorMsg && (
-                <div role="alert" className="p-3.5 rounded-xl bg-red-50 border border-red-300 text-red-900 text-xs font-semibold">
-                  {errorMsg}
-                </div>
-              )}
+            <div className="space-y-2.5">
+              <span className="block mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? 'ما الذي تحتاجه؟ *' : 'What do you need? *'}
+              </span>
+              <div
+                className="flex flex-wrap gap-x-7 gap-y-2 border-b border-[#B8C8C2]"
+                role="group"
+                aria-label={isAr ? 'ما الذي تحتاجه' : 'What do you need'}
+              >
+                {['New clients', 'Extra capacity', 'Both'].map((need) => (
+                  <button
+                    key={need}
+                    type="button"
+                    onClick={() => setNeedType(need)}
+                    className={`pb-3 text-[13px] sm:text-[14px] transition-colors border-b-2 -mb-px ${
+                      needType === need
+                        ? 'border-[#061A17] text-[#061A17] font-semibold'
+                        : 'border-transparent text-[#47615A] hover:text-[#061A17]'
+                    }`}
+                  >
+                    {need}
+                  </button>
+                ))}
+              </div>
+            </div>
 
-              <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  aria-busy={submitting}
-                  className="btn-deep-teal px-7 py-4 rounded-xl text-sm disabled:opacity-60 inline-flex items-center gap-2"
+            <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+              <div>
+                <label htmlFor="firm-primary-domain" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'المجال الرئيسي' : 'Primary domain'}
+                </label>
+                <select
+                  id="firm-primary-domain"
+                  value={primaryDomain}
+                  onChange={(e) => setPrimaryDomain(e.target.value)}
+                  className="editorial-input"
                 >
-                  {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
-                  <span>
-                    {submitting
-                      ? isAr
-                        ? 'جارٍ الإرسال...'
-                        : 'Submitting...'
-                      : isAr
-                        ? 'سجّل شركتك'
-                        : 'Register Your Firm'}
-                  </span>
-                </button>
-                <span className="text-xs text-[#144D43]">
-                  {isAr ? 'مسجّل مسبقاً؟ ' : 'Already registered? '}
-                  <a href={MEMBERS_PORTAL_LOGIN_URL} className="text-[#0C2E2A] font-bold underline">
-                    {isAr ? 'دخول بوابة الأعضاء' : 'Members Portal Login'}
-                  </a>
-                </span>
+                  <option>Strategy &amp; Growth</option>
+                  <option>Digital Transformation</option>
+                  <option>Finance &amp; Operations</option>
+                  <option>AI &amp; Emerging Tech</option>
+                  <option>Supply Chain &amp; ESG</option>
+                  <option>Revenue Enhancement</option>
+                </select>
               </div>
-            </form>
-          </div>
+              <div>
+                <label htmlFor="firm-size" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'حجم الشركة' : 'Firm size'}
+                </label>
+                <select
+                  id="firm-size"
+                  value={firmSize}
+                  onChange={(e) => setFirmSize(e.target.value)}
+                  className="editorial-input"
+                >
+                  <option>1–10 practitioners</option>
+                  <option>11–50 practitioners</option>
+                  <option>51–100 practitioners</option>
+                  <option>101–200 practitioners</option>
+                  <option>200+ practitioners</option>
+                </select>
+              </div>
+            </div>
+
+            {errorMsg && (
+              <div role="alert" className="py-3 border-b border-red-400 text-red-900 text-xs font-semibold">
+                {errorMsg}
+              </div>
+            )}
+
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
+              <button
+                type="submit"
+                disabled={submitting}
+                aria-busy={submitting}
+                className="btn-deep-teal rounded-[2px] px-8 py-4 text-[13px] disabled:opacity-60 inline-flex items-center gap-2"
+              >
+                {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                <span>
+                  {submitting
+                    ? isAr
+                      ? 'جارٍ الإرسال...'
+                      : 'Submitting...'
+                    : isAr
+                      ? 'سجّل شركتك'
+                      : 'Register Your Firm'}
+                </span>
+              </button>
+              <span className="text-[13px] text-[#47615A]">
+                {isAr ? 'مسجّل مسبقاً؟ ' : 'Already registered? '}
+                <a
+                  href={membersLoginUrl}
+                  className="text-[#061A17] font-semibold underline underline-offset-4"
+                >
+                  {isAr ? 'دخول بوابة الأعضاء' : 'Members Portal Login'}
+                </a>
+              </span>
+            </div>
+          </form>
         </div>
       </section>
 
-      {/* FAQ */}
-      <FaqSection pageKey="firms" surfaceClass="surface-mist" />
+      <FaqSection pageKey="firms" surfaceClass="bg-[#E6ECE9]" />
     </div>
   );
 }

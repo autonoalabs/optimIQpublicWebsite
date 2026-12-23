@@ -3,6 +3,25 @@ export type AppEnv = 'local' | 'development' | 'production';
 const LOCAL_HOST_RE = /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/i;
 
 /**
+ * Maps known OptimIQ website hosts to their matching Members Portal login URL
+ * so local/dev/prod environments resolve safely even if build-time vars are omitted.
+ * Explicit MEMBERS_PORTAL_LOGIN_URL / NEXT_PUBLIC_MEMBERS_LOGIN_URL always take precedence.
+ */
+export function inferMembersPortalLoginUrlFromHost(hostname: string): string | null {
+  const host = hostname.trim().toLowerCase();
+  if (LOCAL_HOST_RE.test(host)) {
+    return 'http://localhost:3001/login';
+  }
+  if (host === 'dev.optimiqconsultus.com') {
+    return 'https://devportal.optimiqconsultus.com/login';
+  }
+  if (host === 'optimiqconsultus.com' || host === 'www.optimiqconsultus.com') {
+    return 'https://portal.optimiqconsultus.com/login';
+  }
+  return null;
+}
+
+/**
  * Resolves the active deployment environment (`local` | `development` | `production`).
  * Set `APP_ENV` explicitly in every environment's variables; when omitted it falls back
  * strictly to `NODE_ENV` so production builds default to strict production checks.
@@ -30,7 +49,11 @@ export function getEnvironmentEmailPrefix(): string {
   return '';
 }
 
-function normalizeUrl(raw: string, label: string, { requireHttpsInProd }: { requireHttpsInProd: boolean }): string {
+function normalizeUrl(
+  raw: string,
+  label: string,
+  { requireHttpsInProd }: { requireHttpsInProd: boolean }
+): string {
   let parsed: URL;
   try {
     parsed = new URL(raw);
@@ -69,8 +92,11 @@ export function getRuntimeSiteUrl(): string {
 
 /**
  * Server-side runtime Members Portal login URL used in emails and server APIs.
- * Reads `MEMBERS_PORTAL_LOGIN_URL` first so hosting env changes apply immediately
- * without rebuilding, then falls back to `NEXT_PUBLIC_MEMBERS_LOGIN_URL`.
+ * Priority:
+ *  1. `MEMBERS_PORTAL_LOGIN_URL` (runtime env var — takes effect without rebuilding)
+ *  2. `NEXT_PUBLIC_MEMBERS_LOGIN_URL` (build-time env var)
+ *  3. Known host mapping from `SITE_URL` / `NEXT_PUBLIC_SITE_URL` (local, dev, prod)
+ *  4. `http://localhost:3001/login` when `APP_ENV=local`
  */
 export function getRuntimeMembersPortalLoginUrl(): string {
   const raw = (
@@ -83,12 +109,34 @@ export function getRuntimeMembersPortalLoginUrl(): string {
       requireHttpsInProd: true,
     });
   }
+
+  const siteRaw = (process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || '').trim();
+  if (siteRaw) {
+    try {
+      const inferred = inferMembersPortalLoginUrlFromHost(new URL(siteRaw).hostname);
+      if (inferred) return inferred;
+    } catch {
+      // Fall through to explicit checks below
+    }
+  }
+
   if (getAppEnv() === 'local') {
     return 'http://localhost:3001/login';
   }
   throw new Error(
     'MEMBERS_PORTAL_LOGIN_URL or NEXT_PUBLIC_MEMBERS_LOGIN_URL must be configured for development/production.'
   );
+}
+
+/**
+ * Non-throwing portal login URL resolver for root layout SSR props.
+ */
+export function getSafeMembersPortalLoginUrlForUi(): string {
+  try {
+    return getRuntimeMembersPortalLoginUrl();
+  } catch {
+    return '/contact';
+  }
 }
 
 export interface SmtpConfig {

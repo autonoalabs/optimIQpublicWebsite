@@ -130,7 +130,7 @@ function renderFormattedText(text: string): React.ReactNode[] {
   return parts.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       return (
-        <strong key={idx} className="font-bold text-[#0C2E2A]">
+        <strong key={idx} className="font-bold text-[#061A17]">
           {part.slice(2, -2)}
         </strong>
       );
@@ -182,7 +182,9 @@ export function AiAssistantWidget() {
     if (!text || loading) return;
     if (Date.now() - lastSentAt < 1500) {
       setErrorMsg(
-        isAr ? 'يرجى الانتظار لحظة قبل إرسال سؤال آخر.' : 'Please wait a moment before sending another question.'
+        isAr
+          ? 'يرجى الانتظار لحظة قبل إرسال سؤال آخر.'
+          : 'Please wait a moment before sending another question.'
       );
       return;
     }
@@ -191,11 +193,7 @@ export function AiAssistantWidget() {
     setInput('');
     setLastSentAt(Date.now());
 
-    const userMsg: ChatMessage = {
-      id: `u-${Date.now()}`,
-      role: 'user',
-      text,
-    };
+    const userMsg: ChatMessage = { id: `u-${Date.now()}`, role: 'user', text };
     const nextHistory = [...messages, userMsg].slice(-6).map((m) => ({
       role: m.role,
       text: m.text,
@@ -225,14 +223,16 @@ export function AiAssistantWidget() {
         return;
       }
 
-      const assistantMsg: ChatMessage = {
-        id: `a-${Date.now()}`,
-        role: 'assistant',
-        text: data.reply,
-        citations: Array.isArray(data.citations) ? data.citations : undefined,
-        notice: typeof data.notice === 'string' ? data.notice : undefined,
-      };
-      setMessages((prev) => [...prev, assistantMsg]);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `a-${Date.now()}`,
+          role: 'assistant',
+          text: data.reply,
+          citations: Array.isArray(data.citations) ? data.citations : undefined,
+          notice: typeof data.notice === 'string' ? data.notice : undefined,
+        },
+      ]);
     } catch {
       setErrorMsg(
         isAr
@@ -252,25 +252,24 @@ export function AiAssistantWidget() {
   const starters = STARTER_PROMPTS[pageKey][lang];
 
   return (
-    <div className="fixed bottom-5 end-5 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-4 end-4 sm:bottom-5 sm:end-5 z-50 flex flex-col items-end gap-3">
       {AI_ASSISTANT_ENABLED && open && (
         <div
           role="dialog"
           aria-modal="false"
           aria-label={isAr ? 'مساعد OptimIQ الذكي' : 'OptimIQ AI Assistant'}
-          className="w-[calc(100vw-2.5rem)] max-w-sm sm:max-w-[390px] h-[520px] max-h-[75vh] rounded-3xl overflow-hidden bg-[#F4FBF9] border border-[#2E8C77] shadow-[0_24px_60px_-12px_rgba(12,46,42,0.45)] flex flex-col"
+          className="w-[calc(100vw-2rem)] max-w-sm sm:max-w-[390px] h-[520px] max-h-[75vh] rounded-[2px] overflow-hidden bg-[#F5F7F5] border border-[#061A17] shadow-[0_24px_60px_-14px_rgba(6,26,23,0.45)] flex flex-col"
         >
-          {/* Header */}
-          <div className="bg-[#0C2E2A] text-[#F4FBF9] px-5 py-4 flex items-center justify-between border-b border-[#2E8C77]/50">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#123B34] border border-[#7BD5C2]/40 flex items-center justify-center text-[#7BD5C2]">
+          <div className="surface-dark px-5 py-4 flex items-center justify-between border-b border-[#7BD5C2]/25">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-[2px] border border-[#7BD5C2]/40 flex items-center justify-center text-[#7BD5C2]">
                 <Sparkles className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-sm font-bold leading-tight">
+                <div className="text-[13px] font-semibold leading-tight text-[#F5F7F5]">
                   {isAr ? 'مساعد OptimIQ الذكي' : 'OptimIQ AI Assistant'}
                 </div>
-                <div className="text-[11px] text-[#9FE7D6]">
+                <div className="mono-label text-[9px] text-[#9EB9B0] mt-0.5">
                   {isAr ? 'مدعوم بـ Google Gemini' : 'Powered by Google Gemini'}
                 </div>
               </div>
@@ -279,31 +278,30 @@ export function AiAssistantWidget() {
               type="button"
               onClick={() => setOpen(false)}
               aria-label={isAr ? 'إغلاق المساعد' : 'Close assistant'}
-              className="p-2 rounded-xl bg-[#123B34] border border-[#2E8C77]/60 text-[#9FE7D6] hover:text-white transition"
+              className="p-2 rounded-[2px] border border-[#7BD5C2]/30 text-[#9FE7D6] hover:text-white transition"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F4FBF9]">
+          <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F5F7F5]">
             {messages.length === 0 ? (
               <div className="space-y-3">
-                <div className="rounded-2xl bg-[#DFEFEA]/70 border border-[#2E8C77]/30 p-3.5 text-xs text-[#0C2E2A] leading-relaxed">
+                <div className="bg-[#E6ECE9] border border-[#C6D4CE] p-3.5 text-xs text-[#061A17] leading-relaxed">
                   {isAr
                     ? 'مرحباً! اسألني أي سؤال يتجاوز الأسئلة الشائعة حول خدمات العملاء، أو اعتماد المستشارين، أو شراكة الشركات الاستشارية.'
                     : 'Hi! Ask me anything beyond the FAQs about hiring verified experts, OptimIQ certification, firm partnerships, or the Members Portal.'}
                 </div>
                 <div className="space-y-2">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#1E6C5D] px-1">
-                    {isAr ? 'أسئلة مقترحة' : 'SUGGESTED QUESTIONS'}
+                  <div className="mono-label text-[9px] text-[#1E6C5D] px-0.5">
+                    {isAr ? 'أسئلة مقترحة' : 'Suggested Questions'}
                   </div>
                   {starters.map((prompt) => (
                     <button
                       key={prompt}
                       type="button"
                       onClick={() => void sendMessage(prompt)}
-                      className="w-full text-start px-3.5 py-2.5 rounded-xl bg-white border border-[#2E8C77]/35 hover:border-[#0C2E2A] text-xs font-medium text-[#0C2E2A] transition"
+                      className="w-full text-start px-3.5 py-2.5 bg-white border border-[#C6D4CE] hover:border-[#061A17] text-xs font-medium text-[#061A17] transition"
                     >
                       {prompt}
                     </button>
@@ -317,23 +315,23 @@ export function AiAssistantWidget() {
                   className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-wrap ${
+                    className={`max-w-[85%] px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-wrap ${
                       msg.role === 'user'
-                        ? 'bg-[#0C2E2A] text-[#F4FBF9]'
-                        : 'bg-white border border-[#2E8C77]/30 text-[#0C2E2A]'
+                        ? 'bg-[#061A17] text-[#F5F7F5]'
+                        : 'bg-white border border-[#C6D4CE] text-[#061A17]'
                     }`}
                   >
                     <div>
                       {msg.role === 'assistant' ? renderFormattedText(msg.text) : msg.text}
                     </div>
                     {msg.notice && (
-                      <div className="mt-2 pt-2 border-t border-[#2E8C77]/20 text-[10px] text-[#1E6C5D]">
+                      <div className="mt-2 pt-2 border-t border-[#C6D4CE] text-[10px] text-[#1E6C5D]">
                         {msg.notice}
                       </div>
                     )}
                     {msg.citations && msg.citations.length > 0 && (
-                      <div className="mt-2 pt-2 border-t border-[#2E8C77]/20 text-[10px] text-[#1E6C5D]">
-                        <span className="font-bold">
+                      <div className="mt-2 pt-2 border-t border-[#C6D4CE] text-[10px] text-[#1E6C5D]">
+                        <span className="font-semibold">
                           {isAr ? 'المصادر: ' : 'Sources: '}
                         </span>
                         {msg.citations
@@ -350,7 +348,7 @@ export function AiAssistantWidget() {
 
             {loading && (
               <div className="flex justify-start" role="status" aria-live="polite">
-                <div className="px-3.5 py-2.5 rounded-2xl bg-white border border-[#2E8C77]/30 text-xs text-[#144D43] inline-flex items-center gap-2">
+                <div className="px-3.5 py-2.5 bg-white border border-[#C6D4CE] text-xs text-[#144D43] inline-flex items-center gap-2">
                   <Loader2 className="w-3.5 h-3.5 animate-spin text-[#2E8C77]" />
                   <span>{isAr ? 'جارٍ التفكير...' : 'Thinking...'}</span>
                 </div>
@@ -360,7 +358,7 @@ export function AiAssistantWidget() {
             {errorMsg && (
               <div
                 role="alert"
-                className="p-3 rounded-xl bg-red-50 border border-red-300 text-red-900 text-xs font-medium"
+                className="p-3 bg-red-50 border border-red-300 text-red-900 text-xs font-medium"
               >
                 {errorMsg}
               </div>
@@ -368,10 +366,9 @@ export function AiAssistantWidget() {
             <div ref={endRef} />
           </div>
 
-          {/* Input */}
           <form
             onSubmit={handleSubmit}
-            className="p-3 bg-white border-t border-[#2E8C77]/30 space-y-2"
+            className="p-3 bg-white border-t border-[#C6D4CE] space-y-2"
           >
             <div className="flex items-center gap-2">
               <input
@@ -382,25 +379,27 @@ export function AiAssistantWidget() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={isAr ? 'اكتب سؤالك هنا...' : 'Ask a question...'}
                 aria-label={isAr ? 'اكتب سؤالك' : 'Ask a question'}
-                className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#2E8C77]/45 bg-[#F4FBF9] text-xs text-[#0C2E2A] focus:outline-none focus:border-[#0C2E2A]"
+                className="editorial-input flex-1 py-2 text-xs"
               />
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
                 aria-label={isAr ? 'إرسال' : 'Send'}
-                className="p-2.5 rounded-xl bg-[#0C2E2A] text-[#7BD5C2] hover:bg-[#123B34] disabled:opacity-50 transition"
+                className="p-2.5 bg-[#061A17] text-[#7BD5C2] hover:bg-[#123B34] disabled:opacity-50 transition rounded-[2px]"
               >
                 <Send className="w-4 h-4" />
               </button>
             </div>
-            <div className="flex items-center justify-between px-1 text-[10px] text-[#144D43]">
+            <div className="flex items-center justify-between px-0.5 text-[10px] text-[#47615A]">
               <span>
-                {isAr ? 'استخدام محكوم بحد الفئة المجانية' : 'Free-tier guarded · Verified FAQ + RAG ready'}
+                {isAr
+                  ? 'استخدام محكوم بحد الفئة المجانية'
+                  : 'Verified FAQ + RAG ready'}
               </span>
               <Link
                 href="/contact"
                 onClick={() => setOpen(false)}
-                className="font-bold text-[#0C2E2A] underline"
+                className="font-semibold text-[#061A17] underline"
               >
                 {isAr ? 'تواصل مع الفريق' : 'Contact team'}
               </Link>
@@ -409,6 +408,7 @@ export function AiAssistantWidget() {
         </div>
       )}
 
+      {/* Compact 44x44 circle on mobile; crisp architectural obsidian button on desktop */}
       <button
         type="button"
         disabled={!AI_ASSISTANT_ENABLED}
@@ -434,18 +434,18 @@ export function AiAssistantWidget() {
               ? 'مساعد OptimIQ الذكي معطّل مؤقتاً'
               : 'OptimIQ AI Assistant is temporarily disabled'
         }
-        className={`px-5 py-3.5 rounded-full bg-[#0C2E2A] text-[#F4FBF9] border border-[#7BD5C2]/60 shadow-[0_12px_32px_-8px_rgba(12,46,42,0.55)] transition inline-flex items-center gap-2.5 text-xs font-bold ${
-          AI_ASSISTANT_ENABLED
-            ? 'hover:bg-[#123B34]'
-            : 'opacity-60 cursor-not-allowed'
+        className={`w-11 h-11 p-0 rounded-full sm:w-auto sm:h-auto sm:px-4 sm:py-3 sm:rounded-[2px] justify-center bg-[#061A17] text-[#F5F7F5] border border-[#7BD5C2]/45 shadow-[0_12px_32px_-8px_rgba(6,26,23,0.45)] transition inline-flex items-center gap-2.5 text-[12px] font-medium ${
+          AI_ASSISTANT_ENABLED ? 'hover:bg-[#123B34]' : 'opacity-55 cursor-not-allowed'
         }`}
       >
         {AI_ASSISTANT_ENABLED && open ? (
-          <X className="w-4 h-4 text-[#7BD5C2]" />
+          <X className="w-4 h-4 text-[#7BD5C2] flex-shrink-0" />
         ) : (
-          <MessageSquare className="w-4 h-4 text-[#7BD5C2]" />
+          <MessageSquare className="w-4 h-4 text-[#7BD5C2] flex-shrink-0" />
         )}
-        <span>{isAr ? 'اسأل OptimIQ' : 'Ask OptimIQ AI'}</span>
+        <span className="hidden sm:inline whitespace-nowrap">
+          {isAr ? 'اسأل OptimIQ' : 'Ask OptimIQ AI'}
+        </span>
       </button>
     </div>
   );

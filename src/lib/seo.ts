@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { inferMembersPortalLoginUrlFromHost } from '@/lib/env';
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
@@ -7,10 +8,20 @@ export const SITE_URL = (
     : 'http://localhost:3000')
 ).replace(/\/$/, '');
 export const SITE_NAME = 'OptimIQ Consultus';
-export const MEMBERS_PORTAL_LOGIN_URL = (
-  process.env.NEXT_PUBLIC_MEMBERS_LOGIN_URL?.trim() ||
-  (process.env.NODE_ENV === 'production' ? '/contact' : 'http://localhost:3001/login')
-).replace(/\/$/, '');
+
+function resolveInitialMembersPortalLoginUrl(): string {
+  const explicit = process.env.NEXT_PUBLIC_MEMBERS_LOGIN_URL?.trim();
+  if (explicit) return explicit.replace(/\/$/, '');
+  try {
+    const inferred = inferMembersPortalLoginUrlFromHost(new URL(SITE_URL).hostname);
+    if (inferred) return inferred;
+  } catch {
+    // Fall through below
+  }
+  return process.env.NODE_ENV === 'production' ? '/contact' : 'http://localhost:3001/login';
+}
+
+export const MEMBERS_PORTAL_LOGIN_URL = resolveInitialMembersPortalLoginUrl();
 
 export interface PageSeoInput {
   title: string;

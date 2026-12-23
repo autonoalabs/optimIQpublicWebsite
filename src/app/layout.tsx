@@ -1,24 +1,35 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, Inter, IBM_Plex_Sans_Arabic } from 'next/font/google';
+import { Newsreader, Manrope, IBM_Plex_Mono, IBM_Plex_Sans_Arabic } from 'next/font/google';
 import './globals.css';
 import { LanguageProvider } from '@/context/LanguageContext';
+import { RuntimeConfigProvider } from '@/context/RuntimeConfigContext';
+import { MotionProvider } from '@/components/motion/MotionPrimitives';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { AiAssistantWidget } from '@/components/AiAssistantWidget';
 import { JsonLd } from '@/components/JsonLd';
+import { getSafeMembersPortalLoginUrlForUi } from '@/lib/env';
 import { SITE_NAME, SITE_URL } from '@/lib/seo';
 
-const jakarta = Plus_Jakarta_Sans({
+const newsreader = Newsreader({
   subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
-  variable: '--font-jakarta',
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-newsreader',
   display: 'swap',
 });
 
-const inter = Inter({
+const manrope = Manrope({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-inter',
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-manrope',
+  display: 'swap',
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-plex-mono',
   display: 'swap',
 });
 
@@ -103,23 +114,29 @@ const websiteSchema = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const membersPortalLoginUrl = getSafeMembersPortalLoginUrlForUi();
+
   return (
     <html
       lang="en"
       dir="ltr"
       data-theme="teal"
-      className={`${jakarta.variable} ${inter.variable} ${ibmArabic.variable}`}
+      className={`${newsreader.variable} ${manrope.variable} ${plexMono.variable} ${ibmArabic.variable}`}
     >
-      <body className="min-h-screen flex flex-col selection:bg-[#7BD5C2] selection:text-[#0C2E2A]">
+      <body className="min-h-screen flex flex-col selection:bg-[#7BD5C2] selection:text-[#061A17]">
         <JsonLd data={[organizationSchema, websiteSchema]} />
-        <LanguageProvider>
-          <SiteHeader />
-          <main id="app-main" className="flex-grow relative z-0">
-            {children}
-          </main>
-          <SiteFooter />
-          <AiAssistantWidget />
-        </LanguageProvider>
+        <MotionProvider>
+          <RuntimeConfigProvider membersPortalLoginUrl={membersPortalLoginUrl}>
+            <LanguageProvider>
+              <SiteHeader />
+              <main id="app-main" className="flex-grow relative z-0">
+                {children}
+              </main>
+              <SiteFooter />
+              <AiAssistantWidget />
+            </LanguageProvider>
+          </RuntimeConfigProvider>
+        </MotionProvider>
       </body>
     </html>
   );

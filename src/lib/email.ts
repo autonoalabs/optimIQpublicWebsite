@@ -37,7 +37,13 @@ export async function sendWelcomeTempPasswordEmail(
 ): Promise<WelcomeEmailResult> {
   const config = getSmtpConfig();
   if (!config) {
-    console.warn('Welcome email skipped: SMTP environment variables are not configured.');
+    console.warn('Welcome email skipped: SMTP environment variables are not configured.', {
+      hasHost: Boolean(process.env.SMTP_HOST?.trim()),
+      hasUser: Boolean(process.env.SMTP_USER?.trim()),
+      hasPass: Boolean(process.env.SMTP_PASSWORD?.trim()),
+      hasFrom: Boolean(process.env.SMTP_FROM?.trim()),
+      port: process.env.SMTP_PORT || '587(default)',
+    });
     return { sent: false, reason: 'smtp_not_configured' };
   }
 
@@ -132,10 +138,14 @@ export async function sendWelcomeTempPasswordEmail(
 
     return { sent: true };
   } catch (error) {
-    console.error(
-      'Failed to send welcome temporary password email:',
-      error instanceof Error ? error.message : 'unknown error'
-    );
+    const err = error as { code?: string; message?: string };
+    console.error('Failed to send welcome temporary password email:', {
+      host: config.host,
+      port: config.port,
+      secure: config.secure,
+      code: err?.code,
+      message: error instanceof Error ? error.message : 'unknown error',
+    });
     return { sent: false, reason: 'send_failed' };
   }
 }
