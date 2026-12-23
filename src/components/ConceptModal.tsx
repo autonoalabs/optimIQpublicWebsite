@@ -217,10 +217,10 @@ export function ConceptModal({ open, kind, onSelectKind, onClose }: ConceptModal
 
                       <div className="grid sm:grid-cols-4 gap-6 border-t border-b border-[#C6D4CE] py-6">
                         {[
-                          { idx: 'I', tier: 'Associate', desc: isAr ? '0–5 سنوات خبرة' : '0–5 yrs proven delivery' },
-                          { idx: 'II', tier: 'Professional', desc: isAr ? '5–10 سنوات خبرة' : '5–10 yrs independent lead' },
-                          { idx: 'III', tier: 'Senior Practitioner', desc: isAr ? '10–15 سنة خبرة' : '10–15 yrs enterprise scope' },
-                          { idx: 'IV', tier: 'Principal', desc: isAr ? '+15 سنة قيادة' : '15+ yrs board advisory' },
+                          { idx: 'I', tier: 'Associate', desc: isAr ? 'جاهز لأعمال العملاء الموثوقة' : 'Ready for trusted client work' },
+                          { idx: 'II', tier: 'Professional', desc: isAr ? 'يقود مسارات عمل محددة' : 'Leads defined workstreams' },
+                          { idx: 'III', tier: 'Senior Practitioner', desc: isAr ? 'مشاريع معقدة وعالية الأهمية' : 'Complex, high-stakes mandates' },
+                          { idx: 'IV', tier: 'Principal', desc: isAr ? 'أعلى مستوى من الثقة' : 'Highest level of trust' },
                         ].map((t) => (
                           <div key={t.tier} className="space-y-1">
                             <div className="mono-label text-[10px] text-[#2E8C77]">Tier {t.idx}</div>

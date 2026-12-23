@@ -4,9 +4,12 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { HeroVideoSection } from './HeroVideoSection';
+import {
+  CertifiedEligibilitySection,
+  CertifiedQuadrantsSection,
+} from './BlueprintInfographics';
 import { FaqSection } from './FaqSection';
 import {
-  AmbientSpotlight,
   ApertureImage,
   EASE_EDITORIAL,
   EditorialReveal,
@@ -18,45 +21,37 @@ const TIERS = [
     id: 'associate',
     numeral: 'I',
     tier: 'Associate',
-    yrsEn: '0–5 Years',
-    yrsAr: '0–5 سنوات',
-    descEn: 'Rising specialist with verified delivery.',
-    descAr: 'ممارس صاعد بسجل مشاريع موثّق.',
-    scopeEn: 'Executes defined analytical, research, and implementation workstreams alongside senior engagement leads under direct client supervision.',
-    scopeAr: 'ينفّذ مسارات التحليل والبحث والتنفيذ المحددة بإشراف مباشر من قيادة المشروع.',
+    tagEn: 'Level I',
+    tagAr: 'المستوى الأول',
+    descEn: 'Ready for trusted client work.',
+    descAr: 'جاهز لأعمال العملاء الموثوقة.',
   },
   {
     id: 'professional',
     numeral: 'II',
     tier: 'Professional',
-    yrsEn: '5–10 Years',
-    yrsAr: '5–10 سنوات',
-    descEn: 'Independent workstream lead on enterprise mandates.',
-    descAr: 'قائد مسار مستقل في المشاريع المؤسسية.',
-    scopeEn: 'Owns end-to-end delivery modules, leads client stakeholder workshops, and demonstrates repeatable commercial impact.',
-    scopeAr: 'يدير وحدات تسليم متكاملة ويقود ورش العمل مع أصحاب المصلحة ويحقق نتائج قابلة للقياس.',
+    tagEn: 'Level II',
+    tagAr: 'المستوى الثاني',
+    descEn: 'Leads defined workstreams.',
+    descAr: 'يقود مسارات عمل محددة.',
   },
   {
     id: 'senior',
     numeral: 'III',
     tier: 'Senior Practitioner',
-    yrsEn: '10–15 Years',
-    yrsAr: '10–15 سنة',
-    descEn: 'Seasoned lead across transformation & PMO delivery.',
-    descAr: 'خبير قيادي في التحول وبرامج PMO.',
-    scopeEn: 'Architects multi-track transformation mandates, manages executive governance, and coaches cross-functional project teams.',
-    scopeAr: 'يصمم برامج التحول متعددة المسارات ويدير الحوكمة التنفيذية ويوجه الفرق متعددة التخصصات.',
+    tagEn: 'Level III',
+    tagAr: 'المستوى الثالث',
+    descEn: 'Complex, high-stakes mandates.',
+    descAr: 'مشاريع معقدة وعالية الأهمية.',
   },
   {
     id: 'principal',
     numeral: 'IV',
     tier: 'Principal',
-    yrsEn: '15+ Years',
-    yrsAr: '+15 سنة',
-    descEn: 'Board-level & national programme executive advisor.',
-    descAr: 'مستشار مجالس إدارة واستراتيجيات وطنية.',
-    scopeEn: 'Advises C-suites, ministerial committees, and corporate boards on capital allocation, strategic pivots, and national-scale execution.',
-    scopeAr: 'يقدّم المشورة لمجالس الإدارة واللجان التنفيذية والقيادات العليا في القرارات الاستراتيجية الكبرى.',
+    tagEn: 'Level IV',
+    tagAr: 'المستوى الرابع',
+    descEn: 'Highest level of trust.',
+    descAr: 'أعلى مستوى من الثقة.',
   },
 ] as const;
 
@@ -69,31 +64,33 @@ export function CertifiedClient() {
     <div className="fade-enter">
       <HeroVideoSection
         eyebrow={isAr ? 'اعتماد OPTIMIQ · المعيار التنفيذي' : 'OptimIQ Certified · The Standard'}
-        headline={isAr ? 'يُكتسَب بالإنجاز، ولا يُدَّعى.' : 'Earned,'}
-        headlineItalic={!isAr ? 'Not Claimed.' : undefined}
+        headline={isAr ? 'اعتماد OptimIQ. يُكتسَب، ولا يُدَّعى.' : 'OptimIQ Certified.'}
+        headlineItalic={!isAr ? 'Earned, Not Claimed.' : undefined}
         sub={
           isAr
-            ? 'لا يمكن شراؤه ولا يمكن تزييفه. يتم منح اعتماد OptimIQ فقط بعد اجتياز التقييم المستقل للمعرفة والسلوك ونتائج العملاء السابقين.'
-            : 'It cannot be bought or faked. OptimIQ Certified is awarded only after independent validation of domain mastery, executive behaviour, and direct client outcome confirmation.'
+            ? 'اعتماد مبني على مشاريع حقيقية، ونتائج فعلية، وآراء عملاء حقيقيين.'
+            : 'A certification built on real projects, real results and real client feedback.'
         }
         primaryCta={{
-          label: isAr ? 'تقدّم للاعتماد' : 'Apply for Certification',
+          label: isAr ? 'ابدأ اعتمادك' : 'Begin Your Certification',
           href: '/for-consultants#consultant-app-form',
         }}
         secondaryCta={{
-          label: isAr ? 'وظّف خبيراً معتمداً' : 'Hire Certified Experts',
+          label: isAr ? 'تعاقد مع كفاءات معتمدة' : 'Hire Certified Talent',
           href: '/for-clients',
         }}
         filmNumber={5}
         videoTitleEn="FILM 05 · OPTIMIQ CERTIFIED"
         videoTitleAr="فيلم 05 · اعتماد OPTIMIQ"
-        duration="0:45"
+        duration="1:15"
         backgroundImage="/images/hero/hero-4-firms.jpg"
       />
 
-      {/* Animated 5-stage verification pipeline */}
+      {/* Four Quadrants of Verification (Blueprint Sec 3) */}
+      <CertifiedQuadrantsSection />
+
+      {/* Animated 4-stage verification pipeline (exact Blueprint stages) */}
       <section className="surface-dark editorial-grid-dark relative overflow-hidden py-20 lg:py-24">
-        <AmbientSpotlight size={560} color="rgba(123, 213, 194, 0.1)" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex items-center gap-3">
             <span className="w-6 h-px bg-[#7BD5C2]" aria-hidden="true" />
@@ -111,13 +108,12 @@ export function CertifiedClient() {
               transition={{ duration: 1.15, ease: EASE_EDITORIAL }}
               className="hidden md:block absolute top-[14px] inset-x-0 h-px bg-[#7BD5C2]/45 origin-left rtl:origin-right"
             />
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-8 relative z-10">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10">
               {[
-                { idx: '01', en: 'Brief Intake', ar: 'استلام الطلب' },
-                { idx: '02', en: 'Domain Review', ar: 'مراجعة التخصص' },
-                { idx: '03', en: 'Behaviour Check', ar: 'اختبار السلوك' },
-                { idx: '04', en: 'Sponsor Calls', ar: 'مراجعة العملاء' },
-                { idx: '05', en: 'Certified', ar: 'معتمد رسمياً' },
+                { idx: '01', en: 'Prove your fit', ar: 'أثبت أهليتك', subEn: 'Credentials checked', subAr: 'التحقق من المؤهلات' },
+                { idx: '02', en: 'Show your work', ar: 'أعرض إنجازاتك', subEn: 'Real case evidence', subAr: 'أدلة مشاريع حقيقية' },
+                { idx: '03', en: 'Confirm the impact', ar: 'تأكيد الأثر', subEn: 'We speak to past clients', subAr: 'نتواصل مع العملاء السابقين' },
+                { idx: '04', en: 'Earn your standing', ar: 'نيل الاعتماد', subEn: 'Panel review', subAr: 'مراجعة لجنة التقييم' },
               ].map((step, i) => (
                 <motion.div
                   key={step.idx}
@@ -125,11 +121,11 @@ export function CertifiedClient() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.4 }}
                   transition={{ duration: 0.5, delay: i * 0.12, ease: EASE_EDITORIAL }}
-                  className="space-y-4"
+                  className="space-y-3"
                 >
                   <span
                     className={`inline-flex w-7 h-7 items-center justify-center rounded-full mono-label text-[10px] ${
-                      i === 4
+                      i === 3
                         ? 'bg-[#7BD5C2] text-[#061A17] font-semibold'
                         : 'bg-[#061A17] border border-[#7BD5C2]/60 text-[#7BD5C2]'
                     }`}
@@ -138,6 +134,9 @@ export function CertifiedClient() {
                   </span>
                   <div className="serif-brand text-xl text-[#F5F7F5] font-normal">
                     {isAr ? step.ar : step.en}
+                  </div>
+                  <div className="text-[12px] text-[#9EB9B0]">
+                    {isAr ? step.subAr : step.subEn}
                   </div>
                 </motion.div>
               ))}
@@ -200,7 +199,7 @@ export function CertifiedClient() {
                       </span>
                     </div>
                     <span className="mono-label text-[10px] whitespace-nowrap opacity-80">
-                      {isAr ? t.yrsAr : t.yrsEn}
+                      {isAr ? t.tagAr : t.tagEn}
                     </span>
                   </button>
                 );
@@ -220,7 +219,7 @@ export function CertifiedClient() {
                     className="space-y-4"
                   >
                     <div className="mono-label text-[10px] text-[#1E6C5D]">
-                      Tier {activeTier.numeral} · {isAr ? activeTier.yrsAr : activeTier.yrsEn}
+                      Tier {activeTier.numeral} · {isAr ? activeTier.tagAr : activeTier.tagEn}
                     </div>
                     <h3 className="serif-brand text-4xl sm:text-5xl font-normal text-[#061A17]">
                       {activeTier.tier}
@@ -229,14 +228,21 @@ export function CertifiedClient() {
                       {isAr ? activeTier.descAr : activeTier.descEn}
                     </p>
                     <p className="text-[15px] text-[#47615A] leading-[1.78] max-w-xl">
-                      {isAr ? activeTier.scopeAr : activeTier.scopeEn}
+                      {isAr
+                        ? 'تتم مراجعة الاعتماد دورياً عبر تقييم العملاء واستمرارية العمل.'
+                        : 'Reviewed over time through client feedback and continued work.'}
+                    </p>
+                    <p className="text-[12px] text-[#5B7069] italic">
+                      {isAr
+                        ? 'لا تُنشر درجات أو عتبات تقييم رقمية على هذه الصفحة.'
+                        : 'No scores or thresholds are published on the page.'}
                     </p>
                     <div className="pt-3">
                       <Link
                         href="/for-consultants#consultant-app-form"
                         className="btn-deep-teal rounded-[2px] px-7 py-3.5 text-[13px] inline-block"
                       >
-                        {isAr ? 'ابدأ طلب الاعتماد ←' : 'Begin Certification Review →'}
+                        {isAr ? 'ابدأ اعتمادك ←' : 'Begin Your Certification →'}
                       </Link>
                     </div>
                   </motion.div>
@@ -258,7 +264,31 @@ export function CertifiedClient() {
         </div>
       </section>
 
-      <FaqSection pageKey="certified" surfaceClass="surface-paper" />
+      {/* Confidentiality + Eligibility (Blueprint Sec 6 & 7) */}
+      <CertifiedEligibilitySection />
+
+      <FaqSection pageKey="certified" surfaceClass="bg-[#E6ECE9]" />
+
+      {/* Closing band (Blueprint Sec 8) */}
+      <section className="py-24 surface-dark text-center">
+        <div className="max-w-3xl mx-auto px-4 space-y-6">
+          <h2 className="serif-brand text-3xl sm:text-5xl font-normal text-[#F5F7F5]">
+            {isAr ? 'هل أنت مستعد لإثبات قدراتك؟' : 'Ready to Prove What'}{' '}
+            {!isAr && <em className="italic text-[#9FE7D6]">You Can Do?</em>}
+          </h2>
+          <div className="flex flex-wrap justify-center gap-3 pt-2">
+            <Link
+              href="/for-consultants#consultant-app-form"
+              className="btn-mint rounded-[2px] px-7 py-3.5 text-[13px]"
+            >
+              {isAr ? 'ابدأ اعتمادك' : 'Begin Your Certification'}
+            </Link>
+            <Link href="/contact" className="btn-outline-mint rounded-[2px] px-7 py-3.5 text-[13px]">
+              {isAr ? 'تحدث مع فريقنا' : 'Talk to Our Team'}
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

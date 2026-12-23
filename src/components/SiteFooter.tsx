@@ -153,7 +153,7 @@ export function SiteFooter() {
             {isAr ? 'جميع الحقوق محفوظة.' : 'All rights reserved.'}
           </div>
           <div className="mono-label text-[10px]">
-            {isAr ? 'مُثبَتٌ بالإنجاز، لا بالمظهر.' : 'Proven, Not Polished.'}
+            {isAr ? 'الدليل قبل الوعود.' : 'Proof Before Promises.'}
           </div>
         </div>
       </div>

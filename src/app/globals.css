@@ -405,6 +405,71 @@ html[lang="ar"] .mono-label {
   animation: kenBurnsSlow 26s ease-in-out infinite alternate;
 }
 
+/* Attio-inspired architectural dot-grid & hairline canvases */
+.dot-grid-light {
+  background-color: #F7F9F8;
+  background-image: radial-gradient(rgba(6, 26, 23, 0.14) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.dot-grid-dark {
+  background-color: var(--obsidian);
+  background-image: radial-gradient(rgba(123, 213, 194, 0.16) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.vertical-hairlines-light {
+  background-image: linear-gradient(
+    to right,
+    rgba(6, 26, 23, 0.045) 1px,
+    transparent 1px
+  );
+  background-size: 120px 100%;
+}
+
+.vertical-hairlines-dark {
+  background-image: linear-gradient(
+    to right,
+    rgba(123, 213, 194, 0.055) 1px,
+    transparent 1px
+  );
+  background-size: 120px 100%;
+}
+
+.ruler-ticks {
+  height: 12px;
+  border-top: 1px solid var(--rule-light);
+  background-image: linear-gradient(
+    to right,
+    rgba(6, 26, 23, 0.24) 1px,
+    transparent 1px
+  );
+  background-size: 16px 6px;
+  background-repeat: repeat-x;
+  background-position: top left;
+}
+
+.fade-edge-end {
+  -webkit-mask-image: linear-gradient(to right, black 82%, transparent 100%);
+  mask-image: linear-gradient(to right, black 82%, transparent 100%);
+}
+
+html[dir="rtl"] .fade-edge-end {
+  -webkit-mask-image: linear-gradient(to left, black 82%, transparent 100%);
+  mask-image: linear-gradient(to left, black 82%, transparent 100%);
+}
+
+@keyframes skeletonShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton-bar {
+  background: linear-gradient(90deg, #E3ECE8 25%, #F2F6F4 50%, #E3ECE8 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.8s ease-in-out infinite;
+}
+
 /* Precision sheen sweep for primary architectural CTAs */
 .btn-mint,
 .btn-deep-teal {

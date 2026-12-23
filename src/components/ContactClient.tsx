@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
 import { FaqSection } from './FaqSection';
@@ -70,14 +71,48 @@ export function ContactClient() {
             </span>
           </div>
           <h1 className="serif-brand text-[2.4rem] sm:text-[3.8rem] leading-[1.03] font-normal text-[#F5F7F5] max-w-3xl">
-            {isAr ? 'لنبدأ محادثة مباشرة' : "Let's start a"}{' '}
-            {!isAr && <em className="italic text-[#9FE7D6]">direct conversation.</em>}
+            {isAr ? 'لست متأكداً من أين تبدأ؟' : 'Not Sure Where to Start?'}{' '}
+            <em className="italic text-[#9FE7D6]">{isAr ? 'ابدأ من هنا.' : 'Start Here.'}</em>
           </h1>
           <p className="text-[15px] sm:text-[16px] text-[#C6DCD5] max-w-2xl leading-[1.72]">
             {isAr
               ? 'نرد على جميع الاستفسارات خلال يوم عمل واحد.'
-              : 'We respond to all client, practitioner, and consulting firm inquiries within 1 business day.'}
+              : 'We reply within 1 business day.'}
           </p>
+        </div>
+      </section>
+
+      {/* Three open hairline routing tiles (Blueprint p. 34) */}
+      <section className="py-12 surface-paper border-b border-[#C6D4CE]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8 divide-y md:divide-y-0 md:divide-x rtl:md:divide-x-reverse divide-[#C6D4CE]">
+          {[
+            {
+              label: isAr ? 'أحتاج إلى خبرة' : 'I need expertise',
+              cta: isAr ? 'شاركنا متطلبات مشروعك ←' : 'Share a Requirement →',
+              href: '/for-clients#client-req-form',
+            },
+            {
+              label: isAr ? 'أنا مستشار' : "I'm a consultant",
+              cta: isAr ? 'قدّم طلبك الآن ←' : 'Apply Now →',
+              href: '/for-consultants#consultant-app-form',
+            },
+            {
+              label: isAr ? 'أقود شركة استشارات' : 'I lead a consulting firm',
+              cta: isAr ? 'سجّل شركتك ←' : 'Register Firm →',
+              href: '/for-consulting-firms#firm-req-form',
+            },
+          ].map((tile, i) => (
+            <Link
+              key={tile.href}
+              href={tile.href}
+              className={`group block pt-5 md:pt-0 space-y-2 ${i > 0 ? 'md:ps-8' : ''}`}
+            >
+              <div className="mono-label text-[10px] text-[#1E6C5D]">{tile.label}</div>
+              <div className="serif-brand text-2xl text-[#061A17] group-hover:text-[#1E6C5D] transition-colors">
+                {tile.cta}
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -233,13 +268,6 @@ export function ContactClient() {
                   dir="ltr"
                 >
                   Solutions@optimiqconsultus.com
-                </a>
-                <a
-                  href="mailto:connect@optimiq-consultus.com"
-                  className="block text-[#47615A] hover:text-[#061A17] transition break-all"
-                  dir="ltr"
-                >
-                  connect@optimiq-consultus.com
                 </a>
               </div>
 

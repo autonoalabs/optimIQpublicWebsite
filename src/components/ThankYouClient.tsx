@@ -19,7 +19,7 @@ function ThankYouInner() {
   const cfg = {
     client: {
       idx: '01 · Client Inquiry',
-      h: isAr ? 'شكراً لك. فريقنا يعمل على طلبك.' : "Thank You. We're On It.",
+      h: isAr ? 'شكراً لك. طلبك وصل إلينا.' : 'Thank You. Your Requirement Is With Us.',
       s: isAr
         ? 'سنتواصل معك خلال يوم عمل واحد. إليك دليل العملاء والمذكرة المفاهيمية.'
         : "We'll be in touch within 1 business day. Here is your Client Guide & Concept Note.",
@@ -28,10 +28,12 @@ function ThankYouInner() {
     },
     consultant: {
       idx: '02 · Practitioner Intake',
-      h: isAr ? 'تم استلام طلبك. تحقّق من بريدك الإلكتروني وهاتفك.' : "You're In. Check Your Email.",
+      h: isAr
+        ? 'تم تسجيل طلبك. تحقّق من بريدك الإلكتروني وهاتفك.'
+        : "You're In. Check Your Email and Phone.",
       s: isAr
-        ? 'قم بتأكيد البريد والهاتف لفتح ملف المرحلة الثانية (CTQ). يمكنك الحفظ والمتابعة في أي وقت.'
-        : 'Verify your credentials to unlock your Stage 2 CTQ profile. Save and resume anytime.',
+        ? 'قم بتأكيد البريد والهاتف لاستكمال ملفك الكامل في بوابة الأعضاء. يمكنك الحفظ والمتابعة في أي وقت.'
+        : 'Verify your credentials to complete your full profile in the portal. Save and resume anytime.',
       btn: isAr ? 'افتح دليل الممارس المهني' : "Open Professional's Guide",
       cn: 'experts' as const,
     },

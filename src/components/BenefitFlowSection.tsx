@@ -99,12 +99,12 @@ const DOMAIN_FLOWS: Record<BenefitDomain, DomainFlowConfig> = {
         titleItalicEn: 'three independent checks.',
         titleAr: 'كل مرشح يجتاز ثلاثة فحوصات مستقلة.',
         descEn:
-          'Before a single profile reaches your desk, we validate domain mastery, test executive judgement under pressure, and speak directly with past client sponsors.',
+          'Before a single profile reaches your desk, we validate domain mastery, test executive judgment under pressure, and speak directly with past client sponsors.',
         descAr:
           'قبل وصول أي ملف إليك، نتحقق من العمق التخصصي والسلوك القيادي تحت الضغط ونراجع رعاة المشاريع السابقين مباشرة.',
         pointsEn: [
           'Technical & sector case evaluation',
-          'Stakeholder & pressure behaviour check',
+          'Stakeholder & pressure behavior check',
           'Direct sponsor outcome verification',
         ],
         pointsAr: [
@@ -209,7 +209,7 @@ const DOMAIN_FLOWS: Record<BenefitDomain, DomainFlowConfig> = {
         titleItalicEn: 'two minutes.',
         titleAr: 'ابدأ تقديمك بسرية تامة خلال دقيقتين.',
         descEn:
-          'Submit your primary practice area, seniority track, and profile link — and complete your full CTQ portfolio inside the Members Portal at your own pace.',
+          'Submit your primary practice area, seniority track, and profile link — and complete your full profile inside the Members Portal at your own pace.',
         descAr:
           'شاركنا تخصصك الأساسي ومستوى خبرتك ورابط ملفك، ثم أكمل ملفك التفصيلي داخل بوابة الأعضاء بالسرعة التي تناسبك.',
         pointsEn: [

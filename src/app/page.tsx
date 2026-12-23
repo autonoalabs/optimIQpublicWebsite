@@ -5,7 +5,7 @@ import { buildFaqSchema } from '@/data/faqs';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'OptimIQ Consultus — Proven, Not Polished | Global Advisory & Executive Network',
+  title: 'OptimIQ Consultus — Proof Before Promises | Verified Consulting Talent',
   description:
     'OptimIQ Consultus connects GCC and global organizations with pre-evaluated consultants, strategic advisors, project managers, and boutique consulting firms.',
   path: '/',

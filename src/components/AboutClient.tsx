@@ -6,10 +6,8 @@ import { NineArcRiseMark } from './BrandMark';
 import { HeroVideoSection } from './HeroVideoSection';
 import { FaqSection } from './FaqSection';
 import {
-  AmbientSpotlight,
   ApertureImage,
   EditorialReveal,
-  NineArcBlueprint,
 } from './motion/MotionPrimitives';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -20,50 +18,59 @@ export function AboutClient() {
     <div className="fade-enter">
       <HeroVideoSection
         eyebrow={isAr ? 'عن OPTIMIQ CONSULTUS' : 'About OptimIQ Consultus'}
-        headline={
-          isAr
-            ? 'نبني معياراً جديداً للثقة في الاستشارات العالمية.'
-            : 'Building a new standard'
-        }
-        headlineItalic={!isAr ? 'of advisory trust.' : undefined}
+        headline={isAr ? 'صُممت لقرارات' : 'Built for Decisions'}
+        headlineItalic={isAr ? 'تصنع الفارق.' : 'That Matter.'}
         sub={
           isAr
-            ? 'تأسست OptimIQ Consultus لتجاوز الضجيج التسويقي والسير الذاتية المنمقة، وربط المؤسسات في الخليج والعالم بخبراء أثبتوا نتائجهم فعلياً.'
-            : 'OptimIQ Consultus was founded to replace logo-driven guesswork with verified delivery proof — connecting GCC and global organizations directly with proven practitioners.'
+            ? 'اختيار الخبرة المناسبة لا يشكّل مشروعاً فحسب، بل يشكّل ما سيأتي بعده.'
+            : 'Choosing the right expertise shapes more than a project. It shapes what comes next.'
         }
         primaryCta={{
-          label: isAr ? 'للعملاء' : 'For Clients',
-          href: '/for-clients',
+          label: isAr ? 'اختر مسارك' : 'Find Your Path',
+          href: '#about-doors',
         }}
         secondaryCta={{
           label: isAr ? 'تواصل معنا' : 'Contact Us',
           href: '/contact',
         }}
-        filmNumber={5}
-        videoTitleEn="FILM 05 · ABOUT OPTIMIQ CONSULTUS"
-        videoTitleAr="الفيلم 05 · عن OPTIMIQ CONSULTUS"
+        filmNumber={1}
+        videoTitleEn="FILM 01 · OPTIMIQ IN 60 SECONDS"
+        videoTitleAr="فيلم 01 · OPTIMIQ في 60 ثانية"
+        duration="1:00"
         backgroundImage="/images/hero/hero-4-firms.jpg"
       />
 
-      {/* Open Identity & Unframed Blueprint */}
+      {/* Our Story & Unframed Blueprint */}
       <section className="py-24 lg:py-32 surface-paper">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-14 lg:gap-20 items-center">
           <EditorialReveal className="lg:col-span-6 space-y-7">
             <div className="flex items-center gap-3">
               <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
               <span className="mono-label text-[10px] text-[#1E6C5D]">
-                {isAr ? 'الهوية المعمارية' : 'Institutional Identity'}
+                {isAr ? 'قصتنا' : 'Our Story'}
               </span>
             </div>
             <h2 className="serif-brand text-3xl sm:text-[3rem] leading-[1.06] font-normal text-[#061A17]">
-              {isAr ? 'شعارنا: Nine Arc Rise' : 'The Nine Arc Rise'}{' '}
-              {!isAr && <em className="italic text-[#1E6C5D]">mark.</em>}
+              {isAr ? 'الدليل قبل الانطباع،' : 'Proof before presentation,'}{' '}
+              {!isAr && <em className="italic text-[#1E6C5D]">for everyone.</em>}
             </h2>
-            <p className="text-[15px] sm:text-[16px] text-[#47615A] leading-[1.78] max-w-lg">
-              {isAr
-                ? 'تمثل النقاط التسع في شعارنا مجالات الممارسة التسعة، بينما ترمز الأعمدة الخمسة الصاعدة إلى التقدم المستمر القائم على النتائج الموثّقة.'
-                : 'Our Nine Arc Rise emblem unites nine core advisory domains around five rising bars representing continuous, independently verified execution and measurable impact.'}
-            </p>
+            <div className="space-y-4 text-[15px] sm:text-[16px] text-[#47615A] leading-[1.78] max-w-lg">
+              <p>
+                {isAr
+                  ? 'في الخليج وخارجه، لا تزال قرارات اختيار المستشارين تعتمد على سيرة ذاتية، أو توصية، أو لقاء أول جيد.'
+                  : 'Across the GCC and beyond, consultant decisions still rest on a CV, a referral or a good first meeting.'}
+              </p>
+              <p>
+                {isAr
+                  ? 'يخاطر العملاء مع أشخاص لا يعرفونهم جيداً، بينما يُغفَل محترفون متميزون وشركات متخصصة بسبب غياب اسم شهير.'
+                  : 'Clients take real risks on people they barely know, while capable professionals and boutique firms are overlooked for lack of a famous name.'}
+              </p>
+              <p className="text-[#061A17] font-medium">
+                {isAr
+                  ? 'أسسنا OptimIQ Consultus ليكون الدليل قبل العرض، للجميع.'
+                  : 'We built OptimIQ Consultus so that proof comes before presentation, for everyone.'}
+              </p>
+            </div>
             <div className="pt-5 border-t border-[#C6D4CE] flex flex-wrap gap-5 mono-label text-[10px] text-[#061A17]">
               <span>{isAr ? 'الهند' : 'India'}</span>
               <span className="text-[#2E8C77]">·</span>
@@ -84,9 +91,65 @@ export function AboutClient() {
         </div>
       </section>
 
+      {/* Purpose: 3 Pillars (Blueprint p. 32) */}
+      <section className="py-20 lg:py-24 bg-[#E6ECE9] border-t border-[#C6D4CE]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="space-y-3 max-w-3xl">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
+              <span className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? 'غايتنا' : 'Our Purpose'}
+              </span>
+            </div>
+            <h2 className="serif-brand text-3xl sm:text-[2.7rem] font-normal text-[#061A17]">
+              {isAr ? 'نستبدل التخمين بالدليل.' : 'We Replace Guesswork With Evidence.'}
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-10 border-t border-[#B8C8C2] pt-10">
+            {[
+              {
+                idx: '01',
+                en: 'Trusted, not largest',
+                ar: 'الأكثر موثوقية لا الأكبر حجماً',
+                subEn: 'Not the biggest network. The one people trust without asking twice.',
+                subAr: 'ليست الشبكة الأكبر، بل التي يثق بها الناس دون تردد.',
+              },
+              {
+                idx: '02',
+                en: 'Glocal by design',
+                ar: 'محلي–عالمي بالتصميم',
+                subEn: 'Genuine GCC and Saudi understanding, paired with international reach.',
+                subAr: 'فهم حقيقي للخليج والسعودية مع امتداد وخبرة دولية.',
+              },
+              {
+                idx: '03',
+                en: 'Transparent',
+                ar: 'شفافية تامة',
+                subEn: 'Clear pricing, clear process and clear expectations, for both sides.',
+                subAr: 'تسعير واضح، وعملية واضحة، وتوقعات واضحة لكلا الطرفين.',
+              },
+            ].map((p) => (
+              <div key={p.idx} className="space-y-2.5">
+                <span className="mono-label text-[10px] text-[#2E8C77]">{p.idx}</span>
+                <h3 className="serif-brand text-2xl font-normal text-[#061A17]">
+                  {isAr ? p.ar : p.en}
+                </h3>
+                <p className="text-[14px] text-[#47615A] leading-relaxed">
+                  {isAr ? p.subAr : p.subEn}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <p className="serif-brand italic text-2xl text-[#1E6C5D] pt-2">
+            {isAr ? 'ابقَ فضولياً. اطلب الدليل دائماً.' : 'Stay curious. Ask for the evidence.'}
+          </p>
+        </div>
+      </section>
+
       {/* Open Full-Bleed Obsidian Brand Manifesto Band */}
       <section className="surface-dark editorial-grid-dark relative overflow-hidden py-20 lg:py-24">
-        <AmbientSpotlight size={560} color="rgba(123, 213, 194, 0.1)" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
             <div className="flex items-center gap-4">
@@ -119,7 +182,48 @@ export function AboutClient() {
           </div>
 
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <NineArcBlueprint className="w-52 h-52 sm:w-60 sm:h-60" />
+            <NineArcRiseMark className="w-40 h-40 sm:w-48 sm:h-48 opacity-20" />
+          </div>
+        </div>
+      </section>
+
+      {/* Three Doors routing section (Blueprint p. 33) */}
+      <section id="about-doors" className="py-20 lg:py-24 surface-paper border-b border-[#C6D4CE] scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="mono-label text-[10px] text-[#1E6C5D]">
+            {isAr ? 'اختر مسارك' : 'Three Doors'}
+          </div>
+          <div className="grid md:grid-cols-3 gap-10 border-t border-[#C6D4CE] pt-10">
+            {[
+              {
+                idx: '01',
+                title: isAr ? 'المؤسسات' : 'Organizations',
+                cta: isAr ? 'ابحث عن خبيرك ←' : 'Find Your Expert →',
+                href: '/for-clients',
+              },
+              {
+                idx: '02',
+                title: isAr ? 'المستشارون والخبراء' : 'Consultants & Advisors',
+                cta: isAr ? 'انضم إلى الشبكة ←' : 'Join the Network →',
+                href: '/for-consultants',
+              },
+              {
+                idx: '03',
+                title: isAr ? 'شركات الاستشارات' : 'Consulting Firms',
+                cta: isAr ? 'شراكة مع شركتك ←' : 'Partner Your Firm →',
+                href: '/for-consulting-firms',
+              },
+            ].map((door) => (
+              <Link key={door.idx} href={door.href} className="group space-y-3 block">
+                <span className="mono-label text-[10px] text-[#2E8C77]">{door.idx}</span>
+                <h3 className="serif-brand text-2xl sm:text-3xl font-normal text-[#061A17]">
+                  {door.title}
+                </h3>
+                <span className="inline-block text-[13px] font-semibold text-[#061A17] border-b border-[#9FB5AD] group-hover:border-[#061A17] group-hover:text-[#1E6C5D] pb-1 transition-colors">
+                  {door.cta}
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

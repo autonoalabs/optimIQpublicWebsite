@@ -43,7 +43,7 @@ const ibmArabic = IBM_Plex_Sans_Arabic({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'OptimIQ Consultus — Proven, Not Polished | Global Advisory & Executive Network',
+    default: 'OptimIQ Consultus — Proof Before Promises | Verified Consulting Talent',
     template: '%s | OptimIQ Consultus',
   },
   description:
@@ -84,7 +84,7 @@ const organizationSchema = {
   '@type': 'Organization',
   name: 'OptimIQ Consultus',
   url: SITE_URL,
-  slogan: 'Proven, Not Polished.',
+  slogan: 'Proof Before Promises.',
   description:
     'Global advisory & executive network connecting GCC and international organizations with pre-evaluated consultants, strategic advisors, project managers, and boutique consulting firms.',
   areaServed: ['SA', 'AE', 'IN', 'GB', 'US'],
