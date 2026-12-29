@@ -63,7 +63,8 @@ export function checkRateLimit(
  * Rejects cross-origin browser POST requests to mitigate CSRF.
  */
 export function verifySameOrigin(req: NextRequest): boolean {
-  const host = (req.headers.get('x-forwarded-host') || req.headers.get('host') || '').toLowerCase();
+  const rawHost = req.headers.get('x-forwarded-host') || req.headers.get('host') || '';
+  const host = rawHost.split(',')[0].trim().toLowerCase();
   if (!host) return true;
 
   const origin = req.headers.get('origin');
@@ -98,19 +99,30 @@ export function isPayloadTooLarge(req: NextRequest, maxBytes = 32_768): boolean 
 }
 
 /**
- * Blocks dangerous URI schemes (javascript:, data:, vbscript:) in user-supplied profile URLs.
+ * Allows only http(s) URLs, private Amazon S3 references (`s3://<bucket>/<key>`),
+ * or safe local fallback `cv-attached:<filename>` references in user-supplied profile URLs.
  */
 export function isSafeProfileUrl(value: string): boolean {
-  const trimmed = value.trim().toLowerCase();
+  const trimmed = value.trim();
   if (!trimmed) return false;
-  if (
-    trimmed.startsWith('javascript:') ||
-    trimmed.startsWith('data:') ||
-    trimmed.startsWith('vbscript:')
-  ) {
+  if (trimmed.toLowerCase().startsWith('cv-attached:')) {
+    const filePart = trimmed.slice('cv-attached:'.length);
+    if (!filePart || filePart.length > 200) return false;
+    if (/[\\/\u0000-\u001f]/.test(filePart) || filePart.includes('..')) return false;
+    return true;
+  }
+  if (trimmed.toLowerCase().startsWith('s3://')) {
+    if (trimmed.length > 512 || /[\\\u0000-\u001f]/.test(trimmed) || trimmed.includes('..')) {
+      return false;
+    }
+    return /^s3:\/\/[a-z0-9][a-z0-9.\-]{1,62}\/[a-zA-Z0-9!_.*'()\/\-]+$/.test(trimmed);
+  }
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
     return false;
   }
-  return true;
 }
 
 /**

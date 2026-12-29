@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import {
@@ -52,12 +53,22 @@ const createUserRequestSchema = z.object({
 
 export async function POST(req: NextRequest) {
   try {
-    const configuredKey = process.env.INTERNAL_API_KEY;
-    if (configuredKey) {
-      const providedKey = req.headers.get('x-api-key');
-      if (!providedKey || providedKey !== configuredKey) {
-        return NextResponse.json({ ok: false, error: 'Unauthorized.' }, { status: 401 });
-      }
+    // Fail closed: direct account creation requires INTERNAL_API_KEY and constant-time comparison.
+    const configuredKey = process.env.INTERNAL_API_KEY?.trim();
+    if (!configuredKey) {
+      return NextResponse.json(
+        { ok: false, error: 'Endpoint disabled.' },
+        { status: 403 }
+      );
+    }
+    const providedKey = (req.headers.get('x-api-key') || '').trim();
+    const expectedBuf = Buffer.from(configuredKey, 'utf8');
+    const providedBuf = Buffer.from(providedKey, 'utf8');
+    if (
+      expectedBuf.length !== providedBuf.length ||
+      !crypto.timingSafeEqual(expectedBuf, providedBuf)
+    ) {
+      return NextResponse.json({ ok: false, error: 'Unauthorized.' }, { status: 401 });
     }
 
     if (!verifySameOrigin(req)) {
@@ -91,13 +102,16 @@ export async function POST(req: NextRequest) {
         {
           ok: false,
           error: 'Validation failed',
-          issues: parsed.error.flatten().fieldErrors,
+          issues: z.flattenError(parsed.error).fieldErrors,
         },
         { status: 400 }
       );
     }
 
-    const result = await createUser(parsed.data);
+    const result = await createUser({
+      ...parsed.data,
+      email: parsed.data.email.trim().toLowerCase(),
+    });
 
     return NextResponse.json(
       {

@@ -36,7 +36,7 @@ export const PAGE_FAQS: Record<FaqPageKey, PageFaqConfig> = {
       {
         qEn: 'What makes OptimIQ Consultus different from a traditional consulting firm or freelancer platform?',
         qAr: 'ما الذي يميّز OptimIQ Consultus عن شركات الاستشارات التقليدية أو منصات العمل الحر؟',
-        aEn: 'Traditional firms charge heavy brand overhead while open marketplaces rely on unverified profiles. OptimIQ evaluates every consultant, strategic advisor, and project manager through a three-stage process covering domain knowledge, executive behaviour, and direct past-client verification before they are shortlisted.',
+        aEn: 'Traditional firms charge heavy brand overhead while open marketplaces rely on unverified profiles. OptimIQ evaluates every consultant, strategic advisor and project manager across four stages covering credentials, expertise, experience and direct past-client verification before they are shortlisted.',
         aAr: 'تفرض الشركات التقليدية تكاليف شعار مرتفعة، بينما تعتمد المنصات المفتوحة على ملفات غير موثّقة. تقوم OptimIQ بتقييم كل مستشار وخبير استراتيجي ومدير مشاريع عبر ثلاث مراحل تشمل المعرفة التخصصية والسلوك التنفيذي والتحقق المباشر مع العملاء السابقين قبل الترشيح.',
       },
       {
@@ -156,7 +156,7 @@ export const PAGE_FAQS: Record<FaqPageKey, PageFaqConfig> = {
       {
         qEn: 'Can our individual consultants be certified too?',
         qAr: 'هل يمكن اعتماد مستشاري شركتنا كأفراد أيضاً؟',
-        aEn: 'Yes. Each practitioner can be evaluated independently to the Gold Standard as part of your firm partnership.',
+        aEn: 'Yes. Each practitioner can be evaluated independently to the OptimIQ standard as part of your firm partnership.',
         aAr: 'نعم. يمكن تقييم كل ممارس بشكل مستقل وفق المعيار الذهبي ضمن شراكة شركتك.',
       },
       {
@@ -186,19 +186,19 @@ export const PAGE_FAQS: Record<FaqPageKey, PageFaqConfig> = {
         aAr: 'لا. لا يمكن شراء الاعتماد أو تجاوز التقييم مقابل رسوم. يُمنح فقط بعد التحقق المستقل من التمكن التخصصي والسلوك التنفيذي ونتائج العملاء السابقين.',
       },
       {
-        qEn: 'What are the four certified practitioner tiers?',
+        qEn: 'What are the four certified practitioner levels?',
         qAr: 'ما مستويات الاعتماد الأربعة للممارسين؟',
-        aEn: 'The four tiers are Associate (ready for trusted client work), Professional (leads defined workstreams), Senior Practitioner (complex, high-stakes mandates), and Principal (highest level of trust).',
+        aEn: 'The four levels are Associate (ready for trusted client work), Professional (leads defined workstreams), Senior Practitioner (complex, high-stakes mandates) and Principal (highest level of trust).',
         aAr: 'المستويات الأربعة هي: مشارك (جاهز لأعمال العملاء الموثوقة)، ومحترف (يقود مسارات عمل محددة)، وممارس أول (مشاريع معقدة وعالية الأهمية)، ومستشار رئيسي (أعلى مستوى من الثقة والاعتماد).',
       },
       {
-        qEn: 'What is included in the three-stage evaluation?',
-        qAr: 'ماذا تتضمن مراحل التقييم الثلاث؟',
-        aEn: 'Stage 1 checks domain knowledge; Stage 2 evaluates client behavior and judgment; Stage 3 confirms outcomes directly with past clients.',
-        aAr: 'تتحقق المرحلة الأولى من المعرفة التخصصية، وتقيّم الثانية سلوك التعامل مع العملاء والحكم المهني، وتؤكد الثالثة النتائج مباشرة مع العملاء السابقين.',
+        qEn: 'What is included in the four-stage evaluation?',
+        qAr: 'ماذا تتضمن مراحل التقييم الأربع؟',
+        aEn: 'Four stages: credentials checked, real case evidence, conversations with past clients and a panel review.',
+        aAr: 'أربع مراحل: التحقق من المؤهلات، وأدلة المشاريع، ومحادثات مع عملاء سابقين، ومراجعة لجنة متخصصة.',
       },
       {
-        qEn: 'Can practitioners advance from one tier to the next?',
+        qEn: 'Can practitioners advance from one level to the next?',
         qAr: 'هل يمكن للممارسين الترقّي من مستوى اعتماد إلى آخر؟',
         aEn: 'Yes. As you deliver more verified mandates and accumulate confirmed client outcomes on OptimIQ, your standing can progress upward toward Senior Practitioner and Principal.',
         aAr: 'نعم. مع إنجاز المزيد من المشاريع الموثّقة وتراكم تقييمات العملاء الإيجابية عبر OptimIQ، يمكنك الترقّي نحو مستوى ممارس أول ثم مستشار رئيسي.',
@@ -206,7 +206,7 @@ export const PAGE_FAQS: Record<FaqPageKey, PageFaqConfig> = {
       {
         qEn: 'How do clients confirm a practitioner holds valid certification?',
         qAr: 'كيف يتأكد العملاء من أن الممارس معتمد فعلياً؟',
-        aEn: 'Every practitioner shortlisted by OptimIQ for a client mandate carries an independently verified tier and validated reference record within our controlled shortlist process.',
+        aEn: 'Every practitioner shortlisted by OptimIQ for a client mandate carries an independently verified level and validated reference record within our controlled shortlist process.',
         aAr: 'يحمل كل ممارس ترشّحه OptimIQ للعملاء تصنيف اعتماد موثّقاً وسجل مراجع تم التحقق منه بشكل مستقل ضمن عملية الترشيح.',
       },
     ],
@@ -238,8 +238,8 @@ export const PAGE_FAQS: Record<FaqPageKey, PageFaqConfig> = {
       {
         qEn: 'How can I reach the OptimIQ leadership or partnerships team?',
         qAr: 'كيف يمكنني التواصل مع فريق القيادة أو الشراكات في OptimIQ؟',
-        aEn: 'Clients and general inquiries can email Solutions@optimiqconsultus.com, while consultants and advisors can email Joinus@optimiqconsultus.com. You can also call +91 9168772020 or submit the Contact page form.',
-        aAr: 'يمكن للعملاء مراسلتنا عبر Solutions@optimiqconsultus.com، وللمستشارين عبر Joinus@optimiqconsultus.com، أو الاتصال على ‎+91 9168772020 أو استخدام نموذج صفحة تواصل معنا.',
+        aEn: 'Clients and general enquiries can email solutions@optimiqconsultus.com, while consultants and advisors can email joinus@optimiqconsultus.com. You can also call +91 9168772020 or submit the Contact page form.',
+        aAr: 'يمكن للعملاء مراسلتنا عبر solutions@optimiqconsultus.com، وللمستشارين عبر joinus@optimiqconsultus.com، أو الاتصال على ‎+91 9168772020 أو استخدام نموذج صفحة تواصل معنا.',
       },
     ],
   },
@@ -252,20 +252,20 @@ export const PAGE_FAQS: Record<FaqPageKey, PageFaqConfig> = {
       {
         qEn: 'Are the calculator outputs guaranteed quotes or illustrative benchmarks?',
         qAr: 'هل نتائج الحاسبات عروض أسعار مضمونة أم مؤشرات استرشادية؟',
-        aEn: 'All calculator outputs are illustrative benchmark diagnostics modeled from typical consulting fee structures and project scopes. Final commercial terms are confirmed after scoping your exact requirement.',
+        aEn: "All calculator outputs are illustrative ranges from OptimIQ's benchmark model. Final commercial terms are confirmed after scoping your exact requirement.",
         aAr: 'جميع نتائج الحاسبات هي مؤشرات استرشادية مبنية على نماذج تسعير ونطاقات مشاريع نموذجية. يتم تأكيد الشروط التجارية النهائية بعد دراسة متطلباتك الفعلية.',
       },
       {
         qEn: 'What are the three calculators designed to measure?',
         qAr: 'ما الذي تقيسه الحاسبات الثلاث؟',
-        aEn: 'The Client calculator estimates value retained versus traditional hiring alternatives; the Consultant calculator estimates starting certification tier and illustrative annual upside; and the Firm calculator estimates annual revenue win-back potential using an on-demand certified bench.',
+        aEn: 'The Client calculator estimates value a project could keep; the Consultant calculator estimates starting level and illustrative annual upside; and the Firm calculator estimates annual revenue win-back potential.',
         aAr: 'تقدّر حاسبة العملاء القيمة الموفّرة مقارنة بالبدائل التقليدية؛ وتقدّر حاسبة المستشارين مستوى الاعتماد والعائد السنوي الإضافي؛ وتقدّر حاسبة الشركات الإيرادات السنوية الممكن استعادتها عبر فريق معتمد عند الطلب.',
       },
       {
-        qEn: 'Are my calculator selections saved automatically?',
-        qAr: 'هل تُحفظ اختياراتي في الحاسبة تلقائياً؟',
-        aEn: 'Yes. Your slider and option selections are saved locally in your browser so you can switch pages without losing them, and they automatically attach when you fill out the corresponding registration form.',
-        aAr: 'نعم. تُحفظ اختياراتك محلياً في متصفحك لتتمكن من التنقل دون فقدانها، وتُرفَق تلقائياً عند تعبئة نموذج التسجيل المقابل.',
+        qEn: 'Are my answers saved or sent to you?',
+        qAr: 'هل تُحفظ إجاباتي أو تُرسل لكم؟',
+        aEn: 'No. Your answers are used only to calculate your range on the server and are sent with a form only if you tick “Include my estimate”.',
+        aAr: 'لا. تُستخدم إجاباتك فقط لحساب النطاق على الخادم ولا تُرسل مع النموذج إلا إذا اخترت “تضمين تقديري”.',
       },
       {
         qEn: 'Can OptimIQ build a custom benchmark for our organization or firm?',
@@ -296,8 +296,8 @@ export const PAGE_FAQS: Record<FaqPageKey, PageFaqConfig> = {
       {
         qEn: 'Which email address should I use?',
         qAr: 'ما عنوان البريد الإلكتروني الأنسب لتواصلي؟',
-        aEn: 'Use Solutions@optimiqconsultus.com for client mandates and partnerships, and Joinus@optimiqconsultus.com for consultant, advisor, or project manager inquiries.',
-        aAr: 'استخدم Solutions@optimiqconsultus.com لطلبات العملاء والشراكات، وJoinus@optimiqconsultus.com لاستفسارات المستشارين والخبراء ومديري المشاريع.',
+        aEn: 'Use solutions@optimiqconsultus.com for client mandates and partnerships, and joinus@optimiqconsultus.com for consultant, advisor or project manager enquiries.',
+        aAr: 'استخدم solutions@optimiqconsultus.com لطلبات العملاء والشراكات، وjoinus@optimiqconsultus.com لاستفسارات المستشارين والخبراء ومديري المشاريع.',
       },
       {
         qEn: 'Which regions and time zones does your team support?',
@@ -365,6 +365,6 @@ export function findFaqFallback(query: string, pageKey: FaqPageKey, lang: 'en' |
   }
 
   return lang === 'ar'
-    ? 'لا تتوفر إجابة مباشرة لهذا السؤال حالياً لأن مفتاح Gemini API غير مفعّل بعد على الخادم. يمكنك تصفح الأسئلة الشائعة أعلاه أو التواصل معنا عبر Solutions@optimiqconsultus.com أو صفحة /contact وسنرد خلال يوم عمل واحد.'
-    : 'Live Gemini AI responses will activate once GEMINI_API_KEY is configured on the server. Meanwhile, I could not find an exact FAQ match for your question — please contact Solutions@optimiqconsultus.com (clients/firms) or Joinus@optimiqconsultus.com (consultants), or visit /contact and our team will reply within 1 business day.';
+    ? 'لا تتوفر إجابة مباشرة لهذا السؤال حالياً. يمكنك تصفح الأسئلة الشائعة أعلاه أو التواصل معنا عبر solutions@optimiqconsultus.com أو صفحة /contact وسنرد خلال يوم عمل واحد.'
+    : 'I could not find an exact FAQ match for your question — please contact solutions@optimiqconsultus.com (clients/firms) or joinus@optimiqconsultus.com (consultants), or visit /contact and our team will reply within 1 business day.';
 }

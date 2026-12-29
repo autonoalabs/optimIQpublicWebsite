@@ -1,0 +1,464 @@
+'use client';
+
+import React, { useCallback, useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { Check, Loader2 } from 'lucide-react';
+import { ClientCalculator } from './Calculators';
+import { HeroVideoSection, type HeroTextSlide } from './HeroVideoSection';
+import { WorkflowNodeGraph } from './WorkflowNodeGraph';
+import {
+  NineLeversInteractiveGrid,
+  SeatsComparisonInfographic,
+  ThreeRolesStrip,
+} from './BlueprintInfographics';
+import { FaqSection } from './FaqSection';
+import { EditorialReveal } from './motion/MotionPrimitives';
+import { useLanguage } from '@/context/LanguageContext';
+
+/** Exact Blueprint Part C — For Clients 3-slide hero (manual-only). */
+const CLIENT_SLIDES: Record<'en' | 'ar', HeroTextSlide[]> = {
+  en: [
+    {
+      eyebrow: 'For Organizations',
+      headline: 'Hired on a Great CV.',
+      headlineItalic: 'Paid for a Bad Fit?',
+      sub: 'Referrals and first impressions are expensive ways to choose a consultant.',
+      ctaText: 'See How We Fix It',
+      action: 'next',
+    },
+    {
+      eyebrow: 'The OptimIQ Way',
+      headline: 'Start With Your Problem,',
+      headlineItalic: 'Not a Pile of Résumés.',
+      sub: 'Tell us what you need. We shortlist pre-evaluated experts who fit it.',
+      ctaText: 'Share Your Requirement',
+      action: 'form',
+    },
+    {
+      eyebrow: 'Local + Global',
+      headline: 'Global Expertise Without',
+      headlineItalic: 'the Global Price Tag.',
+      sub: 'Local consultants plus international specialists, only where your project needs them.',
+      ctaText: 'See What You Could Save',
+      action: 'calc',
+    },
+  ],
+  ar: [
+    {
+      eyebrow: 'للمؤسسات',
+      headline: 'وظّفت بناءً على سيرة ممتازة.. ودفعت ثمن سوء الاختيار؟',
+      sub: 'التوصيات والانطباعات الأولى طرق مكلفة لاختيار مستشار.',
+      ctaText: 'اكتشف كيف نعالج ذلك',
+      action: 'next',
+    },
+    {
+      eyebrow: 'منهجية OptimIQ',
+      headline: 'ابدأ بتحديك، لا بكومة من السير الذاتية.',
+      sub: 'أخبرنا بما تحتاج إليه، ونرشح لك خبراء مُقيَّمين ومطابقين لمتطلباتك.',
+      ctaText: 'شاركنا متطلبات مشروعك',
+      action: 'form',
+    },
+    {
+      eyebrow: 'محلي + عالمي',
+      headline: 'خبرة عالمية دون التكلفة العالمية.',
+      sub: 'مستشارون محليون إلى جانب خبراء دوليين فقط حيث يحتاج مشروعك إليهم.',
+      ctaText: 'احسب ما يمكنك توفيره',
+      action: 'calc',
+    },
+  ],
+};
+
+const DOMAINS = [
+  'Strategy & Growth',
+  'Revenue Enhancement',
+  'Customer & Market Experience',
+  'Digital Transformation',
+  'AI & Emerging Tech',
+  'Supply Chain & ESG',
+  'Finance & Operations',
+  'Talent & Manpower',
+  'People, L&D & Culture',
+];
+
+const NEED_OPTIONS = [
+  'Consulting Engagement',
+  'Strategic Advisory',
+  'Project Leadership',
+  'Not sure yet',
+];
+
+export function ClientsClient() {
+  const { lang, isAr } = useLanguage();
+  const router = useRouter();
+
+  const [benchmark, setBenchmark] = useState({ budget: '$500K', totalKept: '$180K – $240K' });
+  const handleCalcChange = useCallback((data: { budget: string; totalKept: string }) => {
+    setBenchmark(data);
+  }, []);
+
+  const [fullName, setFullName] = useState('');
+  const [workEmail, setWorkEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [organization, setOrganization] = useState('');
+  const [needType, setNeedType] = useState('Consulting Engagement');
+  const [domainArea, setDomainArea] = useState('Strategy & Growth');
+  const [summary, setSummary] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+  const [websiteHp, setWebsiteHp] = useState('');
+  const [formLoadedAt] = useState(() => Date.now());
+
+  const scrollToForm = () =>
+    document.getElementById('client-req-form')?.scrollIntoView({ behavior: 'smooth' });
+
+  const handleSlideAction = (action: 'next' | 'form' | 'calc', goNext: () => void) => {
+    if (action === 'next') goNext();
+    else if (action === 'form') scrollToForm();
+    else document.getElementById('client-calc-sec')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg('');
+    if (!fullName.trim() || !workEmail.trim() || !phone.trim() || !organization.trim()) {
+      setErrorMsg(
+        isAr ? 'يرجى تعبئة جميع الحقول المطلوبة (*).' : 'Please complete all required fields (*).'
+      );
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/submissions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          kind: 'client',
+          fullName,
+          workEmail,
+          phone,
+          organization,
+          needType,
+          domainArea,
+          summary,
+          plannedBudget: benchmark.budget,
+          estimatedValueKept: benchmark.totalKept,
+          language: lang,
+          websiteHp,
+          formLoadedAt,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setErrorMsg(data.error || 'Unable to submit right now.');
+        setSubmitting(false);
+        return;
+      }
+      router.push('/b94e2c71a5d3/thank-you?type=client');
+    } catch {
+      setErrorMsg('Network error while submitting. Please try again.');
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="fade-enter">
+      {/* 1 · HERO */}
+      <HeroVideoSection
+        slides={CLIENT_SLIDES[lang]}
+        onSlideAction={handleSlideAction}
+        secondaryCta={{
+          label: isAr ? 'حجز مكالمة استكشافية' : 'Book a Discovery Call',
+          href: '/b94e2c71a5d3/contact',
+        }}
+        filmNumber={2}
+        videoTitleEn="FILM 02 · FOR CLIENTS"
+        videoTitleAr="فيلم 02 · للعملاء"
+        duration="1:15"
+        backgroundImage="/images/hero/hero-2-clients.jpg"
+      />
+
+      {/* 2 · FILM 2 TAKEAWAYS */}
+      <section className="py-12 surface-dark border-b border-[#7BD5C2]/15">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <h2 className="serif-brand text-2xl sm:text-3xl text-[#F5F7F5] font-normal">
+            {isAr ? 'خبرة تنجز. ومرونة تناسبك.' : 'Expertise That Delivers. Flexibility That Fits.'}
+          </h2>
+          <div className="flex flex-wrap gap-x-8 gap-y-3 text-[13px] text-[#C6DCD5]">
+            {[
+              isAr ? 'تقييم كل خبير قبل أن تلتقيه' : 'Every expert is evaluated before you meet them',
+              isAr ? 'قائد واحد مسؤول عن المشروع بالكامل' : 'One senior lead can own your entire project',
+              isAr ? 'عن بُعد أو في الموقع أو هجين باتفاق مسبق' : 'Remote, on-site or hybrid, agreed upfront',
+            ].map((pt) => (
+              <span key={pt} className="inline-flex items-center gap-2">
+                <Check className="w-3.5 h-3.5 text-[#7BD5C2] flex-shrink-0" />
+                <span>{pt}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3 · SEATS INFOGRAPHIC */}
+      <SeatsComparisonInfographic />
+
+      {/* 4 · SAVINGS CALCULATOR */}
+      <section id="client-calc-sec" className="py-20 lg:py-24 bg-[#E6ECE9] scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <EditorialReveal className="max-w-2xl space-y-3">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
+              <span className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? 'حاسبة التوفير' : 'Savings Calculator'}
+              </span>
+            </div>
+            <h2 className="serif-brand text-3xl sm:text-[2.7rem] leading-[1.08] font-normal text-[#061A17]">
+              {isAr ? 'كم يمكن أن توفر لك OptimIQ؟' : 'What Could OptimIQ Save You?'}
+            </h2>
+            <p className="text-[14px] text-[#47615A] leading-relaxed">
+              {isAr
+                ? 'اختر البديل المعتاد، وميزانية مشروعك، ونوع المبادرة لمشاهدة التقدير الفوري.'
+                : 'Pick who you hire today, set your project budget and initiative type to see lower fees and lower risk.'}
+            </p>
+          </EditorialReveal>
+          <ClientCalculator onChange={handleCalcChange} />
+        </div>
+      </section>
+
+      {/* 5 · THREE ROLES */}
+      <ThreeRolesStrip
+        mode="clients"
+        onPickRole={(val) => {
+          setNeedType(val);
+          scrollToForm();
+        }}
+      />
+
+      {/* 6 · LIVE BRANCHING WORKFLOW (score-free) */}
+      <WorkflowNodeGraph domain="clients" id="client-workflow" />
+
+      {/* 7 · NINE LEVERS WITH SUB-SERVICES */}
+      <NineLeversInteractiveGrid
+        selectedDomain={domainArea}
+        onSelectDomain={(name) => {
+          setDomainArea(name);
+          scrollToForm();
+        }}
+      />
+
+      {/* 8 · REQUIREMENT FORM */}
+      <section id="client-req-form" className="py-20 lg:py-28 bg-[#E6ECE9] scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+          <EditorialReveal className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
+              <span className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? 'نموذج المتطلبات' : 'Requirement Form'}
+              </span>
+            </div>
+            <h2 className="serif-brand text-3xl sm:text-[2.6rem] leading-[1.06] font-normal text-[#061A17]">
+              {isAr
+                ? 'اختصر رحلة البحث من أسابيع إلى أيام.'
+                : 'Reduce Your Search From Weeks to Days.'}
+            </h2>
+            <p className="text-[15px] text-[#47615A] leading-[1.72]">
+              {isAr
+                ? 'يستغرق دقيقتين تقريباً. يرد أحد أعضاء فريقنا خلال يوم عمل واحد.'
+                : 'Takes about 2 minutes. A member of our team replies within 1 business day.'}
+            </p>
+            <div className="pt-6 border-t border-[#9FB5AD] space-y-3 text-[13px]">
+              <div className="flex items-center justify-between">
+                <span className="mono-label text-[10px] text-[#1E6C5D]">
+                  {isAr ? 'التقدير المرفق' : 'Attached Benchmark'}
+                </span>
+                <span className="mono-label text-[10px] text-[#061A17]">✓ {isAr ? 'مرتبط' : 'Linked'}</span>
+              </div>
+              <div className="flex justify-between py-2 border-b border-[#C6D4CE]">
+                <span className="text-[#47615A]">{isAr ? 'الميزانية' : 'Planned Budget'}</span>
+                <strong className="text-[#061A17] tabular-nums" dir="ltr">
+                  {benchmark.budget}
+                </strong>
+              </div>
+              <div className="flex justify-between py-2 border-b border-[#C6D4CE]">
+                <span className="text-[#47615A]">{isAr ? 'القيمة المحتفظ بها' : 'Value Kept'}</span>
+                <strong className="text-[#1E6C5D] tabular-nums" dir="ltr">
+                  {benchmark.totalKept}
+                </strong>
+              </div>
+            </div>
+          </EditorialReveal>
+
+          <form onSubmit={handleSubmit} className="lg:col-span-8 space-y-8" noValidate>
+            <div className="sr-only" aria-hidden="true">
+              <label htmlFor="client-website-hp">Company Website</label>
+              <input
+                id="client-website-hp"
+                name="websiteHp"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={websiteHp}
+                onChange={(e) => setWebsiteHp(e.target.value)}
+              />
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+              <div>
+                <label htmlFor="client-full-name" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'الاسم الكامل *' : 'Full name *'}
+                </label>
+                <input
+                  id="client-full-name"
+                  type="text"
+                  required
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="e.g. Tariq Al-Mansoori"
+                  className="editorial-input"
+                />
+              </div>
+              <div>
+                <label htmlFor="client-work-email" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'البريد الإلكتروني للعمل *' : 'Work email *'}
+                </label>
+                <input
+                  id="client-work-email"
+                  type="email"
+                  required
+                  value={workEmail}
+                  onChange={(e) => setWorkEmail(e.target.value)}
+                  placeholder="name@organization.com"
+                  className="editorial-input"
+                />
+              </div>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+              <div>
+                <label htmlFor="client-phone" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'رقم الهاتف / واتساب *' : 'Phone / WhatsApp *'}
+                </label>
+                <input
+                  id="client-phone"
+                  type="tel"
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+966 / +971 ..."
+                  className="editorial-input"
+                />
+              </div>
+              <div>
+                <label htmlFor="client-organization" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'المؤسسة *' : 'Organization *'}
+                </label>
+                <input
+                  id="client-organization"
+                  type="text"
+                  required
+                  value={organization}
+                  onChange={(e) => setOrganization(e.target.value)}
+                  placeholder="Enterprise or Ministry Name"
+                  className="editorial-input"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2.5">
+              <span className="block mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? 'أحتاج إلى *' : 'I need *'}
+              </span>
+              <div
+                className="flex flex-wrap gap-x-6 gap-y-2 border-b border-[#B8C8C2]"
+                role="group"
+                aria-label={isAr ? 'أحتاج إلى' : 'I need'}
+              >
+                {NEED_OPTIONS.map((need) => (
+                  <button
+                    key={need}
+                    type="button"
+                    onClick={() => setNeedType(need)}
+                    className={`pb-3 text-[13px] transition-colors border-b-2 -mb-px ${
+                      needType === need
+                        ? 'border-[#061A17] text-[#061A17] font-semibold'
+                        : 'border-transparent text-[#47615A] hover:text-[#061A17]'
+                    }`}
+                  >
+                    {need}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="client-domain-area" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                {isAr ? 'المجال التخصصي' : 'Domain'}
+              </label>
+              <select
+                id="client-domain-area"
+                value={domainArea}
+                onChange={(e) => setDomainArea(e.target.value)}
+                className="editorial-input"
+              >
+                {DOMAINS.map((d) => (
+                  <option key={d} value={d}>
+                    {d}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="client-summary" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                {isAr ? 'ما الذي تحاول حله أو تحقيقه؟' : 'What are you trying to solve?'}
+              </label>
+              <textarea
+                id="client-summary"
+                rows={3}
+                value={summary}
+                onChange={(e) => setSummary(e.target.value)}
+                placeholder="Short description..."
+                className="editorial-input"
+              />
+            </div>
+
+            {errorMsg && (
+              <div role="alert" className="py-3 border-b border-red-400 text-red-900 text-xs font-semibold">
+                {errorMsg}
+              </div>
+            )}
+
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
+              <button
+                type="submit"
+                disabled={submitting}
+                aria-busy={submitting}
+                className="btn-deep-teal rounded-[2px] px-8 py-4 text-[13px] disabled:opacity-60 inline-flex items-center gap-2"
+              >
+                {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                <span>
+                  {submitting
+                    ? isAr
+                      ? 'جارٍ الإرسال...'
+                      : 'Submitting...'
+                    : isAr
+                      ? 'شاركنا متطلبات مشروعك'
+                      : 'Share Your Requirement'}
+                </span>
+              </button>
+              <span className="text-[13px] text-[#47615A]">
+                {isAr ? 'تفضل الحديث أولاً؟ ' : 'Prefer to talk first? '}
+                <Link href="/b94e2c71a5d3/contact" className="text-[#061A17] font-semibold underline underline-offset-4">
+                  {isAr ? 'احجز مكالمة استكشافية لمدة 20 دقيقة' : 'Book a 20-minute discovery call'}
+                </Link>
+              </span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      {/* 9 · FAQ */}
+      <FaqSection pageKey="clients" surfaceClass="surface-paper" />
+    </div>
+  );
+}

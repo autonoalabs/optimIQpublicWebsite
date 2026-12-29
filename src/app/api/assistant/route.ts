@@ -78,8 +78,8 @@ function buildSystemInstruction(pageKey: FaqPageKey, language: 'en' | 'ar'): str
     `The user is currently viewing the "${pageKey}" page.`,
     'Do NOT fabricate pricing guarantees, legal terms, unpublished office addresses, or fake phone numbers.',
     'If a question requires custom scoping, commercial quotes, or account-specific troubleshooting, politely direct the user to:',
-    '- Clients & Partnerships: Solutions@optimiqconsultus.com or connect@optimiq-consultus.com',
-    '- Consultants, Advisors & PMs: Joinus@optimiqconsultus.com',
+    '- Clients & Partnerships: solutions@optimiqconsultus.com',
+    '- Consultants, Advisors & PMs: joinus@optimiqconsultus.com',
     '- Direct Line: +91 9168772020',
     `- Contact Form: ${siteUrl}/contact (reply within 1 business day)`,
     `- Members Portal Login: ${portalLoginUrl}`,
@@ -189,7 +189,7 @@ export async function POST(req: NextRequest) {
         {
           ok: false,
           error:
-            'Daily chat limit reached for your connection. Please use our Contact page or email Solutions@optimiqconsultus.com.',
+            'Daily chat limit reached for your connection. Please use our Contact page or email solutions@optimiqconsultus.com.',
         },
         { status: 429, headers: { 'Retry-After': String(ipDaily.retryAfterSec) } }
       );

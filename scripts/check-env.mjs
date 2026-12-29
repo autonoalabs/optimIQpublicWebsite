@@ -108,6 +108,19 @@ if (setSmtp.length === 0) {
   if (port === 587 && secure) warnings.push('SMTP_PORT=587 usually requires SMTP_SECURE=false (STARTTLS)');
 }
 
+// Amazon S3 CV storage checks (warn-only until DevOps confirms bucket & IAM role)
+const s3Region = (process.env.AWS_REGION || process.env.AWS_DEFAULT_REGION || '').trim();
+const s3Bucket = (process.env.AWS_S3_BUCKET || '').trim();
+if (!s3Region || !s3Bucket) {
+  if (appEnv === 'production') {
+    warnings.push('AWS_REGION / AWS_S3_BUCKET not set; /api/uploads/cv will return 503 until configured.');
+  } else {
+    warnings.push('AWS_REGION / AWS_S3_BUCKET not set; CV uploads will use local filename fallback.');
+  }
+} else if (placeholderRe.test(s3Bucket)) {
+  errors.push('AWS_S3_BUCKET still contains a placeholder value');
+}
+
 console.log(`[check:env] APP_ENV=${appEnv}`);
 for (const w of warnings) console.warn(`  [warn] ${w}`);
 if (errors.length > 0) {

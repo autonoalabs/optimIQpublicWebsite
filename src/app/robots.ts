@@ -7,7 +7,14 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/thank-you'],
+        disallow: [
+          '/api/',
+          '/thank-you',
+          '/thank-you-client',
+          '/thank-you-consultant',
+          '/thank-you-firm',
+          '/thank-you-message',
+        ],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

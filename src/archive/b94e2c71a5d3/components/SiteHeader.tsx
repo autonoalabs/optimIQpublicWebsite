@@ -1,0 +1,355 @@
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, BookOpen, ChevronDown, Globe, LogIn, Menu, X } from 'lucide-react';
+import { NineArcRiseMark } from './BrandMark';
+import { ConceptModal, type ConceptKind } from './ConceptModal';
+import { EASE_EDITORIAL, ScrollProgressRule } from './motion/MotionPrimitives';
+import { useLanguage } from '@/context/LanguageContext';
+import { useMembersPortalLoginUrl } from '@/context/RuntimeConfigContext';
+
+export function SiteHeader() {
+  const pathname = usePathname();
+  const { isAr, toggleLang } = useLanguage();
+  const membersLoginUrl = useMembersPortalLoginUrl();
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalKind, setModalKind] = useState<ConceptKind>('clients');
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    setDropdownOpen(false);
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const close = () => setDropdownOpen(false);
+    if (!dropdownOpen) return;
+    window.addEventListener('click', close);
+    return () => window.removeEventListener('click', close);
+  }, [dropdownOpen]);
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const custom = e as CustomEvent<ConceptKind>;
+      setModalKind(custom.detail || 'clients');
+      setModalOpen(true);
+    };
+    window.addEventListener('optimiq:open-concept', handler);
+    return () => window.removeEventListener('optimiq:open-concept', handler);
+  }, []);
+
+  const navItems = [
+    { href: '/b94e2c71a5d3', en: 'Overview', ar: 'الرئيسية' },
+    { href: '/b94e2c71a5d3/for-clients', en: 'Clients', ar: 'للعملاء' },
+    { href: '/b94e2c71a5d3/for-consultants', en: 'Consultants', ar: 'للمستشارين' },
+    { href: '/b94e2c71a5d3/for-consulting-firms', en: 'Firms', ar: 'للشركات' },
+    { href: '/b94e2c71a5d3/certified', en: 'Certified', ar: 'الاعتماد' },
+    { href: '/b94e2c71a5d3/calculators', en: 'Calculators', ar: 'الحاسبات' },
+    { href: '/b94e2c71a5d3/about', en: 'About', ar: 'عن المنصة' },
+    { href: '/b94e2c71a5d3/contact', en: 'Contact', ar: 'تواصل معنا' },
+  ];
+
+  const arrowChar = isAr ? '←' : '→';
+
+  return (
+    <>
+      <div className="bg-[#041210] text-[#B8D0C8] border-b border-[#7BD5C2]/15 text-[11px]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-3">
+          <div className="hidden sm:flex items-center gap-3 min-w-0">
+            <span className="w-1.5 h-1.5 bg-[#7BD5C2] flex-shrink-0" aria-hidden="true" />
+            <span className="mono-label text-[10px] text-[#8FB0A6] truncate">
+              {isAr
+                ? 'الهند · الإمارات · السعودية'
+                : 'India · UAE · Saudi Arabia'}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3 sm:gap-5 ms-auto overflow-x-clip">
+            <a
+              href={membersLoginUrl}
+              className="flex-shrink-0 inline-flex items-center gap-1.5 text-[#7BD5C2] hover:text-[#F5F7F5] transition font-medium whitespace-nowrap"
+            >
+              <LogIn className="w-3 h-3 flex-shrink-0" />
+              <span>{isAr ? 'دخول الأعضاء' : 'Members Login'}</span>
+            </a>
+
+            <span className="h-3 w-px bg-[#7BD5C2]/20 flex-shrink-0" aria-hidden="true" />
+
+            <button
+              type="button"
+              onClick={() => {
+                setModalKind('clients');
+                setModalOpen(true);
+              }}
+              className="flex-shrink-0 inline-flex items-center gap-1.5 text-[#C6DCD5] hover:text-[#F5F7F5] transition whitespace-nowrap"
+            >
+              <BookOpen className="w-3 h-3 text-[#7BD5C2] flex-shrink-0" />
+              <span className="hidden sm:inline">
+                {isAr ? 'المذكرات والأدلة' : 'Concept Notes'}
+              </span>
+              <span className="sm:hidden">{isAr ? 'الأدلة' : 'Guides'}</span>
+            </button>
+
+            <span className="h-3 w-px bg-[#7BD5C2]/20 flex-shrink-0" aria-hidden="true" />
+
+            <button
+              type="button"
+              onClick={toggleLang}
+              className="flex-shrink-0 inline-flex items-center gap-1.5 text-[#F5F7F5] hover:text-[#7BD5C2] transition font-semibold whitespace-nowrap"
+            >
+              <Globe className="w-3 h-3 text-[#7BD5C2] flex-shrink-0" />
+              <span dir="ltr">{isAr ? 'English' : 'العربية'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <header
+        className={`sticky top-0 z-40 transition-all duration-300 ${
+          scrolled
+            ? 'bg-[#061A17]/95 backdrop-blur-xl border-b border-[#7BD5C2]/25 shadow-[0_12px_32px_-20px_rgba(0,0,0,0.75)]'
+            : 'bg-[#061A17] border-b border-[#7BD5C2]/15'
+        } text-[#F5F7F5]`}
+      >
+        <div
+          className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 transition-[height] duration-300 ${
+            scrolled ? 'h-[60px] lg:h-[62px]' : 'h-[68px] lg:h-[74px]'
+          }`}
+        >
+          <Link
+            href="/b94e2c71a5d3"
+            className="flex items-center gap-2.5 sm:gap-3 text-start group focus:outline-none min-w-0 flex-1 xl:flex-initial"
+          >
+            <div className="w-8 h-8 sm:w-9 sm:h-9 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+              <NineArcRiseMark className="w-full h-full" />
+            </div>
+            <div className="min-w-0 flex flex-col">
+              <span className="serif-brand text-[18px] sm:text-[22px] leading-none tracking-[-0.03em] whitespace-nowrap font-medium">
+                <span className="text-[#F5F7F5]">Optim</span>
+                <span className="text-[#7BD5C2] italic font-normal">IQ</span>{' '}
+                <span className="text-[#F5F7F5]">Consultus</span>
+              </span>
+            </div>
+          </Link>
+
+          <nav
+            className="hidden xl:flex items-center h-full gap-1"
+            aria-label="Main Navigation"
+          >
+            {navItems.map((item) => {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`relative h-full px-3 flex items-center text-[13px] tracking-[-0.005em] whitespace-nowrap transition-colors duration-150 ${
+                    active
+                      ? 'text-[#F5F7F5] font-semibold'
+                      : 'text-[#B2CCC4] hover:text-[#F5F7F5] font-normal'
+                  }`}
+                >
+                  <span>{isAr ? item.ar : item.en}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="nav-active-rule"
+                      transition={{ duration: 0.3, ease: EASE_EDITORIAL }}
+                      className="absolute bottom-0 inset-x-3 h-[2px] bg-[#7BD5C2]"
+                    />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2 flex-shrink-0 relative">
+            <div className="relative">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setDropdownOpen((v) => !v);
+                }}
+                aria-expanded={dropdownOpen}
+                className="btn-mint rounded-[2px] text-[12px] sm:text-[13px] px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center gap-1.5 whitespace-nowrap"
+              >
+                <span>{isAr ? 'ابدأ الآن' : 'Get Started'}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 flex-shrink-0 transition-transform duration-200 ${
+                    dropdownOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              <AnimatePresence>
+                {dropdownOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                    transition={{ duration: 0.18, ease: EASE_EDITORIAL }}
+                    className="absolute end-0 mt-3 w-80 max-w-[calc(100vw-2rem)] bg-[#061A17] text-[#F5F7F5] rounded-[2px] border border-[#7BD5C2]/30 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.65)] z-50 overflow-hidden"
+                  >
+                    <div className="px-5 py-3 border-b border-[#7BD5C2]/15 flex items-center justify-between">
+                      <span className="mono-label text-[10px] text-[#7BD5C2]">
+                        {isAr ? 'اختر مسارك' : 'Select Pathway'}
+                      </span>
+                      <span className="mono-label text-[10px] text-[#8FB0A6]">03</span>
+                    </div>
+
+                    <div className="divide-y divide-[#7BD5C2]/12">
+                      <Link
+                        href="/b94e2c71a5d3/for-clients"
+                        className="group w-full text-start px-5 py-4 hover:bg-[#0C2E2A] flex items-center justify-between transition"
+                      >
+                        <div>
+                          <div className="text-[13px] font-semibold text-[#F5F7F5]">
+                            {isAr ? 'أحتاج إلى خبير' : 'I need an expert'}
+                          </div>
+                          <div className="text-[11px] text-[#9EB9B0] mt-0.5">
+                            {isAr ? 'للمؤسسات ومجالس الإدارة' : 'Organizations & Executive Boards'}
+                          </div>
+                        </div>
+                        <span className="text-[#7BD5C2] text-sm transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">
+                          {arrowChar}
+                        </span>
+                      </Link>
+
+                      <Link
+                        href="/b94e2c71a5d3/for-consultants"
+                        className="group w-full text-start px-5 py-4 hover:bg-[#0C2E2A] flex items-center justify-between transition"
+                      >
+                        <div>
+                          <div className="text-[13px] font-semibold text-[#F5F7F5]">
+                            {isAr ? 'أنا مستشار' : "I'm a consultant"}
+                          </div>
+                          <div className="text-[11px] text-[#9EB9B0] mt-0.5">
+                            {isAr ? 'المستشارون والخبراء ومديرو المشاريع' : 'Consultants, Advisors & PMs'}
+                          </div>
+                        </div>
+                        <span className="text-[#7BD5C2] text-sm transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">
+                          {arrowChar}
+                        </span>
+                      </Link>
+
+                      <Link
+                        href="/b94e2c71a5d3/for-consulting-firms"
+                        className="group w-full text-start px-5 py-4 hover:bg-[#0C2E2A] flex items-center justify-between transition"
+                      >
+                        <div>
+                          <div className="text-[13px] font-semibold text-[#F5F7F5]">
+                            {isAr ? 'أدير شركة استشارات' : 'I run a consulting firm'}
+                          </div>
+                          <div className="text-[11px] text-[#9EB9B0] mt-0.5">
+                            {isAr ? 'الشركات المتخصصة والمتوسطة' : 'Boutique & Mid-Size Practices'}
+                          </div>
+                        </div>
+                        <span className="text-[#7BD5C2] text-sm transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">
+                          {arrowChar}
+                        </span>
+                      </Link>
+                    </div>
+
+                    <div className="bg-[#09211D] border-t border-[#7BD5C2]/20 divide-y divide-[#7BD5C2]/12">
+                      <Link
+                        href="/b94e2c71a5d3/calculators"
+                        className="w-full text-start px-5 py-3 hover:bg-[#0C2E2A] flex items-center justify-between text-[12px] text-[#7BD5C2] font-medium transition"
+                      >
+                        <span>
+                          {isAr
+                            ? 'الحاسبات التفاعلية للقيمة'
+                            : 'Value & Earnings Calculators'}
+                        </span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </Link>
+                      <a
+                        href={membersLoginUrl}
+                        className="w-full text-start px-5 py-3 hover:bg-[#0C2E2A] flex items-center justify-between text-[12px] text-[#F5F7F5] transition"
+                      >
+                        <span>
+                          {isAr ? 'مسجّل مسبقاً؟ دخول الأعضاء' : 'Members Portal Login'}
+                        </span>
+                        <LogIn className="w-3.5 h-3.5 text-[#7BD5C2]" />
+                      </a>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              className="xl:hidden p-2 rounded-[2px] border border-[#7BD5C2]/30 text-[#F5F7F5] hover:border-[#7BD5C2] transition"
+              aria-label="Toggle Menu"
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
+              className="xl:hidden overflow-hidden bg-[#09211D] border-t border-[#7BD5C2]/20"
+            >
+              <div className="px-4 py-4 divide-y divide-[#7BD5C2]/12">
+                {navItems.map((item, idx) => {
+                  const active = pathname === item.href;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={`flex items-center justify-between w-full text-start py-3.5 text-[14px] transition ${
+                        active ? 'text-[#7BD5C2] font-semibold' : 'text-[#E3EFEA] hover:text-[#7BD5C2]'
+                      }`}
+                    >
+                      <span>{isAr ? item.ar : item.en}</span>
+                      <span className="mono-label text-[10px] text-[#7BD5C2]/60">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                    </Link>
+                  );
+                })}
+                <div className="pt-4">
+                  <a
+                    href={membersLoginUrl}
+                    className="flex items-center justify-between w-full text-start px-4 py-3 rounded-[2px] text-[13px] font-semibold text-[#F5F7F5] border border-[#7BD5C2]/40 bg-[#0C2E2A] hover:border-[#7BD5C2] transition"
+                  >
+                    <span>{isAr ? 'بوابة الأعضاء — تسجيل الدخول' : 'Members Portal Login'}</span>
+                    <LogIn className="w-4 h-4 text-[#7BD5C2]" />
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <ScrollProgressRule />
+      </header>
+
+      <ConceptModal
+        open={modalOpen}
+        kind={modalKind}
+        onSelectKind={setModalKind}
+        onClose={() => setModalOpen(false)}
+      />
+    </>
+  );
+}

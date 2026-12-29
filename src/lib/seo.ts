@@ -83,7 +83,7 @@ export function buildPageMetadata({
       siteName: SITE_NAME,
       title,
       description,
-      locale: 'en_US',
+      locale: 'en_GB',
       alternateLocale: ['ar_AE', 'ar_SA'],
     },
     twitter: {

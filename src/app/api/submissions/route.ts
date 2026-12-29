@@ -125,7 +125,7 @@ export async function POST(req: NextRequest) {
         {
           ok: false,
           error: 'Validation failed',
-          issues: parsed.error.flatten().fieldErrors,
+          issues: z.flattenError(parsed.error).fieldErrors,
         },
         { status: 400 }
       );
@@ -135,9 +135,10 @@ export async function POST(req: NextRequest) {
     let insertId = 0;
 
     if (data.kind === 'client') {
+      const workEmail = data.workEmail.toLowerCase();
       const account = await createUser({
         userType: 'client',
-        email: data.workEmail,
+        email: workEmail,
         language: data.language,
         profile: {
           contactName: data.fullName,
@@ -157,7 +158,7 @@ export async function POST(req: NextRequest) {
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           data.fullName,
-          data.workEmail,
+          workEmail,
           data.phone,
           data.organization,
           data.needType,
@@ -171,7 +172,7 @@ export async function POST(req: NextRequest) {
 
       const emailResult = account.temporaryPassword
         ? await sendWelcomeTempPasswordEmail({
-            email: data.workEmail,
+            email: workEmail,
             fullName: data.fullName,
             userType: 'client',
             temporaryPassword: account.temporaryPassword,
@@ -194,9 +195,10 @@ export async function POST(req: NextRequest) {
     }
 
     if (data.kind === 'consultant') {
+      const workEmail = data.workEmail.toLowerCase();
       const account = await createUser({
         userType: 'consultant',
-        email: data.workEmail,
+        email: workEmail,
         language: data.language,
         profile: {
           fullName: data.fullName,
@@ -218,7 +220,7 @@ export async function POST(req: NextRequest) {
         [
           data.roleType,
           data.fullName,
-          data.workEmail,
+          workEmail,
           data.phone,
           data.experienceYears,
           data.mainDomain,
@@ -231,7 +233,7 @@ export async function POST(req: NextRequest) {
 
       const emailResult = account.temporaryPassword
         ? await sendWelcomeTempPasswordEmail({
-            email: data.workEmail,
+            email: workEmail,
             fullName: data.fullName,
             userType: 'consultant',
             temporaryPassword: account.temporaryPassword,
@@ -254,9 +256,10 @@ export async function POST(req: NextRequest) {
     }
 
     if (data.kind === 'firm') {
+      const workEmail = data.workEmail.toLowerCase();
       const account = await createUser({
         userType: 'firm',
-        email: data.workEmail,
+        email: workEmail,
         language: data.language,
         profile: {
           firmLegalName: data.firmName,
@@ -276,7 +279,7 @@ export async function POST(req: NextRequest) {
         [
           data.firmName,
           data.contactNameTitle,
-          data.workEmail,
+          workEmail,
           data.phone,
           data.needType,
           data.primaryDomain,
@@ -288,7 +291,7 @@ export async function POST(req: NextRequest) {
 
       const emailResult = account.temporaryPassword
         ? await sendWelcomeTempPasswordEmail({
-            email: data.workEmail,
+            email: workEmail,
             fullName: data.contactNameTitle,
             userType: 'firm',
             temporaryPassword: account.temporaryPassword,
@@ -314,7 +317,7 @@ export async function POST(req: NextRequest) {
       `INSERT INTO contact_messages
        (full_name, email, phone, sender_role, message, language)
        VALUES (?, ?, ?, ?, ?, ?)`,
-      [data.fullName, data.email, data.phone, data.senderRole, data.message, data.language]
+      [data.fullName, data.email.toLowerCase(), data.phone, data.senderRole, data.message, data.language]
     );
 
     return NextResponse.json({ ok: true, id: insertId, kind: data.kind }, { status: 201 });
