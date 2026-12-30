@@ -1,5 +1,5 @@
 // Single toggle to enable/disable the AI Assistant across UI widgets and /api/assistant.
-export const AI_ASSISTANT_ENABLED = false;
+export const AI_ASSISTANT_ENABLED = true;
 
 export type FaqPageKey =
   | 'home'
@@ -37,7 +37,7 @@ export const PAGE_FAQS: Record<FaqPageKey, PageFaqConfig> = {
         qEn: 'What makes OptimIQ Consultus different from a traditional consulting firm or freelancer platform?',
         qAr: 'ما الذي يميّز OptimIQ Consultus عن شركات الاستشارات التقليدية أو منصات العمل الحر؟',
         aEn: 'Traditional firms charge heavy brand overhead while open marketplaces rely on unverified profiles. OptimIQ evaluates every consultant, strategic advisor and project manager across four stages covering credentials, expertise, experience and direct past-client verification before they are shortlisted.',
-        aAr: 'تفرض الشركات التقليدية تكاليف شعار مرتفعة، بينما تعتمد المنصات المفتوحة على ملفات غير موثّقة. تقوم OptimIQ بتقييم كل مستشار وخبير استراتيجي ومدير مشاريع عبر ثلاث مراحل تشمل المعرفة التخصصية والسلوك التنفيذي والتحقق المباشر مع العملاء السابقين قبل الترشيح.',
+        aAr: 'تفرض الشركات التقليدية تكاليف شعار مرتفعة، بينما تعتمد المنصات المفتوحة على ملفات غير موثّقة. تقوم OptimIQ بتقييم كل مستشار وخبير استراتيجي ومدير مشاريع عبر أربع مراحل تغطي المؤهلات والخبرة التخصصية والعملية والنتائج المؤكدة من العملاء السابقين قبل الترشيح.',
       },
       {
         qEn: 'Who is OptimIQ Consultus built for?',
@@ -157,7 +157,7 @@ export const PAGE_FAQS: Record<FaqPageKey, PageFaqConfig> = {
         qEn: 'Can our individual consultants be certified too?',
         qAr: 'هل يمكن اعتماد مستشاري شركتنا كأفراد أيضاً؟',
         aEn: 'Yes. Each practitioner can be evaluated independently to the OptimIQ standard as part of your firm partnership.',
-        aAr: 'نعم. يمكن تقييم كل ممارس بشكل مستقل وفق المعيار الذهبي ضمن شراكة شركتك.',
+        aAr: 'نعم. يمكن تقييم كل ممارس بشكل مستقل وفق معيار OptimIQ ضمن شراكة شركتك.',
       },
       {
         qEn: 'Is there a fee to partner?',

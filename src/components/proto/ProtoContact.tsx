@@ -3,11 +3,11 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Calendar, MessageCircle, Mail, Sparkles } from 'lucide-react';
+import { Calendar, Loader2, Mail, MessageCircle, Sparkles } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+import { SITE_CONFIG } from '@/config/siteConfig';
 import { useProtoUi } from './ProtoContext';
 import { ProtoFaq } from './ProtoFaq';
-import { SITE_CONFIG } from '@/config/siteConfig';
 
 type ReplyPref = 'Email' | 'WhatsApp' | 'Phone';
 type SenderRole = 'Client' | 'Consultant' | 'Firm' | 'Other';
@@ -126,231 +126,162 @@ export function ProtoContact() {
   ];
 
   return (
-    <>
-      <section style={{ background: 'var(--dt)', color: 'var(--pa)', padding: '72px 0' }}>
-        <div className="wrap">
-          <p className="eye">{isAr ? 'التواصل المباشر' : 'Direct Desk'}</p>
-          <h1 style={{ fontSize: 'clamp(36px, 5vw, 54px)', marginBottom: 12 }}>
-            {isAr ? 'لست متأكداً من أين تبدأ؟ ابدأ هنا.' : 'Not Sure Where to Start? Start Here.'}
-          </h1>
-          <p style={{ color: 'var(--ms)', fontSize: 19, marginBottom: 40 }}>
-            {isAr ? 'نرد خلال يوم عمل واحد.' : 'We reply within 1 business day.'}
-          </p>
-
-          {/* 28 Dec 2026 spec: "Talk to Us Your Way." */}
-          <h2 style={{ fontSize: 22, marginBottom: 16, color: 'var(--ml)' }}>
-            {isAr ? 'تواصل معنا بالطريقة التي تناسبك.' : 'Talk to Us Your Way.'}
-          </h2>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-              gap: 14,
-              marginBottom: 44,
-            }}
-          >
-            <button
-              type="button"
-              onClick={openBooking}
-              style={{
-                textAlign: 'start',
-                background: 'var(--tn)',
-                border: '1px solid var(--ts)',
-                borderRadius: 18,
-                padding: 22,
-                color: 'var(--pa)',
-                cursor: 'pointer',
-                display: 'grid',
-                gap: 8,
-              }}
-            >
-              <Calendar size={22} color="#7BD5C2" />
-              <strong style={{ fontSize: 18 }}>{isAr ? 'مكالمة Zoom' : 'Zoom call'}</strong>
-              <span style={{ color: 'var(--ms)', fontSize: 14.5 }}>
-                {isAr ? 'احجز 20 دقيقة مع الفريق المناسب.' : 'Book 20 minutes with the right desk.'}
+    <div className="fade-enter">
+      {/* Dark Masthead + Talk to Us Your Way */}
+      <section className="surface-dark editorial-grid-dark py-16 lg:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="space-y-5 max-w-3xl">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-px bg-[#7BD5C2]" aria-hidden="true" />
+              <span className="mono-label text-[10px] text-[#7BD5C2]">
+                {isAr ? 'التواصل المباشر' : 'Direct Desk'}
               </span>
-            </button>
-
-            <a
-              href={SITE_CONFIG.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                textDecoration: 'none',
-                background: 'var(--tn)',
-                border: '1px solid var(--ts)',
-                borderRadius: 18,
-                padding: 22,
-                color: 'var(--pa)',
-                display: 'grid',
-                gap: 8,
-              }}
-            >
-              <MessageCircle size={22} color="#7BD5C2" />
-              <strong style={{ fontSize: 18 }}>{isAr ? 'واتساب' : 'WhatsApp'}</strong>
-              <span style={{ color: 'var(--ms)', fontSize: 14.5 }}>
-                {isAr ? 'رسالة سريعة مباشرة إلى فريقنا.' : 'Quick message directly to our desk.'}
-              </span>
-            </a>
-
-            <button
-              type="button"
-              onClick={openAssistant}
-              style={{
-                textAlign: 'start',
-                background: 'var(--tn)',
-                border: '1px solid var(--ts)',
-                borderRadius: 18,
-                padding: 22,
-                color: 'var(--pa)',
-                cursor: 'pointer',
-                display: 'grid',
-                gap: 8,
-              }}
-            >
-              <Sparkles size={22} color="#7BD5C2" />
-              <strong style={{ fontSize: 18 }}>{isAr ? 'اسأل OptimIQ' : 'AI assistant'}</strong>
-              <span style={{ color: 'var(--ms)', fontSize: 14.5 }}>
-                {isAr ? 'إجابات سريعة وتوجيه فوري.' : 'Instant routing and quick answers.'}
-              </span>
-            </button>
-
-            <a
-              href="#message"
-              style={{
-                textDecoration: 'none',
-                background: 'var(--tn)',
-                border: '1px solid var(--ts)',
-                borderRadius: 18,
-                padding: 22,
-                color: 'var(--pa)',
-                display: 'grid',
-                gap: 8,
-              }}
-            >
-              <Mail size={22} color="#7BD5C2" />
-              <strong style={{ fontSize: 18 }}>{isAr ? 'رسالة' : 'Message'}</strong>
-              <span style={{ color: 'var(--ms)', fontSize: 14.5 }}>
-                {isAr ? 'أرسل تفاصيلك وسنرد بالبريد أو الهاتف.' : 'Write to us and choose how we reply.'}
-              </span>
-            </a>
+            </div>
+            <h1 className="serif-brand text-[2.4rem] sm:text-[3.8rem] leading-[1.03] font-normal text-[#F5F7F5]">
+              {isAr ? 'لست متأكداً من أين تبدأ؟' : 'Not Sure Where to Start?'}{' '}
+              <em className="italic text-[#9FE7D6]">{isAr ? 'ابدأ هنا.' : 'Start Here.'}</em>
+            </h1>
+            <p className="text-[15px] sm:text-[16px] text-[#C6DCD5] leading-[1.72]">
+              {isAr ? 'نرد خلال يوم عمل واحد.' : 'We reply within 1 business day.'}
+            </p>
           </div>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-              gap: 18,
-            }}
-          >
-            {[
-              {
-                h: isAr ? 'أحتاج إلى خبير' : 'I need an expert',
-                p: isAr ? 'انتقل إلى نموذج المتطلبات.' : 'Go to the requirement form.',
-                cta: isAr ? 'شاركنا متطلباتك ←' : 'Share a Requirement →',
-                href: '/for-clients#form',
-              },
-              {
-                h: isAr ? 'أنا مستشار' : "I'm a consultant",
-                p: isAr ? 'قدّم طلبك في دقيقتين.' : 'Apply in 2 minutes.',
-                cta: isAr ? 'قدّم الآن ←' : 'Apply Now →',
-                href: '/for-consultants#form',
-              },
-              {
-                h: isAr ? 'أدير شركة استشارات' : 'I run a consulting firm',
-                p: isAr ? 'سجّل كشريك معنا.' : 'Register as a partner.',
-                cta: isAr ? 'سجّل شركتك ←' : 'Register Firm →',
-                href: '/for-consulting-firms#form',
-              },
-            ].map((tile) => (
-              <div
-                key={tile.href}
-                style={{
-                  position: 'relative',
-                  background: 'var(--tn)',
-                  border: '1px solid var(--ts)',
-                  borderRadius: 20,
-                  padding: 28,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 10,
-                }}
+          <div className="space-y-4 pt-6 border-t border-[#7BD5C2]/20">
+            <div className="mono-label text-[10px] text-[#9FE7D6]">
+              {isAr ? 'تواصل معنا بالطريقة التي تناسبك.' : 'Talk to Us Your Way.'}
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 divide-y sm:divide-y-0 lg:divide-x rtl:lg:divide-x-reverse divide-[#7BD5C2]/20">
+              <button
+                type="button"
+                onClick={openBooking}
+                className="text-start pt-4 sm:pt-0 space-y-2 group"
               >
-                <h2 style={{ fontSize: 22 }}>{tile.h}</h2>
-                <p style={{ color: 'var(--ms)', flex: 1 }}>{tile.p}</p>
-                <Link
-                  href={tile.href}
-                  style={{ color: 'var(--mi)', fontWeight: 600, textDecoration: 'none' }}
-                >
-                  {tile.cta}
-                </Link>
-              </div>
-            ))}
+                <Calendar className="w-4 h-4 text-[#7BD5C2]" />
+                <div className="serif-brand text-xl text-[#F5F7F5] group-hover:text-[#7BD5C2] transition-colors">
+                  {isAr ? 'مكالمة Zoom' : 'Zoom call'}
+                </div>
+                <p className="text-[13px] text-[#9EB9B0]">
+                  {isAr ? 'احجز 20 دقيقة مع الفريق المناسب.' : 'Book 20 minutes with the right desk.'}
+                </p>
+              </button>
+
+              <a
+                href={SITE_CONFIG.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-start pt-4 sm:pt-0 lg:ps-6 space-y-2 group block"
+              >
+                <MessageCircle className="w-4 h-4 text-[#7BD5C2]" />
+                <div className="serif-brand text-xl text-[#F5F7F5] group-hover:text-[#7BD5C2] transition-colors">
+                  {isAr ? 'واتساب' : 'WhatsApp'}
+                </div>
+                <p className="text-[13px] text-[#9EB9B0]">
+                  {isAr ? 'رسالة سريعة مباشرة إلى فريقنا.' : 'Quick message directly to our desk.'}
+                </p>
+              </a>
+
+              <button
+                type="button"
+                onClick={openAssistant}
+                className="text-start pt-4 sm:pt-0 lg:ps-6 space-y-2 group"
+              >
+                <Sparkles className="w-4 h-4 text-[#7BD5C2]" />
+                <div className="serif-brand text-xl text-[#F5F7F5] group-hover:text-[#7BD5C2] transition-colors">
+                  {isAr ? 'اسأل OptimIQ' : 'AI assistant'}
+                </div>
+                <p className="text-[13px] text-[#9EB9B0]">
+                  {isAr ? 'إجابات سريعة وتوجيه فوري.' : 'Instant routing and quick answers.'}
+                </p>
+              </button>
+
+              <a
+                href="#message"
+                className="text-start pt-4 sm:pt-0 lg:ps-6 space-y-2 group block"
+              >
+                <Mail className="w-4 h-4 text-[#7BD5C2]" />
+                <div className="serif-brand text-xl text-[#F5F7F5] group-hover:text-[#7BD5C2] transition-colors">
+                  {isAr ? 'رسالة' : 'Message'}
+                </div>
+                <p className="text-[13px] text-[#9EB9B0]">
+                  {isAr ? 'أرسل تفاصيلك وسنرد بالبريد أو الهاتف.' : 'Write to us and choose how we reply.'}
+                </p>
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 28 Dec 2026 spec: "What Happens Next." strip */}
-      <section
-        style={{
-          padding: '44px 0',
-          background: 'var(--card)',
-          borderBottom: '1px solid var(--line)',
-        }}
-      >
-        <div className="wrap">
-          <h2 style={{ fontSize: 22, marginBottom: 20 }}>
+      {/* Three open hairline routing tiles */}
+      <section className="py-12 surface-paper border-b border-[#C6D4CE]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8 divide-y md:divide-y-0 md:divide-x rtl:md:divide-x-reverse divide-[#C6D4CE]">
+          {[
+            {
+              label: isAr ? 'أحتاج إلى خبير' : 'I need an expert',
+              cta: isAr ? 'شاركنا متطلباتك ←' : 'Share a Requirement →',
+              href: '/for-clients#form',
+            },
+            {
+              label: isAr ? 'أنا مستشار' : "I'm a consultant",
+              cta: isAr ? 'قدّم الآن ←' : 'Apply Now →',
+              href: '/for-consultants#form',
+            },
+            {
+              label: isAr ? 'أدير شركة استشارات' : 'I run a consulting firm',
+              cta: isAr ? 'سجّل شركتك ←' : 'Register Firm →',
+              href: '/for-consulting-firms#form',
+            },
+          ].map((tile, i) => (
+            <Link
+              key={tile.href}
+              href={tile.href}
+              className={`group block pt-5 md:pt-0 space-y-2 ${i > 0 ? 'md:ps-8' : ''}`}
+            >
+              <div className="mono-label text-[10px] text-[#1E6C5D]">{tile.label}</div>
+              <div className="serif-brand text-2xl text-[#061A17] group-hover:text-[#1E6C5D] transition-colors">
+                {tile.cta}
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* What Happens Next */}
+      <section className="py-12 surface-paper border-b border-[#C6D4CE]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div className="mono-label text-[10px] text-[#1E6C5D]">
             {isAr ? 'ماذا يحدث بعد ذلك.' : 'What Happens Next.'}
-          </h2>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-              gap: 18,
-            }}
-          >
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
             {[
               [
-                '1',
+                '01',
                 isAr ? 'أرسل رسالتك أو اختر قناتك' : 'Reach out your way',
                 isAr
                   ? 'نستقبل سؤالك عبر النموذج أو واتساب أو المكالمة.'
                   : 'Message us, book a Zoom slot or start on WhatsApp.',
               ],
               [
-                '2',
+                '02',
                 isAr ? 'توجيه مباشر للفريق المختص' : 'Routed to the right desk',
                 isAr
                   ? 'يراجع الفريق المعني بالعملاء أو الممارسين أو الشراكات طلبك.'
                   : 'Handled directly by our client, talent or firm partnerships team.',
               ],
               [
-                '3',
+                '03',
                 isAr ? 'رد واضح خلال يوم عمل واحد' : 'Clear reply within 1 business day',
                 isAr
                   ? 'نتواصل معك بالطريقة التي اخترتها وبخطوات عملية واضحة.'
                   : 'We follow up via your preferred channel with practical next steps.',
               ],
             ].map(([n, h, p]) => (
-              <div key={n} style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>
-                <span
-                  style={{
-                    width: 36,
-                    height: 36,
-                    borderRadius: '50%',
-                    background: 'var(--dt)',
-                    color: 'var(--mi)',
-                    fontWeight: 700,
-                    display: 'grid',
-                    placeItems: 'center',
-                    flexShrink: 0,
-                  }}
-                >
+              <div key={n} className="flex items-start gap-4">
+                <span className="w-8 h-8 bg-[#061A17] text-[#7BD5C2] flex items-center justify-center mono-label text-[10px] flex-shrink-0">
                   {n}
                 </span>
-                <div>
-                  <strong style={{ display: 'block', fontSize: 16.5, marginBottom: 2 }}>{h}</strong>
-                  <span style={{ color: 'var(--soft)', fontSize: 15 }}>{p}</span>
+                <div className="space-y-1">
+                  <div className="text-[15px] font-semibold text-[#061A17]">{h}</div>
+                  <p className="text-[13.5px] text-[#47615A]">{p}</p>
                 </div>
               </div>
             ))}
@@ -358,28 +289,36 @@ export function ProtoContact() {
         </div>
       </section>
 
-      <section id="message">
-        <div
-          className="wrap"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: 32,
-            alignItems: 'start',
-          }}
-        >
-          <div>
-            <h2 style={{ marginBottom: 20 }}>
-              {isAr ? 'أرسل لنا رسالة.' : 'Send Us a Message.'}
-            </h2>
-            <form
-              className="p-form"
-              onSubmit={handleSubmit}
-              noValidate
-              style={{ background: 'var(--dt)' }}
-            >
-              <div className="f">
-                <label htmlFor="ct-name">{isAr ? 'الاسم الكامل *' : 'Full name *'}</label>
+      {/* Open split layout on Mist — zero boxed form */}
+      <section id="message" className="py-20 lg:py-28 bg-[#E6ECE9] scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-14 lg:gap-20 items-start">
+          <form onSubmit={handleSubmit} className="lg:col-span-7 space-y-8" noValidate>
+            <div className="pb-4 border-b border-[#9FB5AD] space-y-1">
+              <div className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? 'مراسلة مباشرة' : 'Inquiry Form'}
+              </div>
+              <h2 className="serif-brand text-3xl font-normal text-[#061A17]">
+                {isAr ? 'أرسل لنا رسالة.' : 'Send Us a Message.'}
+              </h2>
+            </div>
+
+            <div className="sr-only" aria-hidden="true">
+              <label htmlFor="ct-web">Company Website</label>
+              <input
+                id="ct-web"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={websiteHp}
+                onChange={(e) => setWebsiteHp(e.target.value)}
+              />
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+              <div>
+                <label htmlFor="ct-name" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'الاسم الكامل *' : 'Full name *'}
+                </label>
                 <input
                   id="ct-name"
                   type="text"
@@ -388,11 +327,13 @@ export function ProtoContact() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder={isAr ? 'اسمك الكامل' : 'Your full name'}
+                  className="editorial-input"
                 />
               </div>
-
-              <div className="f">
-                <label htmlFor="ct-email">{isAr ? 'البريد الإلكتروني *' : 'Email *'}</label>
+              <div>
+                <label htmlFor="ct-email" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'البريد الإلكتروني *' : 'Email *'}
+                </label>
                 <input
                   id="ct-email"
                   type="email"
@@ -401,11 +342,16 @@ export function ProtoContact() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@organization.com"
+                  className="editorial-input"
                 />
               </div>
+            </div>
 
-              <div className="f">
-                <label htmlFor="ct-phone">{isAr ? 'الهاتف / واتساب' : 'Phone / WhatsApp'}</label>
+            <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+              <div>
+                <label htmlFor="ct-phone" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'الهاتف / واتساب' : 'Phone / WhatsApp'}
+                </label>
                 <input
                   id="ct-phone"
                   type="tel"
@@ -413,146 +359,143 @@ export function ProtoContact() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+966 / +971 …"
+                  className="editorial-input"
                 />
               </div>
-
-              <fieldset className="f">
-                <legend>{isAr ? 'أنا *' : 'I am a *'}</legend>
-                <div className="need">
-                  {(['Client', 'Consultant', 'Firm', 'Other'] as SenderRole[]).map((role) => (
-                    <React.Fragment key={role}>
-                      <input
-                        id={`ct-role-${role}`}
-                        type="radio"
-                        name="ct-role"
-                        checked={senderRole === role}
-                        onChange={() => setSenderRole(role)}
-                      />
-                      <label htmlFor={`ct-role-${role}`}>{role}</label>
-                    </React.Fragment>
-                  ))}
-                </div>
-              </fieldset>
-
-              <fieldset className="f w">
-                <legend>{isAr ? 'أفضل طريقة للرد' : 'Best way to reply'}</legend>
-                <div className="need">
-                  {(['Email', 'WhatsApp', 'Phone'] as ReplyPref[]).map((ch) => (
-                    <React.Fragment key={ch}>
-                      <input
-                        id={`ct-pref-${ch}`}
-                        type="radio"
-                        name="ct-pref"
-                        checked={replyPref === ch}
-                        onChange={() => setReplyPref(ch)}
-                      />
-                      <label htmlFor={`ct-pref-${ch}`}>{ch}</label>
-                    </React.Fragment>
-                  ))}
-                </div>
-              </fieldset>
-
-              <div className="f w">
-                <label htmlFor="ct-msg">{isAr ? 'الرسالة *' : 'Message *'}</label>
-                <textarea
-                  id="ct-msg"
-                  required
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder={isAr ? 'كيف يمكننا مساعدتك؟' : 'How can we help?'}
-                />
-              </div>
-
-              <div className="hp-field" aria-hidden="true">
-                <label htmlFor="ct-web">Company website</label>
-                <input
-                  id="ct-web"
-                  type="text"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  value={websiteHp}
-                  onChange={(e) => setWebsiteHp(e.target.value)}
-                />
-              </div>
-
-              {error && (
-                <div className="form-err" role="alert">
-                  {error}
-                </div>
-              )}
-
-              <div className="f w">
-                <button
-                  className="btn mint"
-                  type="submit"
-                  disabled={submitting}
-                  style={{ justifySelf: 'start' }}
+              <div>
+                <label htmlFor="ct-role" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'أنا *' : 'I am a *'}
+                </label>
+                <select
+                  id="ct-role"
+                  value={senderRole}
+                  onChange={(e) => setSenderRole(e.target.value as SenderRole)}
+                  className="editorial-input"
                 >
+                  <option value="Client">Client</option>
+                  <option value="Consultant">Consultant</option>
+                  <option value="Firm">Firm</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="space-y-2.5">
+              <span className="block mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? 'أفضل طريقة للرد' : 'Best way to reply'}
+              </span>
+              <div className="flex flex-wrap gap-x-6 gap-y-2 border-b border-[#B8C8C2]" role="group">
+                {(['Email', 'WhatsApp', 'Phone'] as ReplyPref[]).map((ch) => (
+                  <button
+                    key={ch}
+                    type="button"
+                    onClick={() => setReplyPref(ch)}
+                    className={`pb-3 text-[13px] transition-colors border-b-2 -mb-px ${
+                      replyPref === ch
+                        ? 'border-[#061A17] text-[#061A17] font-semibold'
+                        : 'border-transparent text-[#47615A] hover:text-[#061A17]'
+                    }`}
+                  >
+                    {ch}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="ct-msg" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                {isAr ? 'الرسالة *' : 'Message *'}
+              </label>
+              <textarea
+                id="ct-msg"
+                rows={4}
+                required
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder={isAr ? 'كيف يمكننا مساعدتك؟' : 'How can we help?'}
+                className="editorial-input"
+              />
+            </div>
+
+            {error && (
+              <div role="alert" className="py-3 border-b border-red-400 text-red-900 text-xs font-semibold">
+                {error}
+              </div>
+            )}
+
+            <div className="space-y-3">
+              <button
+                type="submit"
+                disabled={submitting}
+                aria-busy={submitting}
+                className="btn-deep-teal rounded-[2px] px-8 py-4 text-[13px] disabled:opacity-60 inline-flex items-center gap-2 min-h-[48px]"
+              >
+                {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                <span>
                   {submitting
                     ? isAr ? 'جارٍ الإرسال...' : 'Sending...'
                     : isAr ? 'إرسال الرسالة' : 'Send Message'}
-                </button>
-              </div>
-
-              <p style={{ gridColumn: '1 / -1', color: 'var(--ml)', fontSize: 14 }}>
+                </span>
+              </button>
+              <p className="text-[13px] text-[#47615A]">
                 {isAr
                   ? 'نستخدم بياناتك للرد عليك فقط. اطّلع على '
                   : 'We use your details only to reply to you. See our '}
-                <Link href="/privacy" style={{ color: 'var(--mi)', textDecoration: 'underline' }}>
+                <Link href="/privacy" className="text-[#061A17] font-semibold underline underline-offset-4">
                   {isAr ? 'سياسة الخصوصية' : 'Privacy Policy'}
                 </Link>
                 .
               </p>
-            </form>
-          </div>
+            </div>
+          </form>
 
-          <div>
-            <h2 style={{ marginBottom: 20 }}>
-              {isAr ? 'تواصل مع الفريق المختص.' : 'Reach the Right Desk.'}
-            </h2>
-            <div
-              style={{
-                background: 'var(--card)',
-                border: '1px solid var(--line)',
-                borderRadius: 22,
-                padding: 30,
-                display: 'grid',
-                gap: 18,
-              }}
-            >
-              <div>
-                <b style={{ display: 'block', fontSize: 14, color: 'var(--soft)', marginBottom: 2 }}>
+          {/* Open typographic directory */}
+          <div className="lg:col-span-5 lg:ps-8 lg:border-s border-[#B8C8C2] space-y-10">
+            <div className="space-y-2">
+              <div className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? 'قنوات الاتصال المباشرة' : 'Direct Advisory Desks'}
+              </div>
+              <h3 className="serif-brand text-3xl font-normal text-[#061A17]">
+                {isAr ? 'تواصل مع الفريق المختص.' : 'Reach the Right Desk.'}
+              </h3>
+            </div>
+
+            <div className="divide-y divide-[#B8C8C2] border-t border-b border-[#B8C8C2] text-[14px]">
+              <div className="py-5 space-y-1.5">
+                <div className="mono-label text-[10px] text-[#1E6C5D]">
                   {isAr ? 'العملاء والشراكات' : 'Clients & partnerships'}
-                </b>
+                </div>
                 <a
                   href={`mailto:${SITE_CONFIG.clientsEmail}`}
-                  style={{ fontSize: 17, fontWeight: 600, textDecoration: 'none', overflowWrap: 'anywhere' }}
+                  className="block text-[#061A17] hover:text-[#1E6C5D] transition break-all font-medium"
+                  dir="ltr"
                 >
                   {SITE_CONFIG.clientsEmail}
                 </a>
               </div>
 
-              <div>
-                <b style={{ display: 'block', fontSize: 14, color: 'var(--soft)', marginBottom: 2 }}>
+              <div className="py-5 space-y-1.5">
+                <div className="mono-label text-[10px] text-[#1E6C5D]">
                   {isAr ? 'المستشارون والخبراء ومديرو المشاريع' : 'Consultants, advisors and PMs'}
-                </b>
+                </div>
                 <a
                   href={`mailto:${SITE_CONFIG.professionalsEmail}`}
-                  style={{ fontSize: 17, fontWeight: 600, textDecoration: 'none', overflowWrap: 'anywhere' }}
+                  className="block text-[#061A17] hover:text-[#1E6C5D] transition break-all font-medium"
+                  dir="ltr"
                 >
                   {SITE_CONFIG.professionalsEmail}
                 </a>
               </div>
 
-              <div>
-                <b style={{ display: 'block', fontSize: 14, color: 'var(--soft)', marginBottom: 2 }}>
+              <div className="py-5 space-y-1.5">
+                <div className="mono-label text-[10px] text-[#1E6C5D]">
                   {isAr ? 'الهاتف وواتساب' : 'Phone and WhatsApp'}
-                </b>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
+                </div>
+                <div className="flex flex-wrap items-center gap-4">
                   <a
                     href={SITE_CONFIG.phoneHref}
+                    className="serif-brand text-3xl text-[#061A17] hover:text-[#1E6C5D] transition tabular-nums"
                     dir="ltr"
-                    style={{ fontSize: 17, fontWeight: 600, textDecoration: 'none' }}
                   >
                     {SITE_CONFIG.phoneDisplay}
                   </a>
@@ -560,54 +503,42 @@ export function ProtoContact() {
                     href={SITE_CONFIG.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ fontSize: 14.5, fontWeight: 600, color: 'var(--acc)' }}
+                    className="text-[13px] font-semibold text-[#1E6C5D] underline underline-offset-4"
                   >
                     {isAr ? 'واتساب ←' : 'WhatsApp →'}
                   </a>
                 </div>
               </div>
 
-              <div>
-                <b style={{ display: 'block', fontSize: 14, color: 'var(--soft)', marginBottom: 2 }}>
+              <div className="py-5 space-y-1.5">
+                <div className="mono-label text-[10px] text-[#1E6C5D]">
                   {isAr ? 'ساعات العمل' : 'Working hours'}
-                </b>
-                <span style={{ fontSize: 16, fontWeight: 600 }}>
+                </div>
+                <div className="text-[14.5px] text-[#061A17] font-medium">
                   {isAr ? SITE_CONFIG.workingHoursAr : SITE_CONFIG.workingHoursEn}
-                </span>
+                </div>
               </div>
 
-              <div>
-                <b style={{ display: 'block', fontSize: 14, color: 'var(--soft)', marginBottom: 6 }}>
+              <div className="py-5 space-y-3">
+                <div className="mono-label text-[10px] text-[#1E6C5D]">
                   {isAr ? 'تفضّل الحديث مباشرة؟' : 'Prefer to talk?'}
-                </b>
-                <button type="button" className="btn teal" onClick={openBooking}>
+                </div>
+                <button
+                  type="button"
+                  onClick={openBooking}
+                  className="btn-deep-teal rounded-[2px] px-5 py-2.5 text-[12.5px] min-h-[44px]"
+                >
                   {isAr ? 'احجز مكالمة لمدة 20 دقيقة' : 'Book a 20-minute call'}
                 </button>
               </div>
+            </div>
 
-              <div>
-                <b style={{ display: 'block', fontSize: 14, color: 'var(--soft)', marginBottom: 8 }}>
-                  {isAr ? 'أين نعمل' : 'Where we work'}
-                </b>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                  {[isAr ? 'الهند' : 'India', isAr ? 'الإمارات' : 'UAE', isAr ? 'المملكة العربية السعودية' : 'Saudi Arabia'].map(
-                    (loc) => (
-                      <span
-                        key={loc}
-                        style={{
-                          border: '1.5px solid var(--line)',
-                          borderRadius: 999,
-                          padding: '6px 14px',
-                          fontSize: 15,
-                          fontWeight: 500,
-                        }}
-                      >
-                        {loc}
-                      </span>
-                    )
-                  )}
-                </div>
-              </div>
+            <div className="flex flex-wrap gap-3 mono-label text-[10px] text-[#061A17]">
+              <span>{isAr ? 'الهند' : 'India'}</span>
+              <span className="text-[#2E8C77]">·</span>
+              <span>{isAr ? 'الإمارات' : 'UAE'}</span>
+              <span className="text-[#2E8C77]">·</span>
+              <span>{isAr ? 'السعودية' : 'Saudi Arabia'}</span>
             </div>
           </div>
         </div>
@@ -616,8 +547,8 @@ export function ProtoContact() {
       <ProtoFaq
         title={isAr ? 'أسئلة حول التواصل معنا.' : 'Questions About Contacting Us.'}
         items={faqs}
-        paddingTop={0}
+        surfaceClass="surface-paper"
       />
-    </>
+    </div>
   );
 }

@@ -11,7 +11,7 @@ const ContentSecurityPolicy = [
   "img-src 'self' data:",
   "media-src 'self'",
   "font-src 'self' data:",
-  "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
+  "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://calendly.com",
   "connect-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",

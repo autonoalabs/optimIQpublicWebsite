@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
 import type { ResultSetHeader, RowDataPacket } from 'mysql2/promise';
 import { getPool } from '@/lib/db';
+import { markProspectInactiveByRegistration } from '@/lib/prospects';
 
 export type UserType = 'consultant' | 'firm' | 'client';
 
@@ -310,6 +311,9 @@ export async function createUser(payload: CreateUserPayload): Promise<CreateUser
       ) VALUES (?, 'Email', 1, 'submitted', ?, ?)`,
       [userId, ctaRolesJson, wizardDraftJson]
     );
+
+    // 9. Mark any matching lead/prospect row as inactive (registered)
+    await markProspectInactiveByRegistration(conn, email, userId);
 
     await conn.commit();
 

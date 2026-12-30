@@ -3,10 +3,14 @@
 import React, { useCallback, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { motion } from 'framer-motion';
+import { Loader2 } from 'lucide-react';
+import { EASE_EDITORIAL, EditorialReveal } from '@/components/motion/MotionPrimitives';
 import { useLanguage } from '@/context/LanguageContext';
 import { useMembersPortalLoginUrl } from '@/context/RuntimeConfigContext';
 import { SITE_CONFIG } from '@/config/siteConfig';
 import { ProtoHeroSlider, type ProtoSlide } from './ProtoHeroSlider';
+import { ProtoFilmBand } from './ProtoFilmBand';
 import { ProtoFirmCalculator, type FirmCalcState } from './ProtoCalculator';
 import { ProtoFaq } from './ProtoFaq';
 import { useProtoUi } from './ProtoContext';
@@ -88,7 +92,8 @@ export function ProtoFirms() {
         {
           tab: 'The problem',
           eye: 'For Consulting Firms',
-          h: 'Better Work. Smaller Logo. Lost Mandate?',
+          h: 'Better Work. Smaller Logo.',
+          hItalic: 'Lost Mandate?',
           p: 'Large firms often win on brand before delivery is even compared.',
           cta: 'See How to Change That',
           href: '#film',
@@ -96,7 +101,8 @@ export function ProtoFirms() {
         {
           tab: 'Merit over marketing',
           eye: 'Merit Over Marketing',
-          h: 'Let Independent Certification Make Your Case.',
+          h: 'Let Independent Certification',
+          hItalic: 'Make Your Case.',
           p: 'Your practitioners evaluated to the OptimIQ standard: a credential, not a claim.',
           cta: 'Register Your Firm',
           href: '#form',
@@ -104,7 +110,8 @@ export function ProtoFirms() {
         {
           tab: 'Capacity on demand',
           eye: 'Capacity on Demand',
-          h: 'Never Turn Down a Mandate for Lack of Bench.',
+          h: 'Never Turn Down a Mandate',
+          hItalic: 'for Lack of Bench.',
           p: 'Add verified Consultants, Advisors and PMs when a project outgrows your team.',
           cta: "See What You're Missing",
           href: '#calc',
@@ -166,403 +173,250 @@ export function ProtoFirms() {
   };
 
   return (
-    <>
-      <ProtoHeroSlider slides={slides} />
+    <div className="fade-enter">
+      {/* 1. Hero */}
+      <ProtoHeroSlider
+        slides={slides}
+        filmLabelEn="TEASER 4 · GROW BIGGER, WITHOUT HIRING MORE"
+        filmLabelAr="فيلم 4 · انمُ أكثر دون توظيف المزيد"
+        filmDuration="1:00"
+        filmDialogTitle="Teaser 4 · Grow Bigger, Without Hiring More · 60 sec"
+        backgroundImage="/images/hero/hero-4-firms.jpg"
+      />
 
-      {/* 2. Film + takeaways */}
-      <section id="film">
-        <div className="wrap fl">
-          <button
-            type="button"
-            className="fcard"
-            aria-label={isAr ? 'تشغيل الفيلم' : 'Play the film'}
-            onClick={() => openFilm('Teaser 4 · Grow Bigger, Without Hiring More · 60 sec')}
-          >
-            <div className="in">
-              <span className="t">
-                {isAr ? 'انمُ أكثر دون توظيف المزيد' : 'Grow Bigger, Without Hiring More'}
+      {/* 2. Standalone Film + Takeaways */}
+      <ProtoFilmBand
+        id="film"
+        layout="split"
+        tone="dark"
+        eyebrow={isAr ? 'فيلم 4 · 60 ثانية' : 'Teaser 4 · 60 sec'}
+        title={isAr ? 'انمُ أكثر. دون توظيف المزيد.' : 'Grow Bigger. Without'}
+        titleItalic={isAr ? undefined : 'Hiring More.'}
+        cardTitle={isAr ? 'انمُ أكثر دون توظيف المزيد' : 'Grow Bigger, Without Hiring More'}
+        duration="1:00"
+        dialogTitle="Teaser 4 · Grow Bigger, Without Hiring More · 60 sec"
+        takeaways={[
+          isAr ? 'فرص مؤهلة متوافقة مع تخصصك' : 'Pre-qualified opportunities matched to your specialism',
+          isAr ? 'خبراء موثّقون عندما يتجاوز المشروع طاقة فريقك' : 'Verified experts when a mandate outgrows your team',
+          isAr ? 'علامتك التجارية وعملاؤك وطريقة عملك تبقى لك' : 'Your brand, your clients, your way of working',
+        ]}
+        ctaLabel={isAr ? 'سجّل شركتك' : 'Register Your Firm'}
+        ctaHref="#form"
+      />
+
+      {/* 3. Challenge → Resolution (Open Hairline Rows) */}
+      <section id="chal" className="py-20 lg:py-24 surface-paper border-b border-[#C6D4CE] scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="space-y-3">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
+              <span className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? 'التحدي ← الحل' : 'Challenge → Resolution'}
               </span>
-              <span className="pl">{isAr ? '▶ تشغيل الفيلم · 1:00' : '▶ Play the film · 1:00'}</span>
             </div>
-          </button>
-          <div>
-            <h2 style={{ marginBottom: 24 }}>
-              {isAr ? 'انمُ أكثر. دون توظيف المزيد.' : 'Grow Bigger. Without Hiring More.'}
+            <h2 className="serif-brand text-3xl sm:text-[2.6rem] font-normal text-[#061A17]">
+              {isAr ? 'أين تتعثر الشركات.' : 'Where Firms Get Stuck.'}{' '}
+              {!isAr && <em className="italic text-[#1E6C5D]">How OptimIQ Clears the Way.</em>}
             </h2>
-            <ul className="tk">
-              <li>{isAr ? 'فرص مؤهلة متوافقة مع تخصصك' : 'Pre-qualified opportunities matched to your specialism'}</li>
-              <li>{isAr ? 'خبراء موثّقون عندما يتجاوز المشروع طاقة فريقك' : 'Verified experts when a mandate outgrows your team'}</li>
-              <li>{isAr ? 'علامتك التجارية وعملاؤك وطريقة عملك تبقى لك' : 'Your brand, your clients, your way of working'}</li>
-            </ul>
-            <a className="btn teal" href="#form">
-              {isAr ? 'سجّل شركتك' : 'Register Your Firm'}
-            </a>
           </div>
-        </div>
-      </section>
 
-      {/* 3. Roadblock cards (28 Dec 2026 spec: Visibility · Access · Capacity · Identity) */}
-      <section id="chal" style={{ background: 'var(--card)', borderBlock: '1px solid var(--line)' }}>
-        <div className="wrap">
-          <h2 style={{ marginBottom: 36, maxWidth: '20em' }}>
-            {isAr
-              ? 'أين تتعثر الشركات. وكيف يزيل OptimIQ العقبات.'
-              : 'Where Firms Get Stuck. How OptimIQ Clears the Way.'}
-          </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 18 }}>
-            {roadblocks.map(([tag, stuck, clear]) => (
-              <div
+          <div className="divide-y divide-[#C6D4CE] border-t border-b border-[#C6D4CE]">
+            {roadblocks.map(([tag, stuck, clear], i) => (
+              <motion.div
                 key={tag}
-                style={{
-                  background: 'var(--bg)',
-                  border: '1px solid var(--line)',
-                  borderRadius: 20,
-                  padding: 24,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 14,
-                }}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.4, delay: i * 0.06, ease: EASE_EDITORIAL }}
+                className="py-6 grid md:grid-cols-12 gap-4 items-center"
               >
-                <span
-                  style={{
-                    alignSelf: 'flex-start',
-                    fontSize: 13,
-                    fontWeight: 600,
-                    color: 'var(--acc)',
-                    background: 'var(--ms)',
-                    borderRadius: 999,
-                    padding: '4px 12px',
-                  }}
-                >
+                <div className="md:col-span-2 mono-label text-[10px] text-[#1E6C5D] font-semibold">
                   {tag}
-                </span>
-                <p style={{ color: 'var(--soft)', fontSize: 16 }}>{stuck}</p>
-                <div
-                  style={{
-                    marginTop: 'auto',
-                    background: 'var(--dt)',
-                    color: 'var(--pa)',
-                    borderRadius: 12,
-                    padding: '12px 14px',
-                    fontSize: 15,
-                  }}
-                >
-                  <strong style={{ display: 'block', color: 'var(--mi)', fontSize: 13, marginBottom: 2 }}>
-                    {isAr ? 'OptimIQ يزيل العقبة' : 'OptimIQ clears it'}
-                  </strong>
-                  {clear}
                 </div>
-              </div>
+                <div className="md:col-span-4 text-[15px] text-[#64736E]">{stuck}</div>
+                <div className="hidden md:flex md:col-span-1 justify-center text-[#2E8C77]">
+                  {isAr ? '←' : '→'}
+                </div>
+                <div className="md:col-span-5 text-[15px] font-semibold text-[#061A17]">{clear}</div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. Calculator */}
-      <section id="calc">
-        <div className="wrap">
-          <h2 style={{ marginBottom: 8 }}>
-            {isAr ? 'كم من العمل فات شركتك العام الماضي؟' : 'How Much Work Did Your Firm Miss Last Year?'}
-          </h2>
-          <p style={{ color: 'var(--soft)', fontSize: 18, marginBottom: 36 }}>
-            {isAr
-              ? 'أربعة أسئلة. تعرّف على ما يمكنك استعادته مع بقاء علامتك وعملائك لك.'
-              : 'Four questions. See what you could win back. Your brand, clients and way of working stay yours.'}
-          </p>
+      {/* 4. Value Calculator */}
+      <section id="calc" className="py-20 lg:py-24 bg-[#E6ECE9] scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <EditorialReveal className="max-w-3xl space-y-3">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
+              <span className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? 'حاسبة الفرص الفائتة' : 'Missed Work Calculator'}
+              </span>
+            </div>
+            <h2 className="serif-brand text-3xl sm:text-[2.7rem] leading-[1.08] font-normal text-[#061A17]">
+              {isAr ? 'كم من العمل فات شركتك العام الماضي؟' : 'How Much Work Did Your Firm Miss Last Year?'}
+            </h2>
+            <p className="text-[15px] text-[#47615A]">
+              {isAr
+                ? 'أربعة أسئلة. تعرّف على ما يمكنك استعادته مع بقاء علامتك وعملائك لك.'
+                : 'Four questions. See what you could win back. Your brand, clients and way of working stay yours.'}
+            </p>
+          </EditorialReveal>
           <ProtoFirmCalculator onChange={handleCalc} />
         </div>
       </section>
 
       {/* 5. Four Simple Steps */}
-      <section id="how">
-        <div className="wrap">
-          <h2 style={{ marginBottom: 40 }}>{isAr ? 'أربع خطوات بسيطة.' : 'Four Simple Steps.'}</h2>
-          <div className="steps s4">
-            {[
-              [isAr ? 'سجّل' : 'Register', isAr ? 'شركتك وفريقك' : 'Your firm and team'],
-              [isAr ? 'اعتمد' : 'Certify', isAr ? 'خبراؤك' : 'Your practitioners'],
-              [isAr ? 'مطابقة' : 'Get matched', isAr ? 'مشاريع عملاء' : 'Client projects'],
-              [isAr ? 'نفّذ وانمُ' : 'Deliver & grow', isAr ? 'ابنِ مكانتك' : 'Build your standing'],
-            ].map(([h, p]) => (
-              <div key={h} className="stp">
-                <h3>{h}</h3>
-                <p>{p}</p>
-              </div>
-            ))}
+      <section id="how" className="py-20 lg:py-24 surface-paper border-b border-[#C6D4CE] scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <h2 className="serif-brand text-3xl sm:text-[2.6rem] font-normal text-[#061A17]">
+            {isAr ? 'أربع خطوات بسيطة.' : 'Four Simple Steps.'}
+          </h2>
+          <div className="relative">
+            <motion.div
+              aria-hidden="true"
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.9, ease: EASE_EDITORIAL }}
+              className="hidden md:block absolute top-[14px] inset-x-0 h-px bg-[#061A17]/30 origin-left rtl:origin-right"
+            />
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10">
+              {[
+                ['01', isAr ? 'سجّل' : 'Register', isAr ? 'شركتك وفريقك' : 'Your firm and team'],
+                ['02', isAr ? 'اعتمد' : 'Certify', isAr ? 'خبراؤك' : 'Your practitioners'],
+                ['03', isAr ? 'مطابقة' : 'Get matched', isAr ? 'مشاريع عملاء' : 'Client projects'],
+                ['04', isAr ? 'نفّذ وانمُ' : 'Deliver & grow', isAr ? 'ابنِ مكانتك' : 'Build your standing'],
+              ].map(([idx, h, p], i) => (
+                <div key={idx} className="space-y-3">
+                  <span
+                    className={`inline-flex w-7 h-7 rounded-full items-center justify-center mono-label text-[10px] ${
+                      i === 3 ? 'bg-[#7BD5C2] text-[#061A17] font-semibold' : 'bg-[#061A17] text-[#F5F7F5]'
+                    }`}
+                  >
+                    {idx}
+                  </span>
+                  <div className="serif-brand text-xl text-[#061A17] font-normal">{h}</div>
+                  <p className="text-[13px] text-[#47615A]">{p}</p>
+                </div>
+              ))}
+            </div>
           </div>
           <button
             type="button"
-            className="btn out"
-            style={{ marginTop: 36 }}
             onClick={() => openFilm('Corporate Film 1 · Proven, Not Polished · 90 sec', '/prototype/film.mp4')}
+            className="btn-outline-teal rounded-[2px] px-6 py-3 text-[13px] min-h-[44px]"
           >
             {isAr ? '▶ شاهد النظرة العامة (90 ثانية)' : '▶ Watch the 90-second overview'}
           </button>
         </div>
       </section>
 
-      {/* 6. Circular Growth Loop */}
-      <section id="grow" style={{ background: 'var(--dt)', color: 'var(--pa)' }}>
-        <div className="wrap">
-          <h2 style={{ marginBottom: 44, textAlign: 'center' }}>
-            {isAr ? 'عملاء أكثر. طاقة أكبر. نمو متصاعد.' : 'More Clients. More Capacity. More Growth.'}
-          </h2>
-          <div
-            style={{
-              maxWidth: 680,
-              margin: '0 auto',
-              display: 'grid',
-              gap: 20,
-              justifyItems: 'center',
-            }}
-          >
-            <div
-              style={{
-                background: 'var(--tn)',
-                border: '1.5px solid var(--mi)',
-                borderRadius: 999,
-                padding: '16px 28px',
-                textAlign: 'center',
-              }}
-            >
-              <b style={{ display: 'block', fontSize: 19 }}>{isAr ? 'طلب أكبر' : 'More demand'}</b>
-              <span style={{ color: 'var(--ml)', fontSize: 14.5 }}>
-                {isAr ? 'مشاريع عملاء منتقاة' : 'Selected client mandates'}
+      {/* 6. EXACT Archived 2-Column Growth Loop */}
+      <section id="grow" className="py-20 lg:py-24 surface-dark vertical-hairlines-dark scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-5 space-y-5">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-px bg-[#7BD5C2]" aria-hidden="true" />
+              <span className="mono-label text-[10px] text-[#7BD5C2]">
+                {isAr ? 'حلقة النمو' : 'The Growth Loop'}
               </span>
             </div>
+            <h2 className="serif-brand text-3xl sm:text-[2.8rem] leading-[1.06] font-normal text-[#F5F7F5]">
+              {isAr ? 'عملاء أكثر. طاقة أكبر.' : 'More Clients. More Capacity.'}{' '}
+              <em className="italic text-[#9FE7D6]">
+                {isAr ? 'نمو متصاعد.' : 'More Growth.'}
+              </em>
+            </h2>
+            <p className="text-[15px] text-[#C6DCD5] leading-[1.72]">
+              {isAr
+                ? 'إيرادات أكبر. تنفيذ أدق. مكانة أقوى.'
+                : 'More revenue. Sharper delivery. A stronger position.'}
+            </p>
+          </div>
 
-            <div
-              style={{
-                position: 'relative',
-                width: 'min(340px, 84vw)',
-                aspectRatio: '1',
-                display: 'grid',
-                placeItems: 'center',
-              }}
-            >
-              <svg
-                viewBox="0 0 320 320"
-                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
-                aria-hidden="true"
-                fill="none"
-              >
-                <circle
-                  cx="160"
-                  cy="160"
-                  r="138"
-                  stroke="#7BD5C2"
-                  strokeWidth="2.5"
-                  strokeDasharray="10 10"
-                  opacity="0.7"
-                />
-                <circle cx="160" cy="22" r="7" fill="#7BD5C2" />
-                <circle cx="280" cy="228" r="7" fill="#7BD5C2" />
-                <circle cx="40" cy="228" r="7" fill="#7BD5C2" />
-              </svg>
-              <p
-                style={{
-                  textAlign: 'center',
-                  fontWeight: 600,
-                  fontSize: 20,
-                  lineHeight: 1.5,
-                  color: 'var(--mi)',
-                  padding: '0 28px',
-                }}
-              >
-                {isAr ? (
-                  <>
-                    إيرادات أكبر.
-                    <br />
-                    تنفيذ أدق.
-                    <br />
-                    مكانة أقوى.
-                  </>
-                ) : (
-                  <>
-                    More revenue.
-                    <br />
-                    Sharper delivery.
-                    <br />
-                    A stronger position.
-                  </>
-                )}
-              </p>
-            </div>
+          <div className="lg:col-span-7 flex justify-center">
+            <div className="relative w-full max-w-[540px] py-6 flex flex-col items-center">
+              <div className="relative w-full max-w-[360px] sm:max-w-[400px] aspect-square flex items-center justify-center">
+                <svg viewBox="0 0 360 360" className="w-full h-full" aria-hidden="true">
+                  <g transform="translate(180 180)">
+                    <motion.circle
+                      cx="0"
+                      cy="0"
+                      r="118"
+                      fill="none"
+                      stroke="rgba(123,213,194,0.45)"
+                      strokeWidth="1.5"
+                      strokeDasharray="6 6"
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 36, repeat: Infinity, ease: 'linear' }}
+                      style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
+                    />
+                  </g>
+                </svg>
 
-            <div
-              style={{
-                width: '100%',
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-                gap: 16,
-              }}
-            >
-              <div
-                style={{
-                  background: 'var(--tn)',
-                  border: '1px solid var(--ts)',
-                  borderRadius: 999,
-                  padding: '16px 24px',
-                  textAlign: 'center',
-                }}
-              >
-                <b style={{ display: 'block', fontSize: 18 }}>{isAr ? 'برامج أكبر' : 'Bigger programmes'}</b>
-                <span style={{ color: 'var(--ml)', fontSize: 14 }}>
-                  {isAr ? 'مشاريع أكبر ومتعددة السنوات' : 'Larger, multi-year mandates'}
-                </span>
+                <div className="absolute top-1 inset-x-0 flex justify-center">
+                  <div className="bg-[#0C2E2A] border border-[#7BD5C2]/40 px-4 py-2.5 text-center shadow-lg">
+                    <div className="text-[13px] font-semibold text-[#F5F7F5]">
+                      {isAr ? 'طلب أكبر' : 'More demand'}
+                    </div>
+                    <div className="mono-label text-[9px] text-[#9EB9B0]">
+                      {isAr ? 'مشاريع عملاء منتقاة' : 'Selected client mandates'}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="absolute serif-brand text-xl sm:text-2xl text-[#7BD5C2] text-center max-w-[170px] leading-tight pointer-events-none">
+                  {isAr ? 'نمو متصاعد ومستدام' : 'Compounding Growth'}
+                </div>
               </div>
-              <div
-                style={{
-                  background: 'var(--tn)',
-                  border: '1px solid var(--ts)',
-                  borderRadius: 999,
-                  padding: '16px 24px',
-                  textAlign: 'center',
-                }}
-              >
-                <b style={{ display: 'block', fontSize: 18 }}>{isAr ? 'طاقة معتمدة' : 'Certified capacity'}</b>
-                <span style={{ color: 'var(--ml)', fontSize: 14 }}>
-                  {isAr ? 'فريقك + خبراء OptimIQ' : "Your team + OptimIQ's bench"}
-                </span>
+
+              <div className="relative z-10 -mt-10 sm:-mt-12 w-full grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-10">
+                <div className="bg-[#0C2E2A] border border-[#7BD5C2]/40 px-4 py-3 text-center shadow-lg">
+                  <div className="text-[13px] font-semibold text-[#F5F7F5]">
+                    {isAr ? 'برامج أكبر' : 'Bigger programmes'}
+                  </div>
+                  <div className="mono-label text-[9px] text-[#9EB9B0]">
+                    {isAr ? 'مشاريع أكبر ومتعددة السنوات' : 'Larger, multi-year mandates'}
+                  </div>
+                </div>
+                <div className="bg-[#0C2E2A] border border-[#7BD5C2]/40 px-4 py-3 text-center shadow-lg">
+                  <div className="text-[13px] font-semibold text-[#F5F7F5]">
+                    {isAr ? 'طاقة معتمدة' : 'Certified capacity'}
+                  </div>
+                  <div className="mono-label text-[9px] text-[#9EB9B0]">
+                    {isAr ? 'فريقك + خبراء OptimIQ' : "Your team + OptimIQ's bench"}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 7. Firm Enquiry Form */}
-      <section className="p-form-band" id="form" style={{ borderTop: '1px solid var(--ts)' }}>
-        <div className="wrap fw">
-          <div>
-            <h2 style={{ marginBottom: 14 }}>{isAr ? 'سجّل شركتك.' : 'Register Your Firm.'}</h2>
-            <p style={{ color: 'var(--ms)', fontSize: 18 }}>
+      {/* 7. Open Underline Firm Registration Form */}
+      <section id="form" className="py-20 lg:py-28 surface-paper scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+          <EditorialReveal className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
+              <span className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? 'تسجيل الشركاء' : 'Firm Enquiry Form'}
+              </span>
+            </div>
+            <h2 className="serif-brand text-3xl sm:text-[2.7rem] leading-[1.06] font-normal text-[#061A17]">
+              {isAr ? 'سجّل شركتك.' : 'Register Your Firm.'}
+            </h2>
+            <p className="text-[15px] text-[#47615A] leading-[1.72]">
               {isAr
                 ? 'دقيقة واحدة تقريباً. عملاء جدد، فريق إضافي، أو كلاهما.'
                 : 'About a minute. New clients, extra bench, or both.'}
             </p>
-          </div>
-          <form className="p-form" onSubmit={handleSubmit} noValidate>
-            <div className="f">
-              <label htmlFor="f-ffirm">{isAr ? 'اسم الشركة *' : 'Firm name *'}</label>
-              <input
-                id="f-ffirm"
-                type="text"
-                required
-                value={firmName}
-                onChange={(e) => setFirmName(e.target.value)}
-                placeholder="Your consulting firm"
-              />
-            </div>
-            <div className="f">
-              <label htmlFor="f-fname">{isAr ? 'اسمك والمسمى الوظيفي *' : 'Your name & title *'}</label>
-              <input
-                id="f-fname"
-                type="text"
-                required
-                value={contactNameTitle}
-                onChange={(e) => setContactNameTitle(e.target.value)}
-                placeholder="e.g. Managing Partner"
-              />
-            </div>
-            <div className="f">
-              <label htmlFor="f-femail">{isAr ? 'البريد الإلكتروني *' : 'Email *'}</label>
-              <input
-                id="f-femail"
-                type="email"
-                required
-                value={workEmail}
-                onChange={(e) => setWorkEmail(e.target.value)}
-                placeholder="partner@firm.com"
-              />
-            </div>
-            <div className="f">
-              <label htmlFor="f-fphone">{isAr ? 'الهاتف / واتساب *' : 'Phone / WhatsApp *'}</label>
-              <input
-                id="f-fphone"
-                type="tel"
-                required
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="+971 / +966 …"
-              />
-            </div>
-            <fieldset className="f w">
-              <legend>{isAr ? 'ما الذي تحتاجه؟ *' : 'What do you need? *'}</legend>
-              <div className="need">
-                {NEEDS.map((n) => (
-                  <React.Fragment key={n}>
-                    <input
-                      id={`f-need-${n}`}
-                      type="radio"
-                      name="fneed"
-                      checked={needType === n}
-                      onChange={() => setNeedType(n)}
-                    />
-                    <label htmlFor={`f-need-${n}`}>{n}</label>
-                  </React.Fragment>
-                ))}
-              </div>
-            </fieldset>
-            <div className="f">
-              <label htmlFor="f-farea">{isAr ? 'المجال الرئيسي' : 'Main area'}</label>
-              <select
-                id="f-farea"
-                value={primaryDomain}
-                onChange={(e) => setPrimaryDomain(e.target.value)}
-              >
-                <option value="">{isAr ? 'اختر من المجالات التسعة' : 'Choose one of nine'}</option>
-                {AREAS.map((a) => (
-                  <option key={a} value={a}>
-                    {a}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="f">
-              <label htmlFor="f-fsize">{isAr ? 'حجم الشركة' : 'Firm size'}</label>
-              <select
-                id="f-fsize"
-                value={firmSize}
-                onChange={(e) => setFirmSize(e.target.value)}
-              >
-                <option value="">{isAr ? 'اختر' : 'Choose'}</option>
-                <option>1–10</option>
-                <option>11–50</option>
-                <option>51–100</option>
-                <option>101–200</option>
-                <option>200+</option>
-              </select>
-            </div>
-            <div className="f w">
-              <label htmlFor="f-fmore">{isAr ? 'أي تفاصيل أخرى؟' : 'Anything else?'}</label>
-              <textarea
-                id="f-fmore"
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                placeholder={isAr ? 'وصف مختصر' : 'A short description'}
-              />
-            </div>
-            <div className="f w">
-              <label className="optin" htmlFor="f-fest">
-                <input
-                  id="f-fest"
-                  type="checkbox"
-                  checked={includeEstimate}
-                  onChange={(e) => setIncludeEstimate(e.target.checked)}
-                />
-                <span>
-                  {isAr
-                    ? 'إرفاق التقدير من الحاسبة مع هذا الطلب'
-                    : 'Include my estimate from the calculator with this enquiry'}
-                </span>
-              </label>
-              {includeEstimate && (
-                <div className="est-box" dir="ltr">
-                  {calcState.practitioners} practitioners · {calcState.lost} projects missed · {calcState.why} · typical {calcState.typicalLabel} · win-back: {calcState.range}
-                </div>
-              )}
-            </div>
-            <div className="hp-field" aria-hidden="true">
+          </EditorialReveal>
+
+          <form onSubmit={handleSubmit} className="lg:col-span-8 space-y-8" noValidate>
+            <div className="sr-only" aria-hidden="true">
               <label htmlFor="f-hp">Company website</label>
               <input
                 id="f-hp"
@@ -573,36 +427,214 @@ export function ProtoFirms() {
                 onChange={(e) => setWebsiteHp(e.target.value)}
               />
             </div>
+
+            <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+              <div>
+                <label htmlFor="f-ffirm" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'اسم الشركة *' : 'Firm name *'}
+                </label>
+                <input
+                  id="f-ffirm"
+                  type="text"
+                  required
+                  value={firmName}
+                  onChange={(e) => setFirmName(e.target.value)}
+                  placeholder="Your consulting firm"
+                  className="editorial-input"
+                />
+              </div>
+              <div>
+                <label htmlFor="f-fname" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'اسمك والمسمى الوظيفي *' : 'Your name & title *'}
+                </label>
+                <input
+                  id="f-fname"
+                  type="text"
+                  required
+                  value={contactNameTitle}
+                  onChange={(e) => setContactNameTitle(e.target.value)}
+                  placeholder="e.g. Managing Partner"
+                  className="editorial-input"
+                />
+              </div>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+              <div>
+                <label htmlFor="f-femail" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'البريد الإلكتروني *' : 'Email *'}
+                </label>
+                <input
+                  id="f-femail"
+                  type="email"
+                  required
+                  value={workEmail}
+                  onChange={(e) => setWorkEmail(e.target.value)}
+                  placeholder="partner@firm.com"
+                  className="editorial-input"
+                />
+              </div>
+              <div>
+                <label htmlFor="f-fphone" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'الهاتف / واتساب *' : 'Phone / WhatsApp *'}
+                </label>
+                <input
+                  id="f-fphone"
+                  type="tel"
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+971 / +966 …"
+                  className="editorial-input"
+                />
+              </div>
+            </div>
+
+            <fieldset className="space-y-2.5 border-0 p-0 m-0">
+              <legend className="block mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? 'ما الذي تحتاجه؟ *' : 'What do you need? *'}
+              </legend>
+              <div className="flex flex-wrap gap-x-7 gap-y-2 border-b border-[#B8C8C2]">
+                {NEEDS.map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    onClick={() => setNeedType(n)}
+                    className={`pb-3 text-[13px] transition-colors border-b-2 -mb-px ${
+                      needType === n
+                        ? 'border-[#061A17] text-[#061A17] font-semibold'
+                        : 'border-transparent text-[#47615A] hover:text-[#061A17]'
+                    }`}
+                  >
+                    {n}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+
+            <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+              <div>
+                <label htmlFor="f-farea" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'المجال الرئيسي' : 'Main area'}
+                </label>
+                <select
+                  id="f-farea"
+                  value={primaryDomain}
+                  onChange={(e) => setPrimaryDomain(e.target.value)}
+                  className="editorial-input"
+                >
+                  <option value="">{isAr ? 'اختر من المجالات التسعة' : 'Choose one of nine'}</option>
+                  {AREAS.map((a) => (
+                    <option key={a} value={a}>
+                      {a}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="f-fsize" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'حجم الشركة' : 'Firm size'}
+                </label>
+                <select
+                  id="f-fsize"
+                  value={firmSize}
+                  onChange={(e) => setFirmSize(e.target.value)}
+                  className="editorial-input"
+                >
+                  <option value="">{isAr ? 'اختر' : 'Choose'}</option>
+                  <option>1–10</option>
+                  <option>11–50</option>
+                  <option>51–100</option>
+                  <option>101–200</option>
+                  <option>200+</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="f-fmore" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                {isAr ? 'أي تفاصيل أخرى؟' : 'Anything else?'}
+              </label>
+              <textarea
+                id="f-fmore"
+                rows={3}
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder={isAr ? 'وصف مختصر' : 'A short description'}
+                className="editorial-input"
+              />
+            </div>
+
+            <div className="space-y-2.5">
+              <label htmlFor="f-fest" className="flex items-start gap-3 cursor-pointer text-[14px] text-[#0C2E2A]">
+                <input
+                  id="f-fest"
+                  type="checkbox"
+                  checked={includeEstimate}
+                  onChange={(e) => setIncludeEstimate(e.target.checked)}
+                  className="w-5 h-5 mt-0.5 accent-[#061A17] flex-shrink-0"
+                />
+                <span>
+                  {isAr
+                    ? 'إرفاق التقدير من الحاسبة مع هذا الطلب'
+                    : 'Include my estimate from the calculator with this enquiry'}
+                </span>
+              </label>
+              {includeEstimate && (
+                <div className="border-s-2 border-[#1E6C5D] ps-3 py-1 text-[13px] text-[#0C2E2A]" dir="ltr">
+                  {calcState.practitioners} practitioners · {calcState.lost} projects missed · {calcState.why} · typical {calcState.typicalLabel} · win-back: {calcState.range}
+                </div>
+              )}
+            </div>
+
             {errorMsg && (
-              <div className="form-err" role="alert">
+              <div role="alert" className="py-3 border-b border-red-400 text-red-900 text-xs font-semibold">
                 {errorMsg}
               </div>
             )}
-            <div className="f w">
-              <button className="btn mint" type="submit" disabled={submitting} style={{ justifySelf: 'start' }}>
-                {submitting
-                  ? isAr ? 'جارٍ الإرسال...' : 'Submitting...'
-                  : isAr ? 'سجّل شركتك' : 'Register Your Firm'}
-              </button>
-            </div>
-            <p className="talk f w">
-              {isAr ? 'تفضل الحديث أولاً؟ ' : 'Prefer to talk first? '}
+
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
               <button
-                type="button"
-                onClick={openBooking}
-                style={{ background: 'none', border: 0, padding: 0, color: 'var(--mi)', textDecoration: 'underline', cursor: 'pointer', font: 'inherit' }}
+                type="submit"
+                disabled={submitting}
+                aria-busy={submitting}
+                className="btn-deep-teal rounded-[2px] px-8 py-4 text-[13px] disabled:opacity-60 inline-flex items-center gap-2 min-h-[48px]"
               >
-                {isAr ? 'احجز مكالمة Zoom' : 'Book a Zoom call'}
+                {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                <span>
+                  {submitting
+                    ? isAr ? 'جارٍ الإرسال...' : 'Submitting...'
+                    : isAr ? 'سجّل شركتك' : 'Register Your Firm'}
+                </span>
               </button>
-              {' · '}
-              <a href={SITE_CONFIG.whatsappUrl} target="_blank" rel="noopener noreferrer">
-                {isAr ? 'واتساب' : 'WhatsApp'}
-              </a>
-              {' · '}
-              <Link href="/contact">{isAr ? 'تواصل مع فريق الشراكات' : 'Contact our partnerships team'}</Link>
-              {' · '}
-              <a href={membersLoginUrl}>{isAr ? 'دخول بوابة الأعضاء' : 'Members Portal Login'}</a>
-            </p>
+              <span className="text-[13px] text-[#47615A] flex flex-wrap items-center gap-2">
+                <span>{isAr ? 'تفضل الحديث أولاً؟' : 'Prefer to talk first?'}</span>
+                <button
+                  type="button"
+                  onClick={openBooking}
+                  className="text-[#061A17] font-semibold underline underline-offset-4"
+                >
+                  {isAr ? 'احجز مكالمة Zoom' : 'Book a Zoom call'}
+                </button>
+                <span>·</span>
+                <a
+                  href={SITE_CONFIG.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#061A17] font-semibold underline underline-offset-4"
+                >
+                  {isAr ? 'واتساب' : 'WhatsApp'}
+                </a>
+                <span>·</span>
+                <Link href="/contact" className="text-[#061A17] font-semibold underline underline-offset-4">
+                  {isAr ? 'فريق الشراكات' : 'Partnerships'}
+                </Link>
+                <span>·</span>
+                <a href={membersLoginUrl} className="text-[#061A17] font-semibold underline underline-offset-4">
+                  {isAr ? 'دخول الأعضاء' : 'Members Login'}
+                </a>
+              </span>
+            </div>
           </form>
         </div>
       </section>
@@ -610,6 +642,7 @@ export function ProtoFirms() {
       {/* 8. FAQ */}
       <ProtoFaq
         title={isAr ? 'أسئلة الشركات الشائعة.' : 'Questions Firms Ask.'}
+        surfaceClass="bg-[#E6ECE9]"
         items={
           isAr
             ? [
@@ -627,27 +660,28 @@ export function ProtoFirms() {
         }
       />
 
-      {/* 9. Firm Guide */}
-      <section style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <div className="gb">
-            <div className="doc">PDF</div>
-            <div>
-              <h2 style={{ fontSize: 'clamp(24px, 3vw, 32px)', marginBottom: 6 }}>
-                {isAr ? 'اطّلع على نموذج الشراكة الكامل.' : 'See the Full Partnership Model.'}
-              </h2>
-              <p style={{ color: 'var(--soft)' }}>
-                {isAr
-                  ? 'المستويات، وآلية مشاركة الخبراء، وكيف نعمل معاً.'
-                  : 'Levels, shared experts and how we work together.'}
-              </p>
-            </div>
-            <button type="button" className="btn teal" onClick={() => openGuide('firm')}>
-              {isAr ? 'افتح دليل الشركات' : 'Download the Firm Guide'}
-            </button>
+      {/* 9. Firm Guide Strip */}
+      <section className="py-12 surface-paper border-t border-[#C6D4CE]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-6">
+          <div className="space-y-1">
+            <h2 className="serif-brand text-2xl sm:text-3xl font-normal text-[#061A17]">
+              {isAr ? 'اطّلع على نموذج الشراكة الكامل.' : 'See the Full Partnership Model.'}
+            </h2>
+            <p className="text-[14.5px] text-[#47615A]">
+              {isAr
+                ? 'المستويات، وآلية مشاركة الخبراء، وكيف نعمل معاً.'
+                : 'Levels, shared experts and how we work together.'}
+            </p>
           </div>
+          <button
+            type="button"
+            onClick={() => openGuide('firm')}
+            className="btn-deep-teal rounded-[2px] px-6 py-3 text-[13px] min-h-[48px]"
+          >
+            {isAr ? 'افتح دليل الشركات' : 'Download the Firm Guide'}
+          </button>
         </div>
       </section>
-    </>
+    </div>
   );
 }

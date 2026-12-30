@@ -2,37 +2,45 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { NineArcRiseMark } from '@/components/BrandMark';
+import {
+  ApertureImage,
+  EditorialReveal,
+} from '@/components/motion/MotionPrimitives';
 import { useLanguage } from '@/context/LanguageContext';
-import { useProtoUi } from './ProtoContext';
-import { ProtoFaq } from './ProtoFaq';
 import { SITE_CONFIG } from '@/config/siteConfig';
+import { ProtoHeroSlider } from './ProtoHeroSlider';
+import { ProtoFilmBand } from './ProtoFilmBand';
+import { ProtoFaq } from './ProtoFaq';
 
 export function ProtoAbout() {
   const { isAr } = useLanguage();
-  const { openFilm } = useProtoUi();
 
   const values = [
-    [
-      isAr ? 'موثوق، لا الأكبر حجماً' : 'Trusted, not largest',
-      isAr
-        ? 'لا نسعى لنكون أكبر شبكة، بل الشبكة التي يثق بها القادة من دون تردد.'
-        : 'Not the biggest network. The one people trust without asking twice.',
-    ],
-    [
-      isAr ? 'محلي وعالمي' : 'Local and global',
-      isAr
-        ? 'فهم حقيقي لسوق الخليج والسعودية، مع وصول مباشر لخبراء عالميين.'
-        : 'Genuine GCC and Saudi understanding, with international reach.',
-    ],
-    [
-      isAr ? 'شفاف' : 'Transparent',
-      isAr
-        ? 'تسعير واضح وخطوات واضحة وتوقعات محددة للطرفين.'
-        : 'Clear pricing, clear process and clear expectations, for both sides.',
-    ],
+    {
+      idx: '01',
+      en: 'Trusted, not largest',
+      ar: 'موثوق، لا الأكبر حجماً',
+      subEn: 'Not the biggest network. The one people trust without asking twice.',
+      subAr: 'لا نسعى لنكون أكبر شبكة، بل الشبكة التي يثق بها القادة من دون تردد.',
+    },
+    {
+      idx: '02',
+      en: 'Local and global',
+      ar: 'محلي وعالمي',
+      subEn: 'Genuine GCC and Saudi understanding, with international reach.',
+      subAr: 'فهم حقيقي لسوق الخليج والسعودية، مع وصول مباشر لخبراء عالميين.',
+    },
+    {
+      idx: '03',
+      en: 'Transparent',
+      ar: 'شفاف',
+      subEn: 'Clear pricing, clear process and clear expectations, for both sides.',
+      subAr: 'تسعير واضح وخطوات واضحة وتوقعات محددة للطرفين.',
+    },
   ];
 
-  // 28 Dec 2026 spec: Four role-only leadership cards, NO names.
+  // 28 Dec 2026 spec: Four role-only leadership groups, NO personal names.
   const leadershipRoles = [
     {
       code: 'FL',
@@ -72,27 +80,6 @@ export function ProtoAbout() {
     },
   ];
 
-  const doors = [
-    [
-      isAr ? 'المؤسسات والشركات' : 'Organizations',
-      isAr ? 'تعاقد مع خبير موثّق.' : 'Find a verified expert.',
-      isAr ? 'ابحث عن خبيرك' : 'Find Your Expert',
-      '/for-clients',
-    ],
-    [
-      isAr ? 'المستشارون والخبراء' : 'Consultants & Advisors',
-      isAr ? 'دع نتائجك تتحدث أولاً.' : 'Your results speak first.',
-      isAr ? 'انضم إلى الشبكة' : 'Join the Network',
-      '/for-consultants',
-    ],
-    [
-      isAr ? 'شركات الاستشارات' : 'Consulting Firms',
-      isAr ? 'انمُ دون زيادة التوظيف.' : 'Grow without hiring more.',
-      isAr ? 'شاركنا النمو' : 'Partner With Us',
-      '/for-consulting-firms',
-    ],
-  ];
-
   const faqs = [
     {
       q: isAr ? 'ماذا يعني شعار Nine Arc Rise؟' : 'What does the Nine Arc Rise logo mean?',
@@ -123,145 +110,150 @@ export function ProtoAbout() {
   ];
 
   return (
-    <>
-      <section style={{ background: 'var(--dt)', color: 'var(--pa)', padding: '80px 0 72px' }}>
-        <div className="wrap">
-          <p className="eye">{isAr ? 'عن OptimIQ Consultus' : 'About OptimIQ Consultus'}</p>
-          <h1 style={{ fontSize: 'clamp(38px, 5.4vw, 58px)', marginBottom: 18, maxWidth: '12em' }}>
-            {isAr ? 'بُنيت للقرارات التي تصنع الفارق.' : 'Built for Decisions That Matter.'}
-          </h1>
-          <p style={{ color: 'var(--ms)', fontSize: 20, marginBottom: 30 }}>
-            {isAr ? 'الخبير المناسب يصنع شكل المرحلة القادمة.' : 'The right expert shapes what comes next.'}
-          </p>
-          <a className="btn mint" href="#doors">
-            {isAr ? 'اختر مسارك' : 'Find Your Path'}
-          </a>
-        </div>
-      </section>
+    <div className="fade-enter">
+      <ProtoHeroSlider
+        slides={[
+          {
+            eye: isAr ? 'عن OptimIQ Consultus' : 'About OptimIQ Consultus',
+            h: isAr ? 'بُنيت للقرارات' : 'Built for Decisions',
+            hItalic: isAr ? 'التي تصنع الفارق.' : 'That Matter.',
+            p: isAr
+              ? 'الخبير المناسب يصنع شكل المرحلة القادمة.'
+              : 'The right expert shapes what comes next.',
+            cta: isAr ? 'اختر مسارك' : 'Find Your Path',
+            href: '#about-doors',
+          },
+        ]}
+        filmLabelEn="OPTIMIQ IN 90 SECONDS"
+        filmLabelAr="OptimIQ في 90 ثانية"
+        filmDuration="1:30"
+        filmDialogTitle="Corporate Film 1 · Proven, Not Polished · 90 sec"
+        filmSrc="/prototype/film.mp4"
+        backgroundImage="/images/hero/hero-4-firms.jpg"
+      />
 
-      <section id="story">
-        <div className="wrap">
-          <h2 style={{ marginBottom: 24 }}>{isAr ? 'قصتنا.' : 'Our Story.'}</h2>
-          <p
-            style={{
-              fontSize: 'clamp(22px, 2.6vw, 30px)',
-              fontWeight: 500,
-              lineHeight: 1.35,
-              maxWidth: '34em',
-              marginBottom: 20,
-            }}
-          >
-            {isAr
-              ? 'في الخليج وخارجه، لا تزال قرارات اختيار المستشارين تعتمد على سيرة ذاتية أو توصية أو اجتماع أول مريح.'
-              : 'Across the GCC and beyond, consultant decisions still rest on a CV, a referral or a good first meeting.'}
-          </p>
-          <p style={{ fontSize: 18, color: 'var(--soft)', maxWidth: '44em', marginBottom: 14 }}>
-            {isAr
-              ? 'يتحمّل العملاء مخاطر حقيقية مع أشخاص بالكاد يعرفونهم، بينما يُتجاهل محترفون أكفاء وشركات متخصصة لغياب اسم شهير.'
-              : 'Clients take real risks on people they barely know, while capable professionals and boutique firms are overlooked for lack of a famous name.'}
-          </p>
-          <p style={{ color: 'var(--acc)', fontWeight: 600, fontSize: 20 }}>
-            {isAr
-              ? 'بنينا OptimIQ Consultus ليكون الإثبات أولاً — للجميع.'
-              : 'We built OptimIQ Consultus so proof comes first, for everyone.'}
-          </p>
-        </div>
-      </section>
-
-      <section id="film" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <h2 style={{ marginBottom: 28 }}>
-            {isAr ? 'OptimIQ في 90 ثانية.' : 'OptimIQ in 90 Seconds.'}
-          </h2>
-          <button
-            type="button"
-            className="fcard"
-            style={{ maxWidth: 900 }}
-            onClick={() => openFilm('Corporate Film 1 · Proven, Not Polished · 90 sec', '/prototype/film.mp4')}
-            aria-label={isAr ? 'تشغيل الفيلم' : 'Play the film'}
-          >
-            <img src="/prototype/poster.jpg" alt="" width={1280} height={720} loading="lazy" decoding="async" />
-            <div className="play-overlay">
-              <span>{isAr ? '▶ تشغيل الفيلم · 1:30' : '▶ Play the film · 1:30'}</span>
+      {/* Our Story & Unframed Architectural Photo */}
+      <section className="py-24 lg:py-32 surface-paper">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-14 lg:gap-20 items-center">
+          <EditorialReveal className="lg:col-span-6 space-y-7">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
+              <span className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? 'قصتنا' : 'Our Story'}
+              </span>
             </div>
-          </button>
+            <h2 className="serif-brand text-3xl sm:text-[3rem] leading-[1.06] font-normal text-[#061A17]">
+              {isAr ? 'قصتنا.' : 'Our'}{' '}
+              {!isAr && <em className="italic text-[#1E6C5D]">Story.</em>}
+            </h2>
+            <div className="space-y-4 text-[15px] sm:text-[16px] text-[#47615A] leading-[1.78] max-w-lg">
+              <p>
+                {isAr
+                  ? 'في الخليج وخارجه، لا تزال قرارات اختيار المستشارين تعتمد على سيرة ذاتية أو توصية أو اجتماع أول مريح.'
+                  : 'Across the GCC and beyond, consultant decisions still rest on a CV, a referral or a good first meeting.'}
+              </p>
+              <p>
+                {isAr
+                  ? 'يتحمّل العملاء مخاطر حقيقية مع أشخاص بالكاد يعرفونهم، بينما يُتجاهل محترفون أكفاء وشركات متخصصة لغياب اسم شهير.'
+                  : 'Clients take real risks on people they barely know, while capable professionals and boutique firms are overlooked for lack of a famous name.'}
+              </p>
+              <p className="text-[#061A17] font-medium">
+                {isAr
+                  ? 'بنينا OptimIQ Consultus ليكون الإثبات أولاً — للجميع.'
+                  : 'We built OptimIQ Consultus so proof comes first, for everyone.'}
+              </p>
+            </div>
+          </EditorialReveal>
+
+          <div className="lg:col-span-6">
+            <ApertureImage
+              src="/images/hero/hero-2-clients.jpg"
+              alt={isAr ? 'أفق مدينة حديثة يرمز لنطاق أعمالنا العالمية' : 'Global metropolitan skyline at dusk'}
+              aspectClass="aspect-[4/3]"
+              imgClassName="contrast-[1.08] saturate-[0.52] brightness-[0.8]"
+            />
+          </div>
         </div>
       </section>
 
-      <section
-        id="purpose"
-        style={{ background: 'var(--card)', borderBlock: '1px solid var(--line)' }}
-      >
-        <div className="wrap">
-          <h2 style={{ marginBottom: 36 }}>
-            {isAr ? 'نستبدل التخمين بالأدلة.' : 'We Replace Guesswork With Evidence.'}
-          </h2>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-              gap: 20,
-            }}
-          >
-            {values.map(([h, p]) => (
-              <div key={h} style={{ borderTop: '3px solid var(--te)', paddingTop: 20 }}>
-                <h3 style={{ fontSize: 22, marginBottom: 8 }}>{h}</h3>
-                <p style={{ color: 'var(--soft)', fontSize: 17 }}>{p}</p>
+      {/* 3. Standalone Brand Film (90 sec) */}
+      <ProtoFilmBand
+        id="film"
+        layout="wide"
+        tone="dark"
+        eyebrow={isAr ? 'الفيلم المؤسسي 1 · 1:30' : 'Corporate Film 1 · 1:30'}
+        title={isAr ? 'OptimIQ في' : 'OptimIQ in'}
+        titleItalic={isAr ? '90 ثانية.' : '90 Seconds.'}
+        cardTitle={isAr ? 'مُثبَتٌ بالإنجاز، لا بالمظهر' : 'Proven, Not Polished'}
+        duration="1:30"
+        dialogTitle="Corporate Film 1 · Proven, Not Polished · 90 sec"
+        filmSrc="/prototype/film.mp4"
+      />
+
+      {/* Purpose — 3 Open Pillars */}
+      <section className="py-20 lg:py-24 bg-[#E6ECE9] border-t border-b border-[#C6D4CE]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="space-y-3 max-w-3xl">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
+              <span className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? 'غايتنا' : 'Our Purpose'}
+              </span>
+            </div>
+            <h2 className="serif-brand text-3xl sm:text-[2.7rem] font-normal text-[#061A17]">
+              {isAr ? 'نستبدل التخمين بالأدلة.' : 'We Replace Guesswork With Evidence.'}
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-10 border-t border-[#B8C8C2] pt-10">
+            {values.map((p) => (
+              <div key={p.idx} className="space-y-2.5">
+                <span className="mono-label text-[10px] text-[#2E8C77]">{p.idx}</span>
+                <h3 className="serif-brand text-2xl font-normal text-[#061A17]">
+                  {isAr ? p.ar : p.en}
+                </h3>
+                <p className="text-[14px] text-[#47615A] leading-relaxed">
+                  {isAr ? p.subAr : p.subEn}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="leadership">
-        <div className="wrap">
-          <h2 style={{ marginBottom: 14 }}>
-            {isAr ? 'الفريق خلف OptimIQ.' : 'The People Behind OptimIQ.'}
-          </h2>
-          <p style={{ color: 'var(--soft)', fontSize: 17, marginBottom: 32, maxWidth: '42em' }}>
-            {isAr
-              ? 'أربعة أدوار قيادية متكاملة تقود المعايير والحوكمة وجودة التسليم.'
-              : 'Four complementary leadership groups overseeing standards, governance and delivery.'}
-          </p>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
-              gap: 20,
-            }}
-          >
+      {/* Leadership — 4 Role-Only Groups (NO personal names) */}
+      <section id="leadership" className="py-20 lg:py-24 surface-paper border-b border-[#C6D4CE]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <EditorialReveal className="space-y-3 max-w-2xl">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
+              <span className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? 'القيادة' : 'Leadership'}
+              </span>
+            </div>
+            <h2 className="serif-brand text-3xl sm:text-[2.7rem] font-normal text-[#061A17]">
+              {isAr ? 'الفريق خلف OptimIQ.' : 'The People Behind OptimIQ.'}
+            </h2>
+            <p className="text-[15px] text-[#47615A]">
+              {isAr
+                ? 'أربعة أدوار قيادية متكاملة تقود المعايير والحوكمة وجودة التسليم.'
+                : 'Four complementary leadership groups overseeing standards, governance and delivery.'}
+            </p>
+          </EditorialReveal>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 border-t border-[#C6D4CE] pt-10">
             {leadershipRoles.map((item) => (
-              <div
-                key={item.code}
-                style={{
-                  background: 'var(--card)',
-                  border: '1px solid var(--line)',
-                  borderRadius: 20,
-                  padding: 24,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 10,
-                }}
-              >
+              <div key={item.code} className="space-y-3">
                 <div
                   aria-hidden="true"
-                  style={{
-                    width: 64,
-                    height: 64,
-                    borderRadius: 16,
-                    background: 'var(--ms)',
-                    color: 'var(--td)',
-                    display: 'grid',
-                    placeItems: 'center',
-                    fontSize: 22,
-                    fontWeight: 700,
-                    marginBottom: 4,
-                  }}
+                  className="w-12 h-12 rounded-[2px] bg-[#061A17] text-[#7BD5C2] flex items-center justify-center mono-label text-[13px] font-semibold"
                 >
                   {item.code}
                 </div>
-                <h3 style={{ fontSize: 20 }}>{isAr ? item.roleAr : item.roleEn}</h3>
-                <p style={{ color: 'var(--soft)', fontSize: 15 }}>
+                <h3 className="serif-brand text-2xl font-normal text-[#061A17]">
+                  {isAr ? item.roleAr : item.roleEn}
+                </h3>
+                <p className="text-[14px] text-[#47615A] leading-relaxed">
                   {isAr ? item.descAr : item.descEn}
                 </p>
               </div>
@@ -270,79 +262,100 @@ export function ProtoAbout() {
         </div>
       </section>
 
-      <section id="presence" style={{ background: 'var(--dt)', color: 'var(--pa)', padding: '72px 0' }}>
-        <div className="wrap">
-          <h2 style={{ marginBottom: 32 }}>{isAr ? 'أين نعمل.' : 'Where We Work.'}</h2>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-            {[
-              { label: isAr ? 'الهند' : 'India', active: true },
-              { label: isAr ? 'الإمارات' : 'UAE', active: true },
-              { label: isAr ? 'المملكة العربية السعودية' : 'Saudi Arabia', active: true },
-              { label: isAr ? 'رومانيا · قريباً' : 'Romania · coming soon', active: false },
-            ].map((loc) => (
-              <span
-                key={loc.label}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 12,
-                  height: 52,
-                  borderRadius: 999,
-                  padding: '0 22px',
-                  fontWeight: 600,
-                  fontSize: 18,
-                  border: `1.5px ${loc.active ? 'solid' : 'dashed'} var(--ts)`,
-                  color: loc.active ? 'var(--pa)' : 'var(--ml)',
-                  opacity: loc.active ? 1 : 0.72,
-                }}
-              >
-                <span
-                  aria-hidden="true"
-                  style={{
-                    width: 12,
-                    height: 12,
-                    borderRadius: '50%',
-                    background: loc.active ? 'var(--mi)' : 'var(--ml)',
-                    boxShadow: loc.active ? '0 0 0 5px rgba(123,213,194,0.18)' : 'none',
-                  }}
-                />
-                {loc.label}
-              </span>
-            ))}
+      {/* Obsidian Brand Manifesto + Where We Work */}
+      <section className="surface-dark editorial-grid-dark relative overflow-hidden py-20 lg:py-24">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-8 space-y-8">
+            <div className="flex items-center gap-4">
+              <NineArcRiseMark className="w-12 h-12 flex-shrink-0" />
+              <div>
+                <div className="serif-brand text-3xl sm:text-4xl font-normal text-[#F5F7F5]">
+                  Optim<span className="text-[#7BD5C2] italic">IQ</span> Consultus
+                </div>
+                <div className="mono-label text-[9px] text-[#9EB9B0] mt-1">
+                  {isAr
+                    ? 'خبرة عالمية · تأثير مترابط · نتائج مُحسَّنة'
+                    : 'Global Expertise · Connected Impact · Optimized Results'}
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <div className="mono-label text-[10px] text-[#7BD5C2]">
+                {isAr ? 'أين نعمل' : 'Where We Work'}
+              </div>
+              <div className="flex flex-wrap gap-3">
+                {[
+                  { label: isAr ? 'الهند' : 'India', active: true },
+                  { label: isAr ? 'الإمارات' : 'UAE', active: true },
+                  { label: isAr ? 'المملكة العربية السعودية' : 'Saudi Arabia', active: true },
+                  { label: isAr ? 'رومانيا · قريباً' : 'Romania · coming soon', active: false },
+                ].map((loc) => (
+                  <span
+                    key={loc.label}
+                    className={`inline-flex items-center gap-2.5 px-4 py-2.5 rounded-[2px] mono-label text-[11px] ${
+                      loc.active
+                        ? 'border border-[#7BD5C2]/40 bg-[#0C2E2A]/80 text-[#F5F7F5]'
+                        : 'border border-dashed border-[#7BD5C2]/35 text-[#9FE7D6] opacity-75'
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`w-2 h-2 ${loc.active ? 'bg-[#7BD5C2]' : 'bg-[#9FE7D6]/70'}`}
+                    />
+                    {loc.label}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-4 flex justify-center lg:justify-end">
+            <NineArcRiseMark className="w-40 h-40 sm:w-48 sm:h-48 opacity-20" />
           </div>
         </div>
       </section>
 
-      <section id="doors">
-        <div className="wrap">
-          <h2 style={{ marginBottom: 36 }}>{isAr ? 'أين موقعك معنا؟' : 'Where Do You Fit?'}</h2>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-              gap: 20,
-            }}
-          >
-            {doors.map(([h, p, b, href]) => (
-              <div
-                key={h}
-                style={{
-                  background: 'var(--dt)',
-                  color: 'var(--pa)',
-                  border: '1px solid var(--ts)',
-                  borderRadius: 20,
-                  padding: 32,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 14,
-                }}
-              >
-                <h3 style={{ fontSize: 24 }}>{h}</h3>
-                <p style={{ color: 'var(--ms)', fontSize: 17, flex: 1 }}>{p}</p>
-                <Link className="btn mint" href={href} style={{ alignSelf: 'flex-start' }}>
-                  {b}
-                </Link>
-              </div>
+      {/* Three Doors */}
+      <section id="about-doors" className="py-20 lg:py-24 surface-paper border-b border-[#C6D4CE] scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="mono-label text-[10px] text-[#1E6C5D]">
+            {isAr ? 'أين موقعك معنا؟' : 'Where Do You Fit?'}
+          </div>
+          <div className="grid md:grid-cols-3 gap-10 border-t border-[#C6D4CE] pt-10">
+            {[
+              {
+                idx: '01',
+                title: isAr ? 'المؤسسات والشركات' : 'Organizations',
+                desc: isAr ? 'تعاقد مع خبير موثّق.' : 'Find a verified expert.',
+                cta: isAr ? 'ابحث عن خبيرك ←' : 'Find Your Expert →',
+                href: '/for-clients',
+              },
+              {
+                idx: '02',
+                title: isAr ? 'المستشارون والخبراء' : 'Consultants & Advisors',
+                desc: isAr ? 'دع نتائجك تتحدث أولاً.' : 'Your results speak first.',
+                cta: isAr ? 'انضم إلى الشبكة ←' : 'Join the Network →',
+                href: '/for-consultants',
+              },
+              {
+                idx: '03',
+                title: isAr ? 'شركات الاستشارات' : 'Consulting Firms',
+                desc: isAr ? 'انمُ دون زيادة التوظيف.' : 'Grow without hiring more.',
+                cta: isAr ? 'شاركنا النمو ←' : 'Partner With Us →',
+                href: '/for-consulting-firms',
+              },
+            ].map((door) => (
+              <Link key={door.idx} href={door.href} className="group space-y-3 block">
+                <span className="mono-label text-[10px] text-[#2E8C77]">{door.idx}</span>
+                <h3 className="serif-brand text-2xl sm:text-3xl font-normal text-[#061A17]">
+                  {door.title}
+                </h3>
+                <p className="text-[14px] text-[#47615A]">{door.desc}</p>
+                <span className="inline-block text-[13px] font-semibold text-[#061A17] border-b border-[#9FB5AD] group-hover:border-[#061A17] group-hover:text-[#1E6C5D] pb-1 transition-colors">
+                  {door.cta}
+                </span>
+              </Link>
             ))}
           </div>
         </div>
@@ -351,8 +364,8 @@ export function ProtoAbout() {
       <ProtoFaq
         title={isAr ? 'أسئلة حول OptimIQ.' : 'Questions About OptimIQ.'}
         items={faqs}
-        paddingTop={0}
+        surfaceClass="bg-[#E6ECE9]"
       />
-    </>
+    </div>
   );
 }

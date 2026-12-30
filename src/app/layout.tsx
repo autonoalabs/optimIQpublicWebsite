@@ -1,15 +1,28 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, IBM_Plex_Sans_Arabic } from 'next/font/google';
+import { Newsreader, Manrope, IBM_Plex_Mono, IBM_Plex_Sans_Arabic } from 'next/font/google';
 import './globals.css';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { RuntimeConfigProvider } from '@/context/RuntimeConfigContext';
 import { getSafeMembersPortalLoginUrlForUi } from '@/lib/env';
 import { SITE_NAME, SITE_URL } from '@/lib/seo';
 
-const inter = Inter({
+const newsreader = Newsreader({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-inter',
+  style: ['normal', 'italic'],
+  variable: '--font-newsreader',
+  display: 'swap',
+});
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  variable: '--font-manrope',
+  display: 'swap',
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-plex-mono',
   display: 'swap',
 });
 
@@ -21,7 +34,7 @@ const ibmArabic = IBM_Plex_Sans_Arabic({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#0C2E2A',
+  themeColor: '#061A17',
   width: 'device-width',
   initialScale: 1,
 };
@@ -73,7 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       dir="ltr"
       data-theme="teal"
-      className={`${inter.variable} ${ibmArabic.variable}`}
+      className={`${newsreader.variable} ${manrope.variable} ${plexMono.variable} ${ibmArabic.variable}`}
     >
       <body className="min-h-screen flex flex-col selection:bg-[#7BD5C2] selection:text-[#061A17]">
         <RuntimeConfigProvider membersPortalLoginUrl={membersPortalLoginUrl}>

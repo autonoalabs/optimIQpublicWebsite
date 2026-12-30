@@ -121,6 +121,45 @@ if (!s3Region || !s3Bucket) {
   errors.push('AWS_S3_BUCKET still contains a placeholder value');
 }
 
+// Gemini AI Assistant checks (warn-only; falls back cleanly to verified FAQs until configured)
+const geminiKey = process.env.GEMINI_API_KEY?.trim() || '';
+const geminiStore = process.env.GEMINI_FILE_SEARCH_STORE_NAME?.trim() || '';
+if (!geminiKey) {
+  warnings.push('GEMINI_API_KEY not set; /api/assistant will use verified FAQ fallback mode.');
+} else if (!geminiStore) {
+  warnings.push('GEMINI_FILE_SEARCH_STORE_NAME not set; /api/assistant will run Gemini without external RAG docs.');
+} else if (placeholderRe.test(geminiStore)) {
+  errors.push('GEMINI_FILE_SEARCH_STORE_NAME still contains a placeholder value');
+}
+
+// Multi-provider Meeting / Booking checks (Zoom | Microsoft Teams | Calendly)
+const bookingProvider = (process.env.BOOKING_PROVIDER || 'auto').trim().toLowerCase();
+const zoomKeys = ['ZOOM_ACCOUNT_ID', 'ZOOM_CLIENT_ID', 'ZOOM_CLIENT_SECRET'];
+const setZoom = zoomKeys.filter((k) => Boolean(process.env[k]?.trim()));
+const teamsKeys = ['TEAMS_TENANT_ID', 'TEAMS_CLIENT_ID', 'TEAMS_CLIENT_SECRET', 'TEAMS_USER_ID'];
+const setTeams = teamsKeys.filter((k) => Boolean(process.env[k]?.trim()));
+const calendlyUrl = process.env.CALENDLY_EVENT_URL?.trim() || '';
+
+if (bookingProvider === 'teams') {
+  if (setTeams.length < teamsKeys.length) {
+    warnings.push('BOOKING_PROVIDER=teams but TEAMS_* credentials are incomplete; falls back to TEAMS_DEFAULT_JOIN_URL or manual link.');
+  }
+} else if (bookingProvider === 'calendly') {
+  if (!calendlyUrl) {
+    warnings.push('BOOKING_PROVIDER=calendly but CALENDLY_EVENT_URL is blank; falls back to built-in slot calendar.');
+  } else if (!/^https:\/\/(www\.)?calendly\.com\//i.test(calendlyUrl)) {
+    errors.push('CALENDLY_EVENT_URL must be an https://calendly.com/... URL');
+  }
+} else if (setZoom.length === 0 && setTeams.length === 0 && !calendlyUrl) {
+  warnings.push('No live meeting provider (ZOOM_* / TEAMS_* / CALENDLY_EVENT_URL) set; slots reserve in DB with manual link follow-up.');
+} else if (setZoom.length > 0 && setZoom.length < zoomKeys.length) {
+  const missingZoom = zoomKeys.filter((k) => !process.env[k]?.trim());
+  warnings.push(`ZOOM_* configuration incomplete (missing: ${missingZoom.join(', ')})`);
+} else if (setTeams.length > 0 && setTeams.length < teamsKeys.length) {
+  const missingTeams = teamsKeys.filter((k) => !process.env[k]?.trim());
+  warnings.push(`TEAMS_* configuration incomplete (missing: ${missingTeams.join(', ')})`);
+}
+
 console.log(`[check:env] APP_ENV=${appEnv}`);
 for (const w of warnings) console.warn(`  [warn] ${w}`);
 if (errors.length > 0) {

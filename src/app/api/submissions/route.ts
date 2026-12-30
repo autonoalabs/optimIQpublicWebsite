@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { insertRow } from '@/lib/db';
 import { DuplicateEmailError, createUser } from '@/lib/createUser';
 import { sendWelcomeTempPasswordEmail } from '@/lib/email';
+import { upsertProspect } from '@/lib/prospects';
 import {
   checkRateLimit,
   getClientIp,
@@ -70,11 +71,19 @@ const contactSchema = z.object({
   language: langSchema,
 });
 
+const conceptNoteSchema = z.object({
+  kind: z.literal('concept_note'),
+  email: z.string().trim().email('Valid email is required').max(190),
+  audience: z.enum(['Clients', 'Consultants', 'Firms']),
+  language: langSchema,
+});
+
 const submissionSchema = z.discriminatedUnion('kind', [
   clientSchema,
   consultantSchema,
   firmSchema,
   contactSchema,
+  conceptNoteSchema,
 ]);
 
 export async function POST(req: NextRequest) {
@@ -308,6 +317,30 @@ export async function POST(req: NextRequest) {
           publicId: account.publicId,
           profileId: account.profileId,
           emailSent: emailResult.sent,
+        },
+        { status: 201 }
+      );
+    }
+
+    if (data.kind === 'concept_note') {
+      const audienceMap = {
+        Clients: 'Client',
+        Consultants: 'Consultant',
+        Firms: 'Firm',
+      } as const;
+      const result = await upsertProspect({
+        email: data.email.toLowerCase(),
+        audience: audienceMap[data.audience],
+        source: 'concept_note',
+        sourceDetail: `${data.audience} Concept Note`,
+        language: data.language,
+      });
+      return NextResponse.json(
+        {
+          ok: true,
+          id: result.prospectId,
+          kind: data.kind,
+          status: result.status,
         },
         { status: 201 }
       );

@@ -2,10 +2,14 @@
 
 import React, { useCallback, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { motion } from 'framer-motion';
+import { Loader2 } from 'lucide-react';
+import { EASE_EDITORIAL, EditorialReveal } from '@/components/motion/MotionPrimitives';
 import { useLanguage } from '@/context/LanguageContext';
 import { useMembersPortalLoginUrl } from '@/context/RuntimeConfigContext';
 import { SITE_CONFIG } from '@/config/siteConfig';
 import { ProtoHeroSlider, type ProtoSlide } from './ProtoHeroSlider';
+import { ProtoFilmBand } from './ProtoFilmBand';
 import { ProtoConsultantCalculator, type ConsultantCalcState } from './ProtoCalculator';
 import { ProtoFaq } from './ProtoFaq';
 import { useProtoUi } from './ProtoContext';
@@ -80,7 +84,7 @@ export function ProtoConsultants() {
           href: '#form',
         },
         {
-          tab: 'مشاريع مميزة',
+          tab: 'مشاريع منتقاة',
           eye: 'مشاريع منتقاة',
           h: 'توقّف عن ملاحقة العملاء. دع العملاء المناسبين يجدونك.',
           p: 'مشاريع عبر الخليج وأوروبا وآسيا والمحيط الهادئ، بعضها غير معلن للعامة.',
@@ -92,7 +96,8 @@ export function ProtoConsultants() {
         {
           tab: 'The problem',
           eye: 'For Consultants, Advisors & PMs',
-          h: "Brilliant Work Shouldn't Need a Famous Logo.",
+          h: "Brilliant Work Shouldn't Need",
+          hItalic: 'a Famous Logo.',
           p: 'Too many capable professionals are overlooked for lack of a big-brand employer or network.',
           cta: 'See How That Changes',
           href: '#film',
@@ -100,7 +105,8 @@ export function ProtoConsultants() {
         {
           tab: 'One standard',
           eye: 'One Standard for Everyone',
-          h: "Be Recognised for What You've Actually Delivered.",
+          h: 'Be Recognised for What',
+          hItalic: "You've Actually Delivered.",
           p: 'Global firm, boutique or independent: the same evaluation applies to all.',
           cta: 'Apply in 2 Minutes',
           href: '#form',
@@ -108,7 +114,8 @@ export function ProtoConsultants() {
         {
           tab: 'Premium mandates',
           eye: 'Premium Mandates',
-          h: 'Stop Chasing Clients. Let the Right Ones Find You.',
+          h: 'Stop Chasing Clients.',
+          hItalic: 'Let the Right Ones Find You.',
           p: 'Engagements across the GCC, Europe and Asia-Pacific, some never advertised publicly.',
           cta: 'See Where OptimIQ Could Take You',
           href: '#calc',
@@ -189,101 +196,130 @@ export function ProtoConsultants() {
   };
 
   return (
-    <>
-      <ProtoHeroSlider slides={slides} />
+    <div className="fade-enter">
+      {/* 1. Hero */}
+      <ProtoHeroSlider
+        slides={slides}
+        filmLabelEn="TEASER 3 · YOUR RESULTS SPEAK FIRST"
+        filmLabelAr="فيلم 3 · نتائجك تتحدث أولاً"
+        filmDuration="1:00"
+        filmDialogTitle="Teaser 3 · Your Results Speak First · 60 sec"
+        backgroundImage="/images/hero/hero-4-firms.jpg"
+      />
 
-      {/* 2. Film + takeaways */}
-      <section id="film">
-        <div className="wrap fl">
-          <button
-            type="button"
-            className="fcard"
-            aria-label={isAr ? 'تشغيل الفيلم' : 'Play the film'}
-            onClick={() => openFilm('Teaser 3 · Your Results Speak First · 60 sec')}
-          >
-            <div className="in">
-              <span className="t">{isAr ? 'نتائجك تتحدث أولاً' : 'Your Results Speak First'}</span>
-              <span className="pl">{isAr ? '▶ تشغيل الفيلم · 1:00' : '▶ Play the film · 1:00'}</span>
+      {/* 2. Standalone Film + Takeaways */}
+      <ProtoFilmBand
+        id="film"
+        layout="split"
+        tone="dark"
+        eyebrow={isAr ? 'فيلم 3 · 60 ثانية' : 'Teaser 3 · 60 sec'}
+        title={isAr ? 'هل يمكنك إثبات ذلك؟' : 'Can You Prove'}
+        titleItalic={isAr ? undefined : 'It?'}
+        cardTitle={isAr ? 'نتائجك تتحدث أولاً' : 'Your Results Speak First'}
+        duration="1:00"
+        dialogTitle="Teaser 3 · Your Results Speak First · 60 sec"
+        takeaways={[
+          isAr ? 'نتائجك أهم من اسم جهة عملك' : "Your results count more than your employer's name",
+          isAr ? 'تصنيف موثّق يدعم أجرك' : 'A verified standing that supports your rate',
+          isAr ? 'مشاريع غير معلنة للعامة' : 'Mandates that are not advertised publicly',
+        ]}
+        ctaLabel={isAr ? 'قدّم طلبك في دقيقتين' : 'Apply in 2 Minutes'}
+        ctaHref="#form"
+      />
+
+      {/* 3. Choose Your Path — 3 Open Hairline Roles */}
+      <section id="roles" className="py-20 lg:py-24 surface-paper border-b border-[#C6D4CE] scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="space-y-3">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
+              <span className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? 'اختر مسارك' : 'Choose Your Path'}
+              </span>
             </div>
-          </button>
-          <div>
-            <h2 style={{ marginBottom: 24 }}>{isAr ? 'هل يمكنك إثبات ذلك؟' : 'Can You Prove It?'}</h2>
-            <ul className="tk">
-              <li>{isAr ? 'نتائجك أهم من اسم جهة عملك' : "Your results count more than your employer's name"}</li>
-              <li>{isAr ? 'تصنيف موثّق يدعم أجرك' : 'A verified standing that supports your rate'}</li>
-              <li>{isAr ? 'مشاريع غير معلنة للعامة' : 'Mandates that are not advertised publicly'}</li>
-            </ul>
-            <a className="btn teal" href="#form">
-              {isAr ? 'قدّم طلبك في دقيقتين' : 'Apply in 2 Minutes'}
-            </a>
+            <h2 className="serif-brand text-3xl sm:text-[2.6rem] leading-[1.08] font-normal text-[#061A17]">
+              {isAr ? 'أي مسار يصف عملك بشكل أدق؟' : 'Which Best Describes Your Work?'}
+            </h2>
           </div>
-        </div>
-      </section>
 
-      {/* 3. Choose your path */}
-      <section id="roles" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <h2 style={{ marginBottom: 36 }}>
-            {isAr ? 'أي مسار يصف عملك بشكل أدق؟' : 'Which Best Describes Your Work?'}
-          </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 20 }}>
-            {ROLES.map(([name, desc, cta]) => (
-              <div
-                key={name}
-                style={{
-                  background: 'var(--card)',
-                  border: '1px solid var(--line)',
-                  borderRadius: 20,
-                  padding: 30,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 12,
-                }}
-              >
-                <h3 style={{ fontSize: 24 }}>{name}</h3>
-                <p style={{ color: 'var(--soft)', fontSize: 17, flex: 1 }}>{desc}</p>
+          <div className="grid md:grid-cols-3 gap-10 border-t border-[#C6D4CE] pt-10">
+            {ROLES.map(([name, desc, cta], i) => (
+              <EditorialReveal key={name} delay={i * 0.08} className="group flex flex-col justify-between space-y-6">
+                <div className="space-y-3">
+                  <span className="mono-label text-[10px] text-[#2E8C77]">0{i + 1}</span>
+                  <h3 className="serif-brand text-2xl sm:text-[1.9rem] font-normal text-[#061A17]">
+                    {name}
+                  </h3>
+                  <p className="text-[14px] sm:text-[15px] text-[#47615A] leading-[1.7]">{desc}</p>
+                </div>
                 <button
                   type="button"
-                  className="btn teal"
-                  style={{ alignSelf: 'flex-start' }}
                   onClick={() => {
                     setRoleType(name);
                     document.getElementById('form')?.scrollIntoView({ behavior: 'smooth' });
                   }}
+                  className="text-start pt-3 border-t border-[#C6D4CE] group-hover:border-[#061A17] text-[13px] font-semibold text-[#061A17] group-hover:text-[#1E6C5D] transition-colors"
                 >
-                  {cta}
+                  {cta} {isAr ? '←' : '→'}
                 </button>
-              </div>
+              </EditorialReveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. Five Clear Steps */}
-      <section id="how">
-        <div className="wrap">
-          <h2 style={{ marginBottom: 40 }}>
-            {isAr ? 'خمس خطوات واضحة. احفظ وتابع في أي وقت.' : 'Five Clear Steps. Save and Resume Anytime.'}
-          </h2>
-          <div className="steps s5">
-            {[
-              [isAr ? 'قدّم' : 'Apply', isAr ? 'دقيقتان' : '2 minutes'],
-              [isAr ? 'ابنِ ملفك' : 'Build profile', isAr ? 'بالسرعة التي تناسبك' : 'At your pace'],
-              [isAr ? 'تحدث معنا' : 'Talk to us', isAr ? 'مكالمة قصيرة' : 'A short call'],
-              [isAr ? 'مراجعة' : 'Review', isAr ? 'فحص من خبراء' : 'Real people check'],
-              [isAr ? 'نتيجتك' : 'Your result', isAr ? 'اعرف مستواك' : 'See your level'],
-            ].map(([h, p]) => (
-              <div key={h} className="stp">
-                <h3>{h}</h3>
-                <p>{p}</p>
-              </div>
-            ))}
+      {/* 4. Five Clear Steps Rail */}
+      <section id="how" className="py-20 lg:py-24 bg-[#E6ECE9] border-b border-[#C6D4CE] scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="space-y-3">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
+              <span className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? 'رحلة الانضمام' : 'Your Journey'}
+              </span>
+            </div>
+            <h2 className="serif-brand text-3xl sm:text-[2.6rem] leading-[1.08] font-normal text-[#061A17]">
+              {isAr ? 'خمس خطوات واضحة. احفظ وتابع في أي وقت.' : 'Five Clear Steps.'}{' '}
+              {!isAr && <em className="italic text-[#1E6C5D]">Save and Resume Anytime.</em>}
+            </h2>
           </div>
+
+          <div className="relative">
+            <motion.div
+              aria-hidden="true"
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 1.0, ease: EASE_EDITORIAL }}
+              className="hidden md:block absolute top-[14px] inset-x-0 h-px bg-[#061A17]/30 origin-left rtl:origin-right"
+            />
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-8 relative z-10">
+              {[
+                ['01', isAr ? 'قدّم' : 'Apply', isAr ? 'دقيقتان' : '2 minutes'],
+                ['02', isAr ? 'ابنِ ملفك' : 'Build profile', isAr ? 'بالسرعة التي تناسبك' : 'At your pace'],
+                ['03', isAr ? 'تحدث معنا' : 'Talk to us', isAr ? 'مكالمة قصيرة' : 'A short call'],
+                ['04', isAr ? 'مراجعة' : 'Review', isAr ? 'فحص من خبراء' : 'Real people check'],
+                ['05', isAr ? 'نتيجتك' : 'Your result', isAr ? 'اعرف مستواك' : 'See your level'],
+              ].map(([idx, h, p], i) => (
+                <div key={idx} className="space-y-3">
+                  <span
+                    className={`inline-flex w-7 h-7 rounded-full items-center justify-center mono-label text-[10px] ${
+                      i === 4 ? 'bg-[#7BD5C2] text-[#061A17] font-semibold' : 'bg-[#061A17] text-[#F5F7F5]'
+                    }`}
+                  >
+                    {idx}
+                  </span>
+                  <div className="serif-brand text-xl text-[#061A17] font-normal">{h}</div>
+                  <div className="text-[12.5px] text-[#47615A]">{p}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
           <button
             type="button"
-            className="btn out"
-            style={{ marginTop: 36 }}
             onClick={() => openFilm('Corporate Film 3 · Your Results Speak First · 2 min')}
+            className="btn-outline-teal rounded-[2px] px-6 py-3 text-[13px] min-h-[44px]"
           >
             {isAr ? '▶ شاهد الشرح في دقيقتين' : '▶ Watch the 2-minute explainer'}
           </button>
@@ -291,14 +327,24 @@ export function ProtoConsultants() {
       </section>
 
       {/* 5. Calculator + Career Ladder */}
-      <section id="calc">
-        <div className="wrap">
-          <h2 style={{ marginBottom: 8 }}>
-            {isAr ? 'إلى أين يمكن أن تأخذك OptimIQ؟' : 'Where Could OptimIQ Take You?'}
-          </h2>
-          <p style={{ color: 'var(--soft)', fontSize: 18, marginBottom: 36 }}>
-            {isAr ? 'أربعة أسئلة. تعرّف على عائدك المحتمل ونقطة البداية.' : 'Four questions. See your upside and where you could start.'}
-          </p>
+      <section id="calc" className="py-20 lg:py-24 surface-paper border-b border-[#C6D4CE] scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <EditorialReveal className="max-w-2xl space-y-3">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
+              <span className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? 'مسار العوائد' : 'Earnings Pathway'}
+              </span>
+            </div>
+            <h2 className="serif-brand text-3xl sm:text-[2.7rem] leading-[1.08] font-normal text-[#061A17]">
+              {isAr ? 'إلى أين يمكن أن تأخذك OptimIQ؟' : 'Where Could OptimIQ Take You?'}
+            </h2>
+            <p className="text-[15px] text-[#47615A]">
+              {isAr
+                ? 'أربعة أسئلة. تعرّف على عائدك المحتمل ونقطة البداية.'
+                : 'Four questions. See your upside and where you could start.'}
+            </p>
+          </EditorialReveal>
           <ProtoConsultantCalculator
             showLadder
             externalRole={roleType || undefined}
@@ -307,162 +353,28 @@ export function ProtoConsultants() {
         </div>
       </section>
 
-      {/* 6. Quick Application */}
-      <section className="p-form-band" id="form">
-        <div className="wrap fw">
-          <div>
-            <h2 style={{ marginBottom: 14 }}>{isAr ? 'قدّم طلبك في دقيقتين.' : 'Apply in 2 Minutes.'}</h2>
-            <p style={{ color: 'var(--ms)', fontSize: 18 }}>
+      {/* 6. Open Underline Application Form + S3 CV Upload */}
+      <section id="form" className="py-20 lg:py-28 bg-[#E6ECE9] scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+          <EditorialReveal className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
+              <span className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? 'التقديم السريع' : 'Quick Application'}
+              </span>
+            </div>
+            <h2 className="serif-brand text-3xl sm:text-[2.7rem] leading-[1.06] font-normal text-[#061A17]">
+              {isAr ? 'قدّم طلبك في دقيقتين.' : 'Apply in 2 Minutes.'}
+            </h2>
+            <p className="text-[15px] text-[#47615A] leading-[1.72]">
               {isAr
                 ? 'نؤكد بريدك الإلكتروني وهاتفك أولاً، ثم تكمل ملفك الكامل داخل البوابة بالسرعة التي تناسبك.'
                 : 'We verify your email and phone first. Then you finish your full profile in the portal, at your own pace.'}
             </p>
-          </div>
-          <form className="p-form" onSubmit={handleSubmit} noValidate>
-            <fieldset className="f w">
-              <legend>{isAr ? 'أتقدم بصفة *' : "I'm applying as *"}</legend>
-              <div className="need">
-                {ROLES.map(([name]) => (
-                  <React.Fragment key={name}>
-                    <input
-                      id={`e-frole-${name}`}
-                      type="radio"
-                      name="frole"
-                      checked={roleType === name}
-                      onChange={() => setRoleType(name)}
-                    />
-                    <label htmlFor={`e-frole-${name}`}>{name}</label>
-                  </React.Fragment>
-                ))}
-              </div>
-            </fieldset>
-            <div className="f">
-              <label htmlFor="e-fname">{isAr ? 'الاسم الكامل *' : 'Full name *'}</label>
-              <input
-                id="e-fname"
-                type="text"
-                required
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                placeholder="Your full name"
-              />
-            </div>
-            <div className="f">
-              <label htmlFor="e-femail">{isAr ? 'البريد الإلكتروني للعمل *' : 'Work email *'}</label>
-              <input
-                id="e-femail"
-                type="email"
-                required
-                value={workEmail}
-                onChange={(e) => setWorkEmail(e.target.value)}
-                placeholder="you@domain.com"
-              />
-            </div>
-            <div className="f">
-              <label htmlFor="e-fphone">{isAr ? 'الهاتف / واتساب *' : 'Phone / WhatsApp *'}</label>
-              <input
-                id="e-fphone"
-                type="tel"
-                required
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="+966 / +971 …"
-              />
-            </div>
-            <div className="f">
-              <label htmlFor="e-fyears">{isAr ? 'سنوات الخبرة *' : 'Years of experience *'}</label>
-              <select
-                id="e-fyears"
-                required
-                value={experienceYears}
-                onChange={(e) => setExperienceYears(e.target.value)}
-              >
-                <option value="">{isAr ? 'اختر' : 'Choose'}</option>
-                <option>5–10 years</option>
-                <option>10–15 years</option>
-                <option>15–20 years</option>
-                <option>20+ years</option>
-              </select>
-            </div>
-            <div className="f w">
-              <label htmlFor="e-farea">{isAr ? 'المجال الرئيسي *' : 'Main area *'}</label>
-              <select
-                id="e-farea"
-                required
-                value={mainDomain}
-                onChange={(e) => setMainDomain(e.target.value)}
-              >
-                <option value="">{isAr ? 'اختر من المجالات التسعة' : 'Choose one of nine'}</option>
-                {AREAS.map((a) => (
-                  <option key={a} value={a}>
-                    {a}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="f">
-              <label htmlFor="e-flink">{isAr ? 'رابط LinkedIn' : 'LinkedIn URL'}</label>
-              <input
-                id="e-flink"
-                type="text"
-                value={linkedinUrl}
-                onChange={(e) => setLinkedinUrl(e.target.value)}
-                placeholder="https://linkedin.com/in/…"
-              />
-            </div>
-            <div className="f">
-              <label htmlFor="e-fcv">
-                {isAr ? 'أو أرفق السيرة الذاتية (PDF أو Word، بحد أقصى 5 ميجابايت)' : 'Or attach your CV (PDF or Word, max 5 MB)'}
-              </label>
-              <input
-                id="e-fcv"
-                type="file"
-                accept=".pdf,.doc,.docx"
-                onChange={(e) => {
-                  const file = e.target.files?.[0] || null;
-                  if (file && file.size > 5 * 1024 * 1024) {
-                    setErrorMsg(
-                      isAr
-                        ? 'حجم السيرة الذاتية يجب ألا يتجاوز 5 ميجابايت.'
-                        : 'CV file must be 5 MB or smaller.'
-                    );
-                    e.target.value = '';
-                    setCvFile(null);
-                    setCvFileName('');
-                    return;
-                  }
-                  setErrorMsg('');
-                  setCvFile(file);
-                  setCvFileName(file?.name || '');
-                }}
-              />
-              {cvFileName && (
-                <span style={{ fontSize: 13, color: 'var(--ml)' }}>
-                  {isAr ? `الملف المختار: ${cvFileName}` : `Selected: ${cvFileName}`}
-                </span>
-              )}
-            </div>
-            <div className="f w">
-              <label className="optin" htmlFor="e-fest">
-                <input
-                  id="e-fest"
-                  type="checkbox"
-                  checked={includeEstimate}
-                  onChange={(e) => setIncludeEstimate(e.target.checked)}
-                />
-                <span>
-                  {isAr
-                    ? 'إرفاق التقدير من الحاسبة مع طلبي'
-                    : 'Include my estimate from the calculator with my application'}
-                </span>
-              </label>
-              {includeEstimate && (
-                <div className="est-box" dir="ltr">
-                  {calcState.role} · {calcState.years} years · {calcState.days} days · ${calcState.rate}/day · estimate: {calcState.range}, {calcState.startLevel}
-                </div>
-              )}
-            </div>
-            <div className="hp-field" aria-hidden="true">
+          </EditorialReveal>
+
+          <form onSubmit={handleSubmit} className="lg:col-span-8 space-y-8" noValidate>
+            <div className="sr-only" aria-hidden="true">
               <label htmlFor="e-hp">Company website</label>
               <input
                 id="e-hp"
@@ -473,40 +385,239 @@ export function ProtoConsultants() {
                 onChange={(e) => setWebsiteHp(e.target.value)}
               />
             </div>
+
+            <fieldset className="space-y-2.5 border-0 p-0 m-0">
+              <legend className="block mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? 'أتقدم بصفة *' : "I'm applying as *"}
+              </legend>
+              <div className="flex flex-wrap gap-x-7 gap-y-2 border-b border-[#B8C8C2]">
+                {ROLES.map(([name]) => (
+                  <button
+                    key={name}
+                    type="button"
+                    onClick={() => setRoleType(name)}
+                    className={`pb-3 text-[13px] sm:text-[14px] transition-colors border-b-2 -mb-px ${
+                      roleType === name
+                        ? 'border-[#061A17] text-[#061A17] font-semibold'
+                        : 'border-transparent text-[#47615A] hover:text-[#061A17]'
+                    }`}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+
+            <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+              <div>
+                <label htmlFor="e-fname" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'الاسم الكامل *' : 'Full name *'}
+                </label>
+                <input
+                  id="e-fname"
+                  type="text"
+                  required
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="Your full name"
+                  className="editorial-input"
+                />
+              </div>
+              <div>
+                <label htmlFor="e-femail" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'البريد الإلكتروني للعمل *' : 'Work email *'}
+                </label>
+                <input
+                  id="e-femail"
+                  type="email"
+                  required
+                  value={workEmail}
+                  onChange={(e) => setWorkEmail(e.target.value)}
+                  placeholder="you@domain.com"
+                  className="editorial-input"
+                />
+              </div>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+              <div>
+                <label htmlFor="e-fphone" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'الهاتف / واتساب *' : 'Phone / WhatsApp *'}
+                </label>
+                <input
+                  id="e-fphone"
+                  type="tel"
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+966 / +971 …"
+                  className="editorial-input"
+                />
+              </div>
+              <div>
+                <label htmlFor="e-fyears" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'سنوات الخبرة *' : 'Years of experience *'}
+                </label>
+                <select
+                  id="e-fyears"
+                  required
+                  value={experienceYears}
+                  onChange={(e) => setExperienceYears(e.target.value)}
+                  className="editorial-input"
+                >
+                  <option value="">{isAr ? 'اختر' : 'Choose'}</option>
+                  <option>5–10 years</option>
+                  <option>10–15 years</option>
+                  <option>15–20 years</option>
+                  <option>20+ years</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="e-farea" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                {isAr ? 'المجال الرئيسي *' : 'Main area *'}
+              </label>
+              <select
+                id="e-farea"
+                required
+                value={mainDomain}
+                onChange={(e) => setMainDomain(e.target.value)}
+                className="editorial-input"
+              >
+                <option value="">{isAr ? 'اختر من المجالات التسعة' : 'Choose one of nine'}</option>
+                {AREAS.map((a) => (
+                  <option key={a} value={a}>
+                    {a}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+              <div>
+                <label htmlFor="e-flink" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'رابط LinkedIn' : 'LinkedIn URL'}
+                </label>
+                <input
+                  id="e-flink"
+                  type="text"
+                  value={linkedinUrl}
+                  onChange={(e) => setLinkedinUrl(e.target.value)}
+                  placeholder="https://linkedin.com/in/…"
+                  className="editorial-input"
+                />
+              </div>
+              <div>
+                <label htmlFor="e-fcv" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  {isAr ? 'أو أرفق السيرة الذاتية (PDF أو Word، بحد أقصى 5 ميجابايت)' : 'Or attach your CV (PDF or Word, max 5 MB)'}
+                </label>
+                <input
+                  id="e-fcv"
+                  type="file"
+                  accept=".pdf,.doc,.docx"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0] || null;
+                    if (file && file.size > 5 * 1024 * 1024) {
+                      setErrorMsg(
+                        isAr
+                          ? 'حجم السيرة الذاتية يجب ألا يتجاوز 5 ميجابايت.'
+                          : 'CV file must be 5 MB or smaller.'
+                      );
+                      e.target.value = '';
+                      setCvFile(null);
+                      setCvFileName('');
+                      return;
+                    }
+                    setErrorMsg('');
+                    setCvFile(file);
+                    setCvFileName(file?.name || '');
+                  }}
+                  className="block w-full text-[13px] text-[#061A17] pt-2 file:me-3 file:rounded-[2px] file:border-0 file:bg-[#061A17] file:text-[#7BD5C2] file:px-3.5 file:py-2 file:text-[12px] file:font-semibold file:cursor-pointer"
+                />
+                {cvFileName && (
+                  <span className="block text-[12px] text-[#1E6C5D] mt-1">
+                    {isAr ? `الملف المختار: ${cvFileName}` : `Selected: ${cvFileName}`}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="space-y-2.5">
+              <label htmlFor="e-fest" className="flex items-start gap-3 cursor-pointer text-[14px] text-[#0C2E2A]">
+                <input
+                  id="e-fest"
+                  type="checkbox"
+                  checked={includeEstimate}
+                  onChange={(e) => setIncludeEstimate(e.target.checked)}
+                  className="w-5 h-5 mt-0.5 accent-[#061A17] flex-shrink-0"
+                />
+                <span>
+                  {isAr
+                    ? 'إرفاق التقدير من الحاسبة مع طلبي'
+                    : 'Include my estimate from the calculator with my application'}
+                </span>
+              </label>
+              {includeEstimate && (
+                <div className="border-s-2 border-[#1E6C5D] ps-3 py-1 text-[13px] text-[#0C2E2A]" dir="ltr">
+                  {calcState.role} · {calcState.years} years · {calcState.days} days · ${calcState.rate}/day · estimate: {calcState.range}, {calcState.startLevel}
+                </div>
+              )}
+            </div>
+
             {errorMsg && (
-              <div className="form-err" role="alert">
+              <div role="alert" className="py-3 border-b border-red-400 text-red-900 text-xs font-semibold">
                 {errorMsg}
               </div>
             )}
-            <div className="f w">
-              <button className="btn mint" type="submit" disabled={submitting} style={{ justifySelf: 'start' }}>
-                {submitStatus === 'uploading'
-                  ? isAr ? 'جارٍ رفع السيرة الذاتية...' : 'Uploading CV...'
-                  : submitting
-                    ? isAr ? 'جارٍ الإرسال...' : 'Submitting...'
-                    : isAr ? 'ابدأ طلبي' : 'Start My Application'}
-              </button>
+
+            <div className="pt-2 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  aria-busy={submitting}
+                  className="btn-deep-teal rounded-[2px] px-8 py-4 text-[13px] disabled:opacity-60 inline-flex items-center gap-2 min-h-[48px]"
+                >
+                  {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                  <span>
+                    {submitStatus === 'uploading'
+                      ? isAr ? 'جارٍ رفع السيرة الذاتية...' : 'Uploading CV...'
+                      : submitting
+                        ? isAr ? 'جارٍ الإرسال...' : 'Submitting...'
+                        : isAr ? 'ابدأ طلبي' : 'Start My Application'}
+                  </span>
+                </button>
+                <span className="text-[13px] text-[#47615A] flex flex-wrap items-center gap-2">
+                  <span>{isAr ? 'تفضل الحديث أولاً؟' : 'Prefer to talk first?'}</span>
+                  <button
+                    type="button"
+                    onClick={openBooking}
+                    className="text-[#061A17] font-semibold underline underline-offset-4"
+                  >
+                    {isAr ? 'احجز مكالمة Zoom' : 'Book a Zoom call'}
+                  </button>
+                  <span>·</span>
+                  <a
+                    href={SITE_CONFIG.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#061A17] font-semibold underline underline-offset-4"
+                  >
+                    {isAr ? 'واتساب' : 'WhatsApp'}
+                  </a>
+                  <span>·</span>
+                  <a href={membersLoginUrl} className="text-[#061A17] font-semibold underline underline-offset-4">
+                    {isAr ? 'دخول بوابة الأعضاء' : 'Members Portal Login'}
+                  </a>
+                </span>
+              </div>
+              <p className="text-[12px] text-[#47615A]">
+                {isAr
+                  ? 'يبقى ملفك خاصاً حتى مطابقة مشروع.'
+                  : 'Your profile stays private until a project matches.'}
+              </p>
             </div>
-            <p className="talk f w">
-              {isAr ? 'تفضل الحديث أولاً؟ ' : 'Prefer to talk first? '}
-              <button
-                type="button"
-                onClick={openBooking}
-                style={{ background: 'none', border: 0, padding: 0, color: 'var(--mi)', textDecoration: 'underline', cursor: 'pointer', font: 'inherit' }}
-              >
-                {isAr ? 'احجز مكالمة Zoom' : 'Book a Zoom call'}
-              </button>
-              {' · '}
-              <a href={SITE_CONFIG.whatsappUrl} target="_blank" rel="noopener noreferrer">
-                {isAr ? 'واتساب' : 'WhatsApp'}
-              </a>
-              {' · '}
-              <a href={membersLoginUrl}>{isAr ? 'دخول بوابة الأعضاء' : 'Members Portal Login'}</a>
-              {' · '}
-              {isAr
-                ? 'يبقى ملفك خاصاً حتى مطابقة مشروع.'
-                : 'Your profile stays private until a project matches.'}
-            </p>
           </form>
         </div>
       </section>
@@ -514,6 +625,7 @@ export function ProtoConsultants() {
       {/* 7. FAQ */}
       <ProtoFaq
         title={isAr ? 'أسئلة المحترفين الشائعة.' : 'Questions Professionals Ask.'}
+        surfaceClass="surface-paper"
         items={
           isAr
             ? [
@@ -535,27 +647,28 @@ export function ProtoConsultants() {
         }
       />
 
-      {/* 8. Guide */}
-      <section style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <div className="gb">
-            <div className="doc">PDF</div>
-            <div>
-              <h2 style={{ fontSize: 'clamp(24px, 3vw, 32px)', marginBottom: 6 }}>
-                {isAr ? 'اعرف ما ينتظرك.' : 'Know What to Expect.'}
-              </h2>
-              <p style={{ color: 'var(--soft)' }}>
-                {isAr
-                  ? 'كل خطوة، وما يجب تجهيزه، ومستويات المسار المهني.'
-                  : 'Each step, what to prepare, and the career levels.'}
-              </p>
-            </div>
-            <button type="button" className="btn teal" onClick={() => openGuide('consultant')}>
-              {isAr ? 'افتح الدليل' : 'Download the Guide'}
-            </button>
+      {/* 8. Guide Strip */}
+      <section className="py-12 surface-paper border-t border-[#C6D4CE]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-6">
+          <div className="space-y-1">
+            <h2 className="serif-brand text-2xl sm:text-3xl font-normal text-[#061A17]">
+              {isAr ? 'اعرف ما ينتظرك.' : 'Know What to Expect.'}
+            </h2>
+            <p className="text-[14.5px] text-[#47615A]">
+              {isAr
+                ? 'كل خطوة، وما يجب تجهيزه، ومستويات المسار المهني.'
+                : 'Each step, what to prepare, and the career levels.'}
+            </p>
           </div>
+          <button
+            type="button"
+            onClick={() => openGuide('consultant')}
+            className="btn-deep-teal rounded-[2px] px-6 py-3 text-[13px] min-h-[48px]"
+          >
+            {isAr ? 'افتح الدليل' : 'Download the Guide'}
+          </button>
         </div>
       </section>
-    </>
+    </div>
   );
 }

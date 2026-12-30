@@ -2,6 +2,8 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
+import { AnimatedValue, EASE_EDITORIAL } from '@/components/motion/MotionPrimitives';
 import { useLanguage } from '@/context/LanguageContext';
 import { useProtoUi } from './ProtoContext';
 
@@ -46,9 +48,59 @@ const fmtSliderValue = (pos: number) => {
     : `$${Math.round(v / 1e3)}K`;
 };
 
+function sliderFillStyle(value: number, min: number, max: number, isAr: boolean): React.CSSProperties {
+  const pct = max === min ? 0 : Math.max(0, Math.min(100, ((value - min) / (max - min)) * 100));
+  const dir = isAr ? 'to left' : 'to right';
+  return {
+    background: `linear-gradient(${dir}, #061A17 0%, #061A17 ${pct}%, #B8C8C2 ${pct}%, #B8C8C2 100%)`,
+  };
+}
+
+function UnderlineControl<T extends string>({
+  layoutId,
+  value,
+  options,
+  onChange,
+}: {
+  layoutId: string;
+  value: T;
+  options: ReadonlyArray<T>;
+  onChange: (v: T) => void;
+}) {
+  return (
+    <div className="flex flex-wrap gap-x-7 gap-y-2 border-b border-[#B8C8C2]">
+      {options.map((opt) => {
+        const active = value === opt;
+        return (
+          <button
+            key={opt}
+            type="button"
+            onClick={() => onChange(opt)}
+            className={`relative pb-3 text-[13px] sm:text-[14px] whitespace-nowrap transition-colors ${
+              active
+                ? 'text-[#061A17] font-semibold'
+                : 'text-[#47615A] hover:text-[#061A17]'
+            }`}
+          >
+            <span>{opt}</span>
+            {active && (
+              <motion.span
+                layoutId={layoutId}
+                transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
+                className="absolute bottom-[-1px] inset-x-0 h-[2px] bg-[#061A17]"
+              />
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export function ConceptNoteGate({ kind }: { kind: 'Clients' | 'Consultants' | 'Firms' }) {
   const { lang, isAr } = useLanguage();
   const [email, setEmail] = useState('');
+  const [websiteHp, setWebsiteHp] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'err'>('idle');
   const [loadedAt] = useState(() => Date.now());
 
@@ -64,14 +116,11 @@ export function ConceptNoteGate({ kind }: { kind: 'Clients' | 'Consultants' | 'F
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          kind: 'contact',
-          fullName: `${kind} Concept Note Request`,
+          kind: 'concept_note',
           email: email.trim(),
-          phone: '',
-          senderRole: kind === 'Clients' ? 'Client' : kind === 'Consultants' ? 'Consultant' : 'Firm',
-          message: `Requested the ${kind} Concept Note from the Value Calculators page.`,
+          audience: kind,
           language: lang,
-          websiteHp: '',
+          websiteHp,
           formLoadedAt: loadedAt,
         }),
       });
@@ -90,55 +139,54 @@ export function ConceptNoteGate({ kind }: { kind: 'Clients' | 'Consultants' | 'F
     <form
       onSubmit={submit}
       noValidate
-      style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        gap: 10,
-        alignItems: 'center',
-        marginTop: 20,
-        padding: '20px 24px',
-        border: '1px dashed var(--line)',
-        borderRadius: 18,
-      }}
+      className="mt-10 pt-8 border-t border-[#B8C8C2] flex flex-wrap items-end gap-x-8 gap-y-4"
     >
-      <label htmlFor={`cn-${kind}`} style={{ fontWeight: 600, flex: '1 1 220px' }}>
-        {isAr ? 'احصل على المذكرة المفاهيمية بالبريد الإلكتروني' : 'Get the concept note by email'}
-      </label>
-      <input
-        id={`cn-${kind}`}
-        type="email"
-        required
-        value={email}
-        onChange={(e) => {
-          setEmail(e.target.value);
-          if (status !== 'idle') setStatus('idle');
-        }}
-        placeholder={isAr ? 'البريد الإلكتروني للعمل' : 'Work email'}
-        style={{
-          flex: '1 1 220px',
-          minHeight: 48,
-          borderRadius: 12,
-          border: '1.5px solid var(--line)',
-          padding: '10px 14px',
-          background: 'var(--card)',
-          color: 'var(--ink)',
-          font: 'inherit',
-        }}
-      />
-      <button className="btn teal" type="submit" disabled={status === 'sending'}>
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor={`cn-hp-${kind}`}>Company website</label>
+        <input
+          id={`cn-hp-${kind}`}
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={websiteHp}
+          onChange={(e) => setWebsiteHp(e.target.value)}
+        />
+      </div>
+      <div className="flex-1 min-w-[240px] space-y-1">
+        <label htmlFor={`cn-${kind}`} className="block mono-label text-[10px] text-[#1E6C5D]">
+          {isAr ? 'احصل على المذكرة المفاهيمية بالبريد الإلكتروني' : 'Get the concept note by email'}
+        </label>
+        <input
+          id={`cn-${kind}`}
+          type="email"
+          required
+          value={email}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (status !== 'idle') setStatus('idle');
+          }}
+          placeholder={isAr ? 'البريد الإلكتروني للعمل' : 'Work email'}
+          className="editorial-input"
+        />
+      </div>
+      <button
+        type="submit"
+        disabled={status === 'sending'}
+        className="btn-deep-teal rounded-[2px] px-7 py-3.5 text-[13px] min-h-[48px] disabled:opacity-60"
+      >
         {status === 'sending'
           ? isAr ? 'جارٍ الإرسال...' : 'Sending...'
           : isAr ? 'أرسل لي المذكرة' : 'Send Me the Note'}
       </button>
       {status === 'ok' && (
-        <p role="status" style={{ flexBasis: '100%', color: 'var(--acc)', fontWeight: 600 }}>
+        <p role="status" className="w-full text-[13.5px] text-[#1E6C5D] font-semibold">
           {isAr
             ? 'شكراً لك. تم تسجيل طلبك وسيصلك التواصل خلال يوم عمل واحد.'
             : 'Thank you. Your request has been recorded and our team will follow up within 1 business day.'}
         </p>
       )}
       {status === 'err' && (
-        <p role="alert" style={{ flexBasis: '100%', color: 'var(--alert)', fontWeight: 600 }}>
+        <p role="alert" className="w-full text-[13.5px] text-[#7A3530] font-semibold">
           {isAr ? 'يرجى إدخال بريد إلكتروني صحيح.' : 'Please enter a valid work email address.'}
         </p>
       )}
@@ -213,91 +261,104 @@ export function ProtoClientCalculator({
 
   return (
     <div>
-      <div className="cg">
-        <div className="qs">
-          <div className="q">
-            <div className="bv">
-              <label htmlFor="c-budget">{isAr ? 'الميزانية المخططة للمشروع' : 'Planned consulting budget'}</label>
-              <output dir="ltr">{budgetLabel}</output>
+      <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="lg:col-span-7 space-y-10 pt-2">
+          <div className="space-y-4">
+            <div className="flex flex-wrap justify-between items-baseline gap-2">
+              <label htmlFor="c-budget" className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? '01 · الميزانية المخططة للمشروع' : '01 · Planned consulting budget'}
+              </label>
+              <AnimatedValue
+                value={budgetLabel}
+                className="serif-brand text-4xl sm:text-5xl font-normal text-[#061A17]"
+              />
             </div>
             <input
               id="c-budget"
-              className="p-range"
               type="range"
               min={0}
               max={100}
               step={1}
               value={budgetSlider}
               onChange={(e) => setBudgetSlider(Number(e.target.value))}
+              style={sliderFillStyle(budgetSlider, 0, 100, isAr)}
             />
-            <div className="ends" dir="ltr">
+            <div className="flex justify-between mono-label text-[10px] text-[#47615A]" dir="ltr">
               <span>$50K</span>
               <span>$5M</span>
             </div>
           </div>
 
-          <fieldset className="q">
-            <legend>{isAr ? 'من تتعاقد معه عادةً؟' : 'Who would you normally hire?'}</legend>
-            <div className="seg">
-              {(['Big-name global firm', 'Boutique firm', 'Mix of both'] as const).map((opt) => (
-                <React.Fragment key={opt}>
-                  <input
-                    id={`c-who-${opt}`}
-                    type="radio"
-                    name="c-who"
-                    checked={who === opt}
-                    onChange={() => setWho(opt)}
-                  />
-                  <label htmlFor={`c-who-${opt}`}>{opt}</label>
-                </React.Fragment>
-              ))}
-            </div>
+          <fieldset className="space-y-3 border-0 p-0 m-0">
+            <legend className="mono-label text-[10px] text-[#1E6C5D] mb-2">
+              {isAr ? '02 · من تتعاقد معه عادةً؟' : '02 · Who would you normally hire?'}
+            </legend>
+            <UnderlineControl
+              layoutId="proto-client-who"
+              value={who}
+              options={['Big-name global firm', 'Boutique firm', 'Mix of both'] as const}
+              onChange={setWho}
+            />
           </fieldset>
 
-          <fieldset className="q">
-            <legend>{isAr ? 'ما نوع المشروع؟' : 'What kind of project?'}</legend>
-            <div className="seg">
-              {(['Strategy', 'Transformation', 'PMO & delivery'] as const).map((opt) => (
-                <React.Fragment key={opt}>
-                  <input
-                    id={`c-kind-${opt}`}
-                    type="radio"
-                    name="c-kind"
-                    checked={projectKind === opt}
-                    onChange={() => setProjectKind(opt)}
-                  />
-                  <label htmlFor={`c-kind-${opt}`}>{opt}</label>
-                </React.Fragment>
-              ))}
-            </div>
+          <fieldset className="space-y-3 border-0 p-0 m-0">
+            <legend className="mono-label text-[10px] text-[#1E6C5D] mb-2">
+              {isAr ? '03 · ما نوع المشروع؟' : '03 · What kind of project?'}
+            </legend>
+            <UnderlineControl
+              layoutId="proto-client-kind"
+              value={projectKind}
+              options={['Strategy', 'Transformation', 'PMO & delivery'] as const}
+              onChange={setProjectKind}
+            />
           </fieldset>
         </div>
 
-        <div className="res" aria-live="polite">
-          <p className="ctx">
-            {isAr
-              ? `في مشروع ${projectKind} بميزانية ${budgetLabel} مع ${who}:`
-              : `On a ${budgetLabel} ${projectKind.toLowerCase()} project with a ${who.toLowerCase()}:`}
-          </p>
-          <p className="big" dir="ltr" style={{ opacity: loading ? 0.65 : 1 }}>
-            {range}
-          </p>
-          <p>{isAr ? 'قيمة يمكنك الاحتفاظ بها في هذا المشروع' : 'value you could keep on this project'}</p>
-          <div className="btns">
-            <Link className="btn mint" href={ctaHref}>
+        <div className="lg:col-span-5 surface-dark p-8 sm:p-11 flex flex-col justify-between space-y-8" aria-live="polite">
+          <div className="space-y-6">
+            <div className="pb-4 border-b border-[#7BD5C2]/20">
+              <span className="mono-label text-[10px] text-[#7BD5C2]">
+                {isAr
+                  ? `في مشروع ${projectKind} بميزانية ${budgetLabel} مع ${who}:`
+                  : `On a ${budgetLabel} ${projectKind.toLowerCase()} project with a ${who.toLowerCase()}:`}
+              </span>
+            </div>
+
+            <div style={{ opacity: loading ? 0.6 : 1 }} className="space-y-3">
+              <div dir="ltr">
+                <AnimatedValue
+                  value={range}
+                  className="serif-brand text-4xl sm:text-[3.3rem] leading-[1.02] font-normal text-[#F5F7F5]"
+                />
+              </div>
+              <p className="text-[14.5px] text-[#C6DCD5]">
+                {isAr ? 'قيمة يمكنك الاحتفاظ بها في هذا المشروع' : 'value you could keep on this project'}
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-3 pt-4 border-t border-[#7BD5C2]/15">
+            <Link
+              href={ctaHref}
+              className="btn-mint rounded-[2px] w-full py-3.5 text-[13px] text-center block min-h-[48px]"
+            >
               {isAr ? 'شاركنا متطلبات مشروعك' : 'Share Your Requirement'}
             </Link>
             {!showConceptGate && (
-              <button type="button" className="btn line" onClick={() => openGuide('client')}>
+              <button
+                type="button"
+                onClick={() => openGuide('client')}
+                className="btn-outline-mint rounded-[2px] w-full py-3 text-[12.5px] min-h-[44px]"
+              >
                 {isAr ? 'احصل على المذكرة المفاهيمية' : 'Get the Concept Note'}
               </button>
             )}
+            <p className="text-[11px] text-[#8FB0A6] text-center">
+              {isAr
+                ? 'نطاق استرشادي من نموذج المقارنة المرجعية لـ OptimIQ. ليس عرض سعر أو ضماناً.'
+                : "Illustrative range from OptimIQ's benchmark model. Not a quote or guarantee."}
+            </p>
           </div>
-          <p className="fine">
-            {isAr
-              ? 'نطاق استرشادي من نموذج المقارنة المرجعية لـ OptimIQ. ليس عرض سعر أو ضماناً.'
-              : "Illustrative range from OptimIQ's benchmark model. Not a quote or guarantee."}
-          </p>
         </div>
       </div>
       {showConceptGate && <ConceptNoteGate kind="Clients" />}
@@ -386,134 +447,165 @@ export function ProtoConsultantCalculator({
 
   return (
     <div>
-      <div className="cg">
-        <div className="qs">
-          <fieldset className="q">
-            <legend>{isAr ? 'ما دورك المهني؟' : 'What do you do?'}</legend>
-            <div className="seg">
-              {(['Consultant', 'Strategic Advisor', 'Project Manager'] as const).map((opt) => (
-                <React.Fragment key={opt}>
-                  <input
-                    id={`e-role-${opt}`}
-                    type="radio"
-                    name="e-role"
-                    checked={role === opt}
-                    onChange={() => setRole(opt)}
-                  />
-                  <label htmlFor={`e-role-${opt}`}>{opt}</label>
-                </React.Fragment>
-              ))}
-            </div>
+      <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="lg:col-span-7 space-y-8 pt-2">
+          <fieldset className="space-y-3 border-0 p-0 m-0">
+            <legend className="mono-label text-[10px] text-[#1E6C5D] mb-2">
+              {isAr ? '01 · ما دورك المهني؟' : '01 · What do you do?'}
+            </legend>
+            <UnderlineControl
+              layoutId="proto-cons-role"
+              value={role}
+              options={['Consultant', 'Strategic Advisor', 'Project Manager'] as const}
+              onChange={setRole}
+            />
           </fieldset>
 
-          <div className="q">
-            <div className="bv">
-              <label htmlFor="e-yrs">{isAr ? 'سنوات الخبرة' : 'Years of experience'}</label>
-              <output dir="ltr">{years}</output>
+          <div className="space-y-3 pt-2">
+            <div className="flex justify-between items-baseline">
+              <label htmlFor="e-yrs" className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? '02 · سنوات الخبرة' : '02 · Years of experience'}
+              </label>
+              <span className="serif-brand text-3xl font-normal text-[#061A17] tabular-nums" dir="ltr">
+                {years}
+              </span>
             </div>
             <input
               id="e-yrs"
-              className="p-range"
               type="range"
               min={3}
               max={35}
               value={years}
               onChange={(e) => setYears(Number(e.target.value))}
+              style={sliderFillStyle(years, 3, 35, isAr)}
             />
-            <div className="ends" dir="ltr">
+            <div className="flex justify-between mono-label text-[10px] text-[#47615A]" dir="ltr">
               <span>3</span>
               <span>35</span>
             </div>
           </div>
 
-          <div className="q">
-            <div className="bv">
-              <label htmlFor="e-days">{isAr ? 'الأيام المفوترة العام الماضي' : 'Days billed last year'}</label>
-              <output dir="ltr">{days}</output>
+          <div className="space-y-3 pt-2">
+            <div className="flex justify-between items-baseline">
+              <label htmlFor="e-days" className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? '03 · الأيام المفوترة العام الماضي' : '03 · Days billed last year'}
+              </label>
+              <span className="serif-brand text-3xl font-normal text-[#061A17] tabular-nums" dir="ltr">
+                {days}
+              </span>
             </div>
             <input
               id="e-days"
-              className="p-range"
               type="range"
               min={0}
               max={220}
               step={5}
               value={days}
               onChange={(e) => setDays(Number(e.target.value))}
+              style={sliderFillStyle(days, 0, 220, isAr)}
             />
-            <div className="ends" dir="ltr">
+            <div className="flex justify-between mono-label text-[10px] text-[#47615A]" dir="ltr">
               <span>0</span>
               <span>220</span>
             </div>
           </div>
 
-          <div className="q">
-            <div className="bv">
-              <label htmlFor="e-rate">{isAr ? 'أجرك اليومي' : 'Your day rate'}</label>
-              <output dir="ltr">${rate.toLocaleString('en-US')}</output>
+          <div className="space-y-3 pt-2">
+            <div className="flex justify-between items-baseline">
+              <label htmlFor="e-rate" className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? '04 · أجرك اليومي' : '04 · Your day rate'}
+              </label>
+              <span className="serif-brand text-3xl font-normal text-[#061A17] tabular-nums" dir="ltr">
+                ${rate.toLocaleString('en-US')}
+              </span>
             </div>
             <input
               id="e-rate"
-              className="p-range"
               type="range"
               min={200}
               max={3000}
               step={50}
               value={rate}
               onChange={(e) => setRate(Number(e.target.value))}
+              style={sliderFillStyle(rate, 200, 3000, isAr)}
             />
-            <div className="ends" dir="ltr">
+            <div className="flex justify-between mono-label text-[10px] text-[#47615A]" dir="ltr">
               <span>$200</span>
               <span>$3,000</span>
             </div>
           </div>
         </div>
 
-        <div className="res" aria-live="polite">
-          <p className="ctx">
-            {isAr ? `بناءً على ${days} يوماً مفوتراً العام الماضي:` : `With ${days} billed days last year:`}
-          </p>
-          <p className="big" dir="ltr" style={{ opacity: loading ? 0.65 : 1 }}>
-            {range}
-          </p>
-          <p>
-            {isAr
-              ? `سنوياً كعائد إضافي محتمل · مستوى البداية: ${startLevel}`
-              : `a year you could add · start level: ${startLevel}`}
-          </p>
-          <div className="btns">
-            <Link className="btn mint" href={ctaHref}>
+        <div className="lg:col-span-5 surface-dark p-8 sm:p-11 flex flex-col justify-between space-y-8" aria-live="polite">
+          <div className="space-y-6">
+            <div className="pb-4 border-b border-[#7BD5C2]/20">
+              <span className="mono-label text-[10px] text-[#7BD5C2]">
+                {isAr ? `بناءً على ${days} يوماً مفوتراً العام الماضي` : `With ${days} billed days last year`}
+              </span>
+            </div>
+
+            <div style={{ opacity: loading ? 0.6 : 1 }} className="space-y-3">
+              <div dir="ltr">
+                <AnimatedValue
+                  value={range}
+                  className="serif-brand text-4xl sm:text-[3.3rem] leading-[1.02] font-normal text-[#F5F7F5]"
+                />
+              </div>
+              <p className="text-[14.5px] text-[#C6DCD5]">
+                {isAr ? 'سنوياً كعائد إضافي محتمل' : 'a year you could add'}
+              </p>
+            </div>
+
+            <div className="border-t border-[#7BD5C2]/15 pt-4 flex justify-between text-[13px]">
+              <span className="text-[#B8D0C8]">{isAr ? 'مستوى البداية' : 'Start level'}</span>
+              <span className="font-semibold text-[#7BD5C2]">{startLevel}</span>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <Link
+              href={ctaHref}
+              className="btn-mint rounded-[2px] w-full py-3.5 text-[13px] text-center block min-h-[48px]"
+            >
               {isAr ? 'قدّم طلبك في دقيقتين' : 'Apply in 2 Minutes'}
             </Link>
             {!showConceptGate && (
-              <button type="button" className="btn line" onClick={() => openGuide('consultant')}>
+              <button
+                type="button"
+                onClick={() => openGuide('consultant')}
+                className="btn-outline-mint rounded-[2px] w-full py-3 text-[12.5px] min-h-[44px]"
+              >
                 {isAr ? 'احصل على المذكرة المفاهيمية' : 'Get the Concept Note'}
               </button>
             )}
+            <p className="text-[11px] text-[#8FB0A6] text-center">
+              {isAr
+                ? 'نطاق استرشادي من نموذج المقارنة المرجعية لـ OptimIQ. ليس عرض سعر أو ضماناً.'
+                : "Illustrative range from OptimIQ's benchmark model. Not a quote or guarantee."}
+            </p>
           </div>
-          <p className="fine">
-            {isAr
-              ? 'نطاق استرشادي من نموذج المقارنة المرجعية لـ OptimIQ. ليس عرض سعر أو ضماناً.'
-              : "Illustrative range from OptimIQ's benchmark model. Not a quote or guarantee."}
-          </p>
         </div>
       </div>
 
       {showLadder && (
-        <div style={{ marginTop: 32 }}>
-          <div className="lad">
+        <div className="mt-14 pt-10 border-t border-[#B8C8C2]">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {levels.map(([name, desc], i) => (
-              <div
-                key={name}
-                className={`lv${levelIndex === i ? ' on' : ''}`}
-                style={{ height: 92 + i * 36 }}
-              >
-                <b>{name}</b>
-                <span>{desc}</span>
+              <div key={name} className="space-y-2.5">
+                <div
+                  className={`h-[3px] w-full transition-colors duration-300 ${
+                    levelIndex === i ? 'bg-[#061A17]' : levelIndex > i ? 'bg-[#2E8C77]' : 'bg-[#B8C8C2]'
+                  }`}
+                />
+                <div className="mono-label text-[10px] text-[#1E6C5D]">0{i + 1}</div>
+                <div className={`serif-brand text-2xl font-normal ${levelIndex === i ? 'text-[#061A17] font-medium' : 'text-[#47615A]'}`}>
+                  {name}
+                </div>
+                <p className="text-[13px] text-[#47615A]">{desc}</p>
               </div>
             ))}
           </div>
-          <p style={{ marginTop: 12, color: 'var(--soft)', fontSize: 15 }}>
+          <p className="mt-5 mono-label text-[10px] text-[#47615A]">
             {isAr
               ? 'مستويات المسار المهني · النتائج المسلَّمة ترتقي بمستواك'
               : 'Career levels · Delivered results move you up'}
@@ -602,116 +694,145 @@ export function ProtoFirmCalculator({
 
   return (
     <div>
-      <div className="cg">
-        <div className="qs">
-          <div className="q">
-            <div className="bv">
-              <label htmlFor="f-ppl">{isAr ? 'عدد الممارسين في شركتك' : 'Practitioners in your firm'}</label>
-              <output dir="ltr">{practitioners}</output>
+      <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="lg:col-span-7 space-y-8 pt-2">
+          <div className="space-y-3">
+            <div className="flex justify-between items-baseline">
+              <label htmlFor="f-ppl" className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? '01 · عدد الممارسين في شركتك' : '01 · Practitioners in your firm'}
+              </label>
+              <span className="serif-brand text-3xl font-normal text-[#061A17] tabular-nums" dir="ltr">
+                {practitioners}
+              </span>
             </div>
             <input
               id="f-ppl"
-              className="p-range"
               type="range"
               min={2}
               max={200}
               value={practitioners}
               onChange={(e) => setPractitioners(Number(e.target.value))}
+              style={sliderFillStyle(practitioners, 2, 200, isAr)}
             />
-            <div className="ends" dir="ltr">
+            <div className="flex justify-between mono-label text-[10px] text-[#47615A]" dir="ltr">
               <span>2</span>
               <span>200</span>
             </div>
           </div>
 
-          <div className="q">
-            <div className="bv">
-              <label htmlFor="f-lost">{isAr ? 'مشاريع خسرتها أو اعتذرت عنها العام الماضي' : 'Projects lost or turned down last year'}</label>
-              <output dir="ltr">{lost}</output>
+          <div className="space-y-3 pt-2">
+            <div className="flex justify-between items-baseline">
+              <label htmlFor="f-lost" className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? '02 · مشاريع خسرتها أو اعتذرت عنها العام الماضي' : '02 · Projects lost or turned down last year'}
+              </label>
+              <span className="serif-brand text-3xl font-normal text-[#061A17] tabular-nums" dir="ltr">
+                {lost}
+              </span>
             </div>
             <input
               id="f-lost"
-              className="p-range"
               type="range"
               min={0}
               max={40}
               value={lost}
               onChange={(e) => setLost(Number(e.target.value))}
+              style={sliderFillStyle(lost, 0, 40, isAr)}
             />
-            <div className="ends" dir="ltr">
+            <div className="flex justify-between mono-label text-[10px] text-[#47615A]" dir="ltr">
               <span>0</span>
               <span>40</span>
             </div>
           </div>
 
-          <fieldset className="q">
-            <legend>{isAr ? 'لماذا فاتتك تلك المشاريع؟' : 'Why they slipped away'}</legend>
-            <div className="seg">
-              {(['Lost to a big brand', 'Team was full', 'A mix of both'] as const).map((opt) => (
-                <React.Fragment key={opt}>
-                  <input
-                    id={`f-why-${opt}`}
-                    type="radio"
-                    name="f-why"
-                    checked={why === opt}
-                    onChange={() => setWhy(opt)}
-                  />
-                  <label htmlFor={`f-why-${opt}`}>{opt}</label>
-                </React.Fragment>
-              ))}
-            </div>
-          </fieldset>
-
-          <div className="q">
-            <div className="bv">
-              <label htmlFor="f-val">{isAr ? 'متوسط قيمة المشروع' : 'Typical project value'}</label>
-              <output dir="ltr">{typicalLabel}</output>
+          <div className="space-y-3 pt-2">
+            <div className="flex justify-between items-baseline">
+              <label htmlFor="f-val" className="mono-label text-[10px] text-[#1E6C5D]">
+                {isAr ? '03 · متوسط قيمة المشروع' : '03 · Typical project value'}
+              </label>
+              <span className="serif-brand text-3xl font-normal text-[#061A17] tabular-nums" dir="ltr">
+                {typicalLabel}
+              </span>
             </div>
             <input
               id="f-val"
-              className="p-range"
               type="range"
               min={0}
               max={100}
               value={valueSlider}
               onChange={(e) => setValueSlider(Number(e.target.value))}
+              style={sliderFillStyle(valueSlider, 0, 100, isAr)}
             />
-            <div className="ends" dir="ltr">
+            <div className="flex justify-between mono-label text-[10px] text-[#47615A]" dir="ltr">
               <span>$25K</span>
               <span>$2.5M</span>
             </div>
           </div>
+
+          <fieldset className="space-y-3 pt-2 border-0 p-0 m-0">
+            <legend className="mono-label text-[10px] text-[#1E6C5D] mb-2">
+              {isAr ? '04 · لماذا فاتتك تلك المشاريع؟' : '04 · Why they slipped away'}
+            </legend>
+            <UnderlineControl
+              layoutId="proto-firm-why"
+              value={why}
+              options={['Lost to a big brand', 'Team was full', 'A mix of both'] as const}
+              onChange={setWhy}
+            />
+          </fieldset>
         </div>
 
-        <div className="res" aria-live="polite">
-          <p className="ctx">
-            {isAr
-              ? `فات شركتك العام الماضي نحو ${missedLabel} من الأعمال.`
-              : `Last year your firm missed about ${missedLabel} of work.`}
-          </p>
-          <p className="big" dir="ltr" style={{ opacity: loading ? 0.65 : 1 }}>
-            {range}
-          </p>
-          <p>
-            {isAr
-              ? `سنوياً يمكن استعادتها · ${extraProjects} مشاريع إضافية · $0 تكلفة رواتب إضافية`
-              : `a year you could win back · ${extraProjects} extra projects · $0 extra salary cost`}
-          </p>
-          <div className="btns">
-            <Link className="btn mint" href={ctaHref}>
+        <div className="lg:col-span-5 surface-dark p-8 sm:p-11 flex flex-col justify-between space-y-8" aria-live="polite">
+          <div className="space-y-6">
+            <div className="pb-4 border-b border-[#7BD5C2]/20">
+              <span className="mono-label text-[10px] text-[#7BD5C2]">
+                {isAr
+                  ? `فات شركتك العام الماضي نحو ${missedLabel} من الأعمال.`
+                  : `Last year your firm missed about ${missedLabel} of work.`}
+              </span>
+            </div>
+
+            <div style={{ opacity: loading ? 0.6 : 1 }} className="space-y-3">
+              <div dir="ltr">
+                <AnimatedValue
+                  value={range}
+                  className="serif-brand text-4xl sm:text-[3.3rem] leading-[1.02] font-normal text-[#F5F7F5]"
+                />
+              </div>
+              <p className="text-[14.5px] text-[#C6DCD5]">
+                {isAr ? 'سنوياً يمكن استعادتها · $0 تكلفة رواتب إضافية' : 'a year you could win back · $0 extra salary cost'}
+              </p>
+            </div>
+
+            <div className="border-t border-[#7BD5C2]/15 pt-4 flex justify-between text-[13px]">
+              <span className="text-[#B8D0C8]">{isAr ? 'مشاريع إضافية' : 'Extra projects'}</span>
+              <span className="font-semibold text-[#7BD5C2] tabular-nums" dir="ltr">
+                {extraProjects}
+              </span>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <Link
+              href={ctaHref}
+              className="btn-mint rounded-[2px] w-full py-3.5 text-[13px] text-center block min-h-[48px]"
+            >
               {isAr ? 'سجّل شركتك' : 'Register Your Firm'}
             </Link>
             {!showConceptGate && (
-              <button type="button" className="btn line" onClick={() => openGuide('firm')}>
+              <button
+                type="button"
+                onClick={() => openGuide('firm')}
+                className="btn-outline-mint rounded-[2px] w-full py-3 text-[12.5px] min-h-[44px]"
+              >
                 {isAr ? 'احصل على المذكرة المفاهيمية' : 'Get the Concept Note'}
               </button>
             )}
+            <p className="text-[11px] text-[#8FB0A6] text-center">
+              {isAr
+                ? 'نطاق استرشادي من نموذج المقارنة المرجعية لـ OptimIQ. ليس عرض سعر أو ضماناً.'
+                : "Illustrative range from OptimIQ's benchmark model. Not a quote or guarantee."}
+            </p>
           </div>
-          <p className="fine">
-            {isAr
-              ? 'نطاق استرشادي من نموذج المقارنة المرجعية لـ OptimIQ. ليس عرض سعر أو ضماناً.'
-              : "Illustrative range from OptimIQ's benchmark model. Not a quote or guarantee."}
-          </p>
         </div>
       </div>
       {showConceptGate && <ConceptNoteGate kind="Firms" />}

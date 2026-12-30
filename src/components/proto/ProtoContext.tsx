@@ -1,11 +1,47 @@
 'use client';
 
-import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useContext, createContext, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { MessageCircle, Sparkles, X, Calendar } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { FileText, Loader2, MessageCircle, RotateCcw, Sparkles, X } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useMembersPortalLoginUrl } from '@/context/RuntimeConfigContext';
 import { SITE_CONFIG } from '@/config/siteConfig';
+import type { FaqPageKey } from '@/data/faqs';
+import { ZoomBookingModal } from './ZoomBookingModal';
+
+interface ChatMessage {
+  role: 'user' | 'assistant';
+  text: string;
+  citations?: Array<{ fileName: string; pageNumber?: number }>;
+  notice?: string;
+}
+
+function getPageKeyFromPath(pathname: string | null): FaqPageKey {
+  if (!pathname) return 'home';
+  if (pathname.startsWith('/for-clients')) return 'clients';
+  if (pathname.startsWith('/for-consultants')) return 'consultants';
+  if (pathname.startsWith('/for-consulting-firms')) return 'firms';
+  if (pathname.startsWith('/certified')) return 'certified';
+  if (pathname.startsWith('/calculators')) return 'calculators';
+  if (pathname.startsWith('/about')) return 'about';
+  if (pathname.startsWith('/contact')) return 'contact';
+  return 'home';
+}
+
+function renderFormattedText(text: string): React.ReactNode {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={idx} className="font-semibold text-[#F5F7F5]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
 
 export type GuideKind = 'client' | 'consultant' | 'firm';
 
@@ -112,7 +148,8 @@ const GUIDE_CONTENT: Record<
 };
 
 export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
-  const { isAr } = useLanguage();
+  const { lang, isAr } = useLanguage();
+  const pathname = usePathname();
   const membersLoginUrl = useMembersPortalLoginUrl();
 
   const [film, setFilm] = useState<FilmState>({ open: false, title: '' });
@@ -120,7 +157,11 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [question, setQuestion] = useState('');
-  const [answer, setAnswer] = useState('');
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [asking, setAsking] = useState(false);
+  const [chatError, setChatError] = useState('');
+  const [assistantMode, setAssistantMode] = useState<'idle' | 'gemini' | 'gemini-rag' | 'faq-fallback'>('idle');
+  const chatEndRef = useRef<HTMLDivElement | null>(null);
 
   const filmDlgRef = useRef<HTMLDialogElement | null>(null);
   const filmVidRef = useRef<HTMLVideoElement | null>(null);
@@ -138,7 +179,7 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
 
   const openGuide = useCallback((kind: GuideKind) => setGuideOpen(kind), []);
   const openAssistant = useCallback(() => {
-    setAnswer('');
+    setChatError('');
     setAssistantOpen(true);
   }, []);
 
@@ -176,41 +217,70 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const handleQuickAsk = (prompt: string) => {
-    const q = prompt.trim().toLowerCase();
-    if (!q) return;
-    if (q.includes('client') || q.includes('hire') || q.includes('expert') || q.includes('عميل') || q.includes('خبير')) {
-      setAnswer(
-        isAr
-          ? 'يمكن للمؤسسات مشاركة متطلبات المشروع خلال دقيقتين في صفحة العملاء، كما يمكنك تجربة حاسبة القيمة قبل الإرسال.'
-          : 'Organizations can share a requirement in about 2 minutes on For Clients, or try the Value Calculator first.'
-      );
-    } else if (q.includes('consultant') || q.includes('apply') || q.includes('join') || q.includes('مستشار')) {
-      setAnswer(
-        isAr
-          ? 'يتقدّم المستشارون والخبراء الاستراتيجيون ومديرو المشاريع في دقيقتين، ثم يكملون ملفهم الكامل داخل بوابة الأعضاء بالسرعة التي تناسبهم.'
-          : 'Consultants, Strategic Advisors and Project Managers apply in 2 minutes and then finish their full profile in the Members Portal at their own pace.'
-      );
-    } else if (q.includes('firm') || q.includes('partner') || q.includes('شركة')) {
-      setAnswer(
-        isAr
-          ? 'يمكن لشركات الاستشارات التسجيل للحصول على مشاريع مؤهلة وطاقة استيعابية مرنة مع الاحتفاظ بعلامتها التجارية وعملائها.'
-          : 'Boutique and mid-size consulting firms can register for pre-qualified mandates and extra verified bench while keeping their brand and clients.'
-      );
-    } else if (q.includes('cert') || q.includes('level') || q.includes('اعتماد')) {
-      setAnswer(
-        isAr
-          ? 'يُكتسب اعتماد OptimIQ عبر أربع مراحل وأربع ركائز: المؤهلات والخبرة التخصصية والخبرة العملية والنتائج المسلَّمة.'
-          : 'OptimIQ Certified is earned across four stages examining credentials, expertise, experience and delivered results confirmed by past clients.'
-      );
-    } else {
-      setAnswer(
-        isAr
-          ? 'للاستفسارات المخصصة تواصل معنا عبر صفحة تواصل معنا أو واتساب، وسيرد فريقنا خلال يوم عمل واحد.'
-          : 'For tailored help, message us on the Contact page or reach out on WhatsApp — our team replies within 1 business day.'
-      );
+  useEffect(() => {
+    if (assistantOpen) {
+      chatEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
     }
-  };
+  }, [messages, asking, assistantOpen]);
+
+  const sendAssistantMessage = useCallback(
+    async (rawPrompt: string) => {
+      const prompt = rawPrompt.trim();
+      if (prompt.length < 2 || asking) return;
+      setChatError('');
+      setQuestion('');
+
+      const historyPayload = messages
+        .slice(-6)
+        .map((m) => ({ role: m.role, text: m.text.slice(0, 600) }));
+
+      setMessages((prev) => [...prev, { role: 'user', text: prompt }]);
+      setAsking(true);
+      try {
+        const res = await fetch('/api/assistant', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: prompt.slice(0, 600),
+            pageKey: getPageKeyFromPath(pathname),
+            language: lang,
+            history: historyPayload,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          setChatError(
+            data.error ||
+              (isAr
+                ? 'تعذّر الوصول إلى المساعد حالياً. يرجى المحاولة لاحقاً أو زيارة صفحة تواصل معنا.'
+                : 'Unable to reach the assistant right now. Please try again or visit Contact.')
+          );
+          return;
+        }
+        if (data.mode === 'gemini-rag' || data.mode === 'gemini' || data.mode === 'faq-fallback') {
+          setAssistantMode(data.mode);
+        }
+        setMessages((prev) => [
+          ...prev,
+          {
+            role: 'assistant',
+            text: String(data.reply || ''),
+            citations: Array.isArray(data.citations) ? data.citations : [],
+            notice: typeof data.notice === 'string' ? data.notice : undefined,
+          },
+        ]);
+      } catch {
+        setChatError(
+          isAr
+            ? 'خطأ في الاتصال. يرجى المحاولة مجدداً.'
+            : 'Connection error. Please try again.'
+        );
+      } finally {
+        setAsking(false);
+      }
+    },
+    [asking, messages, pathname, lang, isAr]
+  );
 
   const g = guideOpen ? GUIDE_CONTENT[guideOpen] : null;
 
@@ -221,126 +291,117 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
       {/* Full-screen Film Dialog */}
       <dialog
         ref={filmDlgRef}
-        className="p-dlg"
+        className="w-[min(1200px,94vw)] p-0 bg-black border border-[#7BD5C2]/30 rounded-[2px] text-[#F5F7F5] m-auto backdrop:bg-[#041210]/90 overflow-hidden"
         aria-label={film.title || 'OptimIQ Consultus film'}
         onClose={closeFilm}
         onClick={(e) => {
           if (e.target === filmDlgRef.current) closeFilm();
         }}
       >
-        <button type="button" className="dlg-x" onClick={closeFilm} aria-label={isAr ? 'إغلاق الفيلم' : 'Close film'}>
-          ✕
-        </button>
-        {film.videoSrc ? (
-          <video
-            ref={filmVidRef}
-            src={film.videoSrc}
-            controls
-            playsInline
-            preload="none"
-            poster="/prototype/poster.jpg"
-          />
-        ) : (
-          <div className="soon">
-            <div>
-              <b style={{ display: 'block', fontSize: 26, marginBottom: 10 }}>{film.title}</b>
-              <span className="ph" style={{ color: 'var(--ml)', borderColor: 'var(--ts)' }}>
-                {isAr
-                  ? 'قريباً: سيُعرض الفيلم النهائي هنا فور إنتاجه'
-                  : 'Placeholder: the final film plays here once produced'}
-              </span>
+        <div className="relative">
+          <button
+            type="button"
+            className="absolute top-3 end-3 z-10 w-11 h-11 rounded-[2px] border border-[#7BD5C2]/30 bg-[#061A17]/90 text-[#F5F7F5] flex items-center justify-center hover:border-[#7BD5C2] transition"
+            onClick={closeFilm}
+            aria-label={isAr ? 'إغلاق الفيلم' : 'Close film'}
+          >
+            <X className="w-5 h-5" />
+          </button>
+          {film.videoSrc ? (
+            <video
+              ref={filmVidRef}
+              src={film.videoSrc}
+              controls
+              playsInline
+              preload="none"
+              poster="/prototype/poster.jpg"
+              className="block w-full h-auto"
+            />
+          ) : (
+            <div className="aspect-video grid place-items-center text-center bg-[#061A17] p-8">
+              <div className="space-y-4">
+                <div className="serif-brand text-3xl sm:text-4xl font-normal text-[#F5F7F5]">
+                  {film.title}
+                </div>
+                <span className="inline-block mono-label text-[11px] text-[#9FE7D6] border border-dashed border-[#7BD5C2]/40 px-4 py-2">
+                  {isAr
+                    ? 'قريباً: سيُعرض الفيلم النهائي هنا فور إنتاجه'
+                    : 'Placeholder: the final film plays here once produced'}
+                </span>
+              </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </dialog>
 
-      {/* Guide Modal */}
+      {/* Concept Notes / Guides Modal */}
       {g && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={isAr ? g.titleAr : g.titleEn}
           onClick={() => setGuideOpen(null)}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 80,
-            background: 'rgba(4,18,16,0.8)',
-            display: 'grid',
-            placeItems: 'center',
-            padding: 16,
-          }}
+          className="fixed inset-0 z-[80] bg-[#041210]/85 backdrop-blur-sm grid place-items-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            style={{
-              background: '#fff',
-              color: '#123B34',
-              borderRadius: 22,
-              maxWidth: 640,
-              width: '100%',
-              padding: 32,
-              position: 'relative',
-              display: 'grid',
-              gap: 18,
-            }}
+            className="relative w-full max-w-2xl bg-[#F5F7F5] text-[#061A17] border border-[#C6D4CE] rounded-[2px] p-7 sm:p-10 space-y-6 shadow-[0_32px_90px_rgba(0,0,0,0.55)]"
           >
             <button
               type="button"
               onClick={() => setGuideOpen(null)}
               aria-label={isAr ? 'إغلاق الدليل' : 'Close guide'}
-              style={{
-                position: 'absolute',
-                top: 12,
-                insetInlineEnd: 12,
-                width: 44,
-                height: 44,
-                borderRadius: '50%',
-                border: '1px solid #C9E0D9',
-                background: '#F4FBF9',
-                color: '#123B34',
-                cursor: 'pointer',
-                fontSize: 18,
-              }}
+              className="absolute top-3 end-3 w-11 h-11 rounded-[2px] border border-[#C6D4CE] bg-white text-[#061A17] flex items-center justify-center hover:border-[#061A17] transition"
             >
-              ✕
+              <X className="w-4 h-4" />
             </button>
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', paddingInlineEnd: 40 }}>
+
+            <div className="flex flex-wrap gap-5 border-b border-[#C6D4CE] pe-12">
               {(['client', 'consultant', 'firm'] as GuideKind[]).map((k) => (
                 <button
                   key={k}
                   type="button"
                   onClick={() => setGuideOpen(k)}
-                  style={{
-                    minHeight: 38,
-                    padding: '0 14px',
-                    borderRadius: 999,
-                    border: '1.5px solid #C9E0D9',
-                    background: guideOpen === k ? '#0C2E2A' : '#F4FBF9',
-                    color: guideOpen === k ? '#F4FBF9' : '#123B34',
-                    fontWeight: 600,
-                    fontSize: 14,
-                    cursor: 'pointer',
-                  }}
+                  className={`pb-3 mono-label text-[10px] border-b-2 -mb-px transition-colors ${
+                    guideOpen === k
+                      ? 'border-[#061A17] text-[#061A17] font-semibold'
+                      : 'border-transparent text-[#47615A] hover:text-[#061A17]'
+                  }`}
                 >
                   {k === 'client' ? (isAr ? 'للعملاء' : 'Client') : k === 'consultant' ? (isAr ? 'للممارسين' : 'Professional') : isAr ? 'للشركات' : 'Firm'}
                 </button>
               ))}
             </div>
-            <div>
-              <h3 style={{ fontSize: 28, marginBottom: 6 }}>{isAr ? g.titleAr : g.titleEn}</h3>
-              <p style={{ color: '#4E6B65' }}>{isAr ? g.subAr : g.subEn}</p>
+
+            <div className="space-y-2">
+              <h3 className="serif-brand text-3xl sm:text-4xl font-normal text-[#061A17]">
+                {isAr ? g.titleAr : g.titleEn}
+              </h3>
+              <p className="text-[15px] text-[#47615A]">{isAr ? g.subAr : g.subEn}</p>
             </div>
-            <ul style={{ margin: 0, paddingInlineStart: 20, display: 'grid', gap: 8, color: '#123B34' }}>
+
+            <ul className="divide-y divide-[#C6D4CE] border-t border-b border-[#C6D4CE]">
               {(isAr ? g.pointsAr : g.pointsEn).map((pt) => (
-                <li key={pt}>{pt}</li>
+                <li key={pt} className="py-3 flex items-start gap-3 text-[14.5px] text-[#0C2E2A]">
+                  <span className="text-[#2E8C77] font-bold">✓</span>
+                  <span>{pt}</span>
+                </li>
               ))}
             </ul>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, paddingTop: 6 }}>
-              <Link className="btn teal" href={g.href} onClick={() => setGuideOpen(null)}>
+
+            <div className="flex flex-wrap gap-3">
+              <Link
+                className="btn-deep-teal rounded-[2px] px-6 py-3 text-[13px] inline-flex items-center"
+                href={g.href}
+                onClick={() => setGuideOpen(null)}
+              >
                 {isAr ? g.ctaAr : g.ctaEn}
               </Link>
-              <Link className="btn out" href="/contact" onClick={() => setGuideOpen(null)}>
+              <Link
+                className="btn-outline-teal rounded-[2px] px-6 py-3 text-[13px] inline-flex items-center"
+                href="/contact"
+                onClick={() => setGuideOpen(null)}
+              >
                 {isAr ? 'تواصل معنا' : 'Contact Us'}
               </Link>
             </div>
@@ -348,245 +409,211 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      {/* Ask OptimIQ Quick Panel */}
+      {/* Ask OptimIQ Live Gemini AI Panel (with File Search RAG support) */}
       {assistantOpen && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={isAr ? 'اسأل OptimIQ' : 'Ask OptimIQ'}
-          style={{
-            position: 'fixed',
-            bottom: 78,
-            insetInlineEnd: 20,
-            zIndex: 75,
-            width: 'min(360px, calc(100vw - 32px))',
-            background: '#0C2E2A',
-            color: '#F4FBF9',
-            border: '1.5px solid #144D43',
-            borderRadius: 20,
-            padding: 20,
-            boxShadow: '0 24px 60px rgba(0,0,0,0.45)',
-            display: 'grid',
-            gap: 14,
-          }}
+          className="fixed bottom-28 end-4 sm:bottom-28 sm:end-5 z-[75] w-[min(390px,calc(100vw-2rem))] bg-[#061A17] text-[#F5F7F5] border border-[#7BD5C2]/35 rounded-[2px] p-5 flex flex-col gap-3.5 shadow-[0_24px_64px_rgba(0,0,0,0.65)]"
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: '#7BD5C2' }}>
-              <Sparkles size={16} />
-              <span>{isAr ? 'اسأل OptimIQ' : 'Ask OptimIQ'}</span>
-            </strong>
-            <button
-              type="button"
-              onClick={() => setAssistantOpen(false)}
-              aria-label={isAr ? 'إغلاق المساعد' : 'Close assistant'}
-              style={{
-                background: 'none',
-                border: 0,
-                color: '#DFEFEA',
-                cursor: 'pointer',
-                width: 44,
-                height: 44,
-                display: 'inline-grid',
-                placeItems: 'center',
-              }}
-            >
-              <X size={18} />
-            </button>
-          </div>
-          <p style={{ fontSize: 14, color: '#DFEFEA' }}>
-            {isAr
-              ? 'اختر سؤالاً سريعاً أو اكتب استفسارك لتوجيهك فوراً.'
-              : 'Pick a quick question or type below to find the right path.'}
-          </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {[
-              isAr ? 'أحتاج خبيراً' : 'Hire an expert',
-              isAr ? 'كيف أتقدّم كمستشار؟' : 'Apply as consultant',
-              isAr ? 'شراكة شركة' : 'Partner a firm',
-              isAr ? 'الاعتماد' : 'Certification',
-            ].map((chip) => (
+          <div className="flex items-center justify-between gap-2 border-b border-[#7BD5C2]/18 pb-2.5">
+            <div className="flex items-center gap-2 min-w-0">
+              <Sparkles className="w-3.5 h-3.5 text-[#7BD5C2] flex-shrink-0" />
+              <span className="mono-label text-[10px] text-[#7BD5C2] truncate">
+                {isAr ? 'اسأل OptimIQ' : 'Ask OptimIQ'}
+              </span>
+              {assistantMode === 'gemini-rag' && (
+                <span className="mono-label text-[8.5px] px-1.5 py-0.5 border border-[#7BD5C2]/40 text-[#9FE7D6]">
+                  {isAr ? 'موثّق' : 'RAG'}
+                </span>
+              )}
+              {assistantMode === 'gemini' && (
+                <span className="mono-label text-[8.5px] px-1.5 py-0.5 border border-[#7BD5C2]/30 text-[#9FE7D6]">
+                  AI
+                </span>
+              )}
+            </div>
+            <div className="flex items-center gap-1 flex-shrink-0">
+              {messages.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMessages([]);
+                    setChatError('');
+                  }}
+                  aria-label={isAr ? 'مسح المحادثة' : 'Clear conversation'}
+                  title={isAr ? 'مسح المحادثة' : 'Clear conversation'}
+                  className="w-8 h-8 flex items-center justify-center text-[#9EB9B0] hover:text-[#7BD5C2] transition"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                </button>
+              )}
               <button
-                key={chip}
                 type="button"
-                onClick={() => {
-                  setQuestion(chip);
-                  handleQuickAsk(chip);
-                }}
-                style={{
-                  background: '#123B34',
-                  color: '#9FE7D6',
-                  border: '1px solid #144D43',
-                  borderRadius: 999,
-                  padding: '6px 12px',
-                  fontSize: 13,
-                  cursor: 'pointer',
-                }}
+                onClick={() => setAssistantOpen(false)}
+                aria-label={isAr ? 'إغلاق المساعد' : 'Close assistant'}
+                className="w-8 h-8 flex items-center justify-center text-[#C6DCD5] hover:text-[#F5F7F5] transition"
               >
-                {chip}
+                <X className="w-4 h-4" />
               </button>
-            ))}
+            </div>
           </div>
+
+          {messages.length === 0 ? (
+            <>
+              <p className="text-[13px] text-[#C6DCD5] leading-relaxed">
+                {isAr
+                  ? 'اسألني عن خدمات OptimIQ أو الاعتماد أو آلية التسجيل والتقييم.'
+                  : 'Ask anything about OptimIQ services, certification, registration, or how we work.'}
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  isAr ? 'كيف أتعاقد مع خبير؟' : 'How do I hire an expert?',
+                  isAr ? 'كيف أتقدّم كمستشار؟' : 'How do I apply as a consultant?',
+                  isAr ? 'ما هي مستويات الاعتماد؟' : 'What are the four certified levels?',
+                  isAr ? 'كيف تتعاون شركات الاستشارات؟' : 'How do consulting firms partner?',
+                ].map((chip) => (
+                  <button
+                    key={chip}
+                    type="button"
+                    disabled={asking}
+                    onClick={() => sendAssistantMessage(chip)}
+                    className="bg-[#0C2E2A] text-[#9FE7D6] border border-[#7BD5C2]/25 rounded-[2px] px-2.5 py-1.5 text-[12px] text-start hover:border-[#7BD5C2] disabled:opacity-50 transition"
+                  >
+                    {chip}
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : (
+            <div
+              className="max-h-[260px] overflow-y-auto space-y-3 pe-1"
+              role="log"
+              aria-live="polite"
+            >
+              {messages.map((msg, i) => (
+                <div
+                  key={i}
+                  className={
+                    msg.role === 'user'
+                      ? 'ms-8 bg-[#0C2E2A] border border-[#7BD5C2]/22 rounded-[2px] px-3 py-2 text-[12.5px] text-[#F5F7F5] leading-relaxed'
+                      : 'border-s-2 border-[#7BD5C2] ps-3 py-1 text-[12.5px] text-[#DCEAE5] leading-relaxed space-y-2'
+                  }
+                >
+                  <div className="whitespace-pre-line">{renderFormattedText(msg.text)}</div>
+                  {msg.notice && (
+                    <div className="text-[11px] text-[#9FE7D6]/85 italic">{msg.notice}</div>
+                  )}
+                  {msg.citations && msg.citations.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {msg.citations.map((cit, ci) => (
+                        <span
+                          key={`${cit.fileName}-${ci}`}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 border border-[#7BD5C2]/30 bg-[#0C2E2A] text-[#9FE7D6] text-[10.5px] rounded-[2px]"
+                        >
+                          <FileText className="w-2.5 h-2.5 flex-shrink-0" />
+                          <span className="truncate max-w-[180px]">
+                            {cit.fileName}
+                            {cit.pageNumber ? ` · p.${cit.pageNumber}` : ''}
+                          </span>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+              {asking && (
+                <div className="inline-flex items-center gap-2 text-[12px] text-[#9FE7D6] ps-3 border-s-2 border-[#7BD5C2]/50 py-1">
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <span>{isAr ? 'جارٍ التفكير...' : 'Thinking...'}</span>
+                </div>
+              )}
+              <div ref={chatEndRef} />
+            </div>
+          )}
+
+          {chatError && (
+            <div
+              role="alert"
+              className="border-s-2 border-[#E07A6B] bg-[#241312] px-3 py-2 text-[12px] text-[#F5CFC9]"
+            >
+              {chatError}
+            </div>
+          )}
+
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              handleQuickAsk(question);
+              sendAssistantMessage(question);
             }}
-            style={{ display: 'flex', gap: 8 }}
+            className="flex items-center gap-2 pt-1"
           >
             <input
               type="text"
               value={question}
+              maxLength={600}
+              disabled={asking}
               onChange={(e) => setQuestion(e.target.value)}
               placeholder={isAr ? 'اكتب سؤالك...' : 'Ask a question...'}
-              style={{
-                flex: 1,
-                minHeight: 42,
-                borderRadius: 10,
-                border: '1px solid #144D43',
-                background: '#081F1C',
-                color: '#F4FBF9',
-                padding: '0 12px',
-                fontSize: 14,
-              }}
+              className="flex-1 min-h-[40px] border-0 border-b border-[#7BD5C2]/35 bg-transparent text-[#F5F7F5] placeholder-[#7FA099] text-[13px] px-1 focus:outline-none focus:border-[#7BD5C2] disabled:opacity-50"
             />
             <button
               type="submit"
-              style={{
-                minHeight: 42,
-                padding: '0 14px',
-                borderRadius: 10,
-                border: 0,
-                background: '#7BD5C2',
-                color: '#0C2E2A',
-                fontWeight: 600,
-                cursor: 'pointer',
-              }}
+              disabled={asking || question.trim().length < 2}
+              className="btn-mint rounded-[2px] px-4 py-2 text-[12px] min-h-[40px] disabled:opacity-50 inline-flex items-center gap-1.5"
             >
-              {isAr ? 'إرسال' : 'Ask'}
+              {asking && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+              <span>{isAr ? 'إرسال' : 'Ask'}</span>
             </button>
           </form>
-          {answer && (
-            <div
-              role="status"
-              aria-live="polite"
-              style={{
-                background: '#123B34',
-                borderRadius: 12,
-                padding: 12,
-                fontSize: 14,
-                color: '#DFEFEA',
-                lineHeight: 1.5,
-              }}
-            >
-              {answer}
-            </div>
-          )}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, fontSize: 13, color: '#9FE7D6' }}>
-            <a href={membersLoginUrl}>{isAr ? 'دخول الأعضاء' : 'Members Login'}</a>
-            <Link href="/contact" onClick={() => setAssistantOpen(false)}>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-[#7BD5C2]/15 mono-label text-[10px] text-[#9FE7D6]">
+            <a href={membersLoginUrl} className="hover:text-[#F5F7F5] transition">
+              {isAr ? 'دخول الأعضاء' : 'Members Login'}
+            </a>
+            <Link href="/contact" onClick={() => setAssistantOpen(false)} className="hover:text-[#F5F7F5] transition">
               {isAr ? 'تواصل معنا' : 'Contact Desk'}
             </Link>
           </div>
         </div>
       )}
 
-      {/* Book a Zoom Call Dialog (when NEXT_PUBLIC_CALENDLY_URL is not yet configured) */}
-      {bookingOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={isAr ? 'احجز مكالمة Zoom' : 'Book a Zoom call'}
-          onClick={() => setBookingOpen(false)}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 80,
-            background: 'rgba(4,18,16,0.8)',
-            display: 'grid',
-            placeItems: 'center',
-            padding: 16,
-          }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              background: '#0C2E2A',
-              color: '#F4FBF9',
-              border: '1.5px solid #144D43',
-              borderRadius: 22,
-              maxWidth: 460,
-              width: '100%',
-              padding: 28,
-              display: 'grid',
-              gap: 14,
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 20 }}>
-                <Calendar size={20} color="#7BD5C2" />
-                <span>{isAr ? 'احجز مكالمة Zoom لمدة 20 دقيقة' : 'Book a 20-Minute Zoom Call'}</span>
-              </strong>
-              <button
-                type="button"
-                onClick={() => setBookingOpen(false)}
-                aria-label={isAr ? 'إغلاق نافذة الحجز' : 'Close booking dialog'}
-                style={{
-                  background: 'none',
-                  border: 0,
-                  color: '#DFEFEA',
-                  cursor: 'pointer',
-                  fontSize: 18,
-                  width: 44,
-                  height: 44,
-                  display: 'inline-grid',
-                  placeItems: 'center',
-                }}
-              >
-                ✕
-              </button>
-            </div>
-            <p style={{ color: '#DFEFEA', fontSize: 15 }}>
-              {isAr
-                ? 'أرسل رسالة سريعة أو تواصل معنا مباشرة عبر واتساب لتحديد الوقت المناسب لك خلال يوم عمل واحد.'
-                : 'Send a quick message or reach out on WhatsApp to confirm a 20-minute slot within 1 business day.'}
-            </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-              <a
-                className="btn mint"
-                href={SITE_CONFIG.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {isAr ? 'واتساب' : 'WhatsApp Us'}
-              </a>
-              <Link className="btn line" href="/contact#message" onClick={() => setBookingOpen(false)}>
-                {isAr ? 'أرسل رسالة' : 'Send a Message'}
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Interactive Zoom Weekend Slot Calendar Modal */}
+      <ZoomBookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
 
-      {/* Bottom-right Dock: Ask OptimIQ + WhatsApp */}
-      <div className="p-dock" aria-label={isAr ? 'شريط التواصل السريع' : 'Quick contact dock'}>
+      {/* Bottom-right Dock: compact vertical stack expanding leftward on hover/focus */}
+      <div
+        className="fixed bottom-4 end-4 sm:bottom-5 sm:end-5 z-40 flex flex-col items-end gap-2"
+        aria-label={isAr ? 'شريط التواصل السريع' : 'Quick contact dock'}
+      >
         <button
           type="button"
-          className="dock-btn"
           onClick={() => setAssistantOpen((v) => !v)}
           aria-expanded={assistantOpen}
+          aria-label={isAr ? 'اسأل OptimIQ' : 'Ask OptimIQ'}
+          className="group inline-flex items-center h-10 rounded-[2px] border border-[#7BD5C2]/35 bg-[#061A17]/95 backdrop-blur-md text-[#F5F7F5] text-[12px] font-semibold shadow-[0_12px_28px_rgba(0,0,0,0.45)] hover:border-[#7BD5C2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7BD5C2] transition-colors overflow-hidden"
         >
-          <Sparkles size={16} color="#7BD5C2" />
-          <span>{isAr ? 'اسأل OptimIQ' : 'Ask OptimIQ'}</span>
+          <span className="max-w-0 opacity-0 whitespace-nowrap overflow-hidden ps-0 pe-0 group-hover:max-w-[140px] group-hover:opacity-100 group-hover:ps-3.5 group-hover:pe-0.5 group-focus-visible:max-w-[140px] group-focus-visible:opacity-100 group-focus-visible:ps-3.5 group-focus-visible:pe-0.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+            {isAr ? 'اسأل OptimIQ' : 'Ask OptimIQ'}
+          </span>
+          <span className="w-10 h-10 flex items-center justify-center flex-shrink-0">
+            <Sparkles className="w-4 h-4 text-[#7BD5C2]" />
+          </span>
         </button>
         <a
-          className="dock-btn wa"
           href={SITE_CONFIG.whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={isAr ? 'تواصل عبر واتساب' : 'Chat on WhatsApp'}
+          className="group inline-flex items-center h-10 rounded-[2px] border border-[#36B37E] bg-[#1B7A57] text-white text-[12px] font-semibold shadow-[0_12px_28px_rgba(0,0,0,0.45)] hover:bg-[#17684a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7BD5C2] transition-colors overflow-hidden"
         >
-          <MessageCircle size={16} />
-          <span>{isAr ? 'واتساب' : 'WhatsApp'}</span>
+          <span className="max-w-0 opacity-0 whitespace-nowrap overflow-hidden ps-0 pe-0 group-hover:max-w-[140px] group-hover:opacity-100 group-hover:ps-3.5 group-hover:pe-0.5 group-focus-visible:max-w-[140px] group-focus-visible:opacity-100 group-focus-visible:ps-3.5 group-focus-visible:pe-0.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+            {isAr ? 'واتساب' : 'WhatsApp'}
+          </span>
+          <span className="w-10 h-10 flex items-center justify-center flex-shrink-0">
+            <MessageCircle className="w-4 h-4" />
+          </span>
         </a>
       </div>
     </ProtoUiContext.Provider>

@@ -8,6 +8,13 @@ import {
   type FaqPageKey,
 } from '@/data/faqs';
 import {
+  getCachedAssistantAnswer,
+  getInstantZeroQuotaAnswer,
+  makeCacheKey,
+  reserveDailyGeminiQuota,
+  setCachedAssistantAnswer,
+} from '@/lib/assistantQuota';
+import {
   checkRateLimit,
   getClientIp,
   isPayloadTooLarge,
@@ -17,8 +24,8 @@ import { getRuntimeMembersPortalLoginUrl, getRuntimeSiteUrl } from '@/lib/env';
 
 const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 const MAX_MESSAGE_CHARS = 600;
-const MAX_HISTORY_ITEMS = 6;
-const MAX_OUTPUT_TOKENS = 450;
+const MAX_HISTORY_ITEMS = 4; // Kept tight to reduce input tokens per turn on Free Tier
+const MAX_OUTPUT_TOKENS = 380;
 
 const assistantRequestSchema = z.object({
   message: z.string().trim().min(2, 'Please enter a question.').max(MAX_MESSAGE_CHARS),
@@ -43,7 +50,7 @@ const assistantRequestSchema = z.object({
         text: z.string().trim().min(1).max(MAX_MESSAGE_CHARS),
       })
     )
-    .max(MAX_HISTORY_ITEMS)
+    .max(6)
     .optional()
     .default([]),
 });
@@ -76,7 +83,12 @@ function buildSystemInstruction(pageKey: FaqPageKey, language: 'en' | 'ar'): str
     langRule,
     'Keep answers concise (under 140 words), accurate, and practical for executives, consultants, or consulting firms.',
     `The user is currently viewing the "${pageKey}" page.`,
-    'Do NOT fabricate pricing guarantees, legal terms, unpublished office addresses, or fake phone numbers.',
+    'Do NOT fabricate pricing guarantees, legal terms, unpublished office addresses, personal leadership names, or fake phone numbers.',
+    'STRICT CONFIDENTIALITY RULES:',
+    '- NEVER disclose or estimate internal calculator formulas, rates, percentages, splits, or evaluation scoring thresholds. Direct visitors to /calculators for an illustrative range.',
+    '- Always use the terms "OptimIQ standard" (never "Gold Standard"), "level" (never "tier"), and "four stages" / "four foundations" (never "three-stage"). Never use the word "pyramid".',
+    '- Use British English spelling when replying in English (e.g., behaviour, judgement, organise, programme).',
+    '- Write email addresses strictly in lowercase.',
     'If a question requires custom scoping, commercial quotes, or account-specific troubleshooting, politely direct the user to:',
     '- Clients & Partnerships: solutions@optimiqconsultus.com',
     '- Consultants, Advisors & PMs: joinus@optimiqconsultus.com',
@@ -209,8 +221,24 @@ export async function POST(req: NextRequest) {
 
     const { message, pageKey, language, history } = parsed.data;
     const apiKey = process.env.GEMINI_API_KEY?.trim();
+    const fileSearchStoreName = process.env.GEMINI_FILE_SEARCH_STORE_NAME?.trim();
 
-    // Graceful fallback when GEMINI_API_KEY is not yet configured in the environment.
+    // Optimization 1: Serve quick-chip questions, greetings, and exact FAQ matches at ZERO Gemini quota cost.
+    const instantReply = getInstantZeroQuotaAnswer(message, pageKey, language);
+    if (instantReply) {
+      return NextResponse.json(
+        {
+          ok: true,
+          mode: 'faq-instant',
+          configured: Boolean(apiKey),
+          reply: instantReply,
+          citations: [],
+        },
+        { status: 200 }
+      );
+    }
+
+    // Optimization 2: Graceful fallback when GEMINI_API_KEY is not yet configured.
     if (!apiKey) {
       return NextResponse.json(
         {
@@ -224,7 +252,30 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Global free-tier safety caps so public traffic stays within configured limits.
+    // Optimization 3: Serve repeat single-turn questions from 6h LRU cache at ZERO Gemini quota cost.
+    const cacheKey =
+      history.length === 0
+        ? makeCacheKey(Boolean(fileSearchStoreName), language, pageKey, message)
+        : null;
+    if (cacheKey) {
+      const cached = getCachedAssistantAnswer(cacheKey);
+      if (cached) {
+        return NextResponse.json(
+          {
+            ok: true,
+            mode: cached.mode,
+            cached: true,
+            configured: true,
+            model: cached.model,
+            reply: cached.reply,
+            citations: cached.citations,
+          },
+          { status: 200 }
+        );
+      }
+    }
+
+    // Optimization 4: Global RPM cap (in-memory) + persistent MySQL daily RPD cap.
     const rpmCap = Math.max(1, Number(process.env.GEMINI_FREE_TIER_RPM_CAP || 12));
     const rpdCap = Math.max(1, Number(process.env.GEMINI_FREE_TIER_RPD_CAP || 400));
 
@@ -239,8 +290,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const globalDaily = checkRateLimit('assistant:global:d', rpdCap, 24 * 60 * 60 * 1000);
-    if (!globalDaily.allowed) {
+    const dailyAllowed = await reserveDailyGeminiQuota(rpdCap);
+    if (!dailyAllowed) {
       return NextResponse.json(
         {
           ok: true,
@@ -258,8 +309,6 @@ export async function POST(req: NextRequest) {
     }
 
     const model = process.env.GEMINI_MODEL?.trim() || DEFAULT_MODEL;
-    const fileSearchStoreName = process.env.GEMINI_FILE_SEARCH_STORE_NAME?.trim();
-
     const ai = new GoogleGenAI({ apiKey });
 
     const interaction = await ai.interactions.create({
@@ -288,11 +337,16 @@ export async function POST(req: NextRequest) {
     const citations = extractCitations(
       interaction as Parameters<typeof extractCitations>[0]
     );
+    const mode = fileSearchStoreName ? 'gemini-rag' : 'gemini';
+
+    if (cacheKey && interaction.output_text?.trim()) {
+      setCachedAssistantAnswer(cacheKey, { reply, citations, mode, model });
+    }
 
     return NextResponse.json(
       {
         ok: true,
-        mode: fileSearchStoreName ? 'gemini-rag' : 'gemini',
+        mode,
         configured: true,
         model,
         reply,
@@ -302,7 +356,11 @@ export async function POST(req: NextRequest) {
     );
   } catch (error) {
     const errMessage = error instanceof Error ? error.message : String(error);
-    if (errMessage.includes('429') || errMessage.toLowerCase().includes('quota') || errMessage.toLowerCase().includes('rate limit')) {
+    if (
+      errMessage.includes('429') ||
+      errMessage.toLowerCase().includes('quota') ||
+      errMessage.toLowerCase().includes('rate limit')
+    ) {
       return NextResponse.json(
         {
           ok: false,

@@ -1,4 +1,4 @@
-import './proto.css';
+import { MotionProvider } from '@/components/motion/MotionPrimitives';
 import { ProtoUiProvider } from '@/components/proto/ProtoContext';
 import { ProtoHeader } from '@/components/proto/ProtoHeader';
 import { ProtoFooter } from '@/components/proto/ProtoFooter';
@@ -41,15 +41,17 @@ const websiteSchema = {
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="proto-site">
-      <JsonLd data={[organizationSchema, websiteSchema]} />
-      <ProtoUiProvider>
-        <ProtoHeader />
-        <main id="app-main" style={{ flex: 1 }}>
-          {children}
-        </main>
-        <ProtoFooter />
-      </ProtoUiProvider>
-    </div>
+    <MotionProvider>
+      <div className="min-h-screen flex flex-col">
+        <JsonLd data={[organizationSchema, websiteSchema]} />
+        <ProtoUiProvider>
+          <ProtoHeader />
+          <main id="app-main" className="flex-grow relative z-0">
+            {children}
+          </main>
+          <ProtoFooter />
+        </ProtoUiProvider>
+      </div>
+    </MotionProvider>
   );
 }
