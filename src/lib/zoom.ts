@@ -1,3 +1,5 @@
+import { DEFAULT_MEETING_EMAIL } from '@/lib/ics';
+
 export interface ZoomMeetingInput {
   topic: string;
   slotDate: string; // YYYY-MM-DD
@@ -84,7 +86,7 @@ export async function createZoomMeeting(input: ZoomMeetingInput): Promise<ZoomMe
 
   try {
     const token = await getZoomAccessToken();
-    const userId = encodeURIComponent(process.env.ZOOM_USER_ID?.trim() || 'me');
+    const userId = encodeURIComponent(process.env.ZOOM_USER_ID?.trim() || DEFAULT_MEETING_EMAIL);
     const hhmmss = input.startTime.length === 5 ? `${input.startTime}:00` : input.startTime.slice(0, 8);
 
     const res = await fetch(`https://api.zoom.us/v2/users/${userId}/meetings`, {

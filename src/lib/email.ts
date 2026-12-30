@@ -4,7 +4,7 @@ import {
   getRuntimeMembersPortalLoginUrl,
   getSmtpConfig,
 } from '@/lib/env';
-import { buildZoomIcsInvite } from '@/lib/ics';
+import { buildZoomIcsInvite, DEFAULT_MEETING_EMAIL } from '@/lib/ics';
 
 export interface WelcomeEmailPayload {
   email: string;
@@ -188,6 +188,10 @@ export async function sendZoomBookingEmail(
   const safeTopic = payload.topic ? escapeHtml(payload.topic) : '';
   const safeJoinUrl = payload.joinUrl ? escapeHtml(payload.joinUrl) : '';
   const safePassword = payload.password ? escapeHtml(payload.password) : '';
+  const hostNotify = (
+    process.env.ZOOM_HOST_NOTIFY_EMAIL?.trim() || DEFAULT_MEETING_EMAIL
+  ).toLowerCase();
+  const safeHostNotify = escapeHtml(hostNotify);
 
   const meetingTitle = `OptimIQ Consultus — ${providerName} Intro Call (${payload.audience})`;
   const icsBody =
@@ -210,6 +214,7 @@ export async function sendZoomBookingEmail(
         .filter(Boolean)
         .join('\n'),
       location: payload.joinUrl || `${providerName} (link to follow by email)`,
+      organizerEmail: hostNotify,
       attendeeEmail: payload.email,
       attendeeName: payload.fullName,
     });
@@ -240,7 +245,7 @@ export async function sendZoomBookingEmail(
         payload.password ? `رمز المرور: ${payload.password}` : '',
         '',
         'تم إرفاق ملف الدعوة (.ics) لإضافة الموعد مباشرة إلى تقويم Google أو Outlook أو Apple.',
-        'للتعديل أو الإلغاء، راسلنا على solutions@optimiqconsultus.com.',
+        `للتعديل أو الإلغاء، راسلنا على ${hostNotify}.`,
         '',
         'فريق OptimIQ Consultus',
       ]
@@ -257,7 +262,7 @@ export async function sendZoomBookingEmail(
         payload.password ? `Passcode: ${payload.password}` : '',
         '',
         'A calendar invite (.ics) is attached so you can add this call straight to Google Calendar, Outlook, or Apple Calendar.',
-        'To reschedule or cancel, reply to solutions@optimiqconsultus.com.',
+        `To reschedule or cancel, reply to ${hostNotify}.`,
         '',
         'OptimIQ Consultus Team',
       ];
@@ -276,7 +281,7 @@ export async function sendZoomBookingEmail(
             : `<p>سيتم إرسال رابط اجتماع ${safeProvider} إلى بريدك الإلكتروني قبل موعد المكالمة.</p>`
         }
         <p style="font-size:13px;color:#47615A">تم إرفاق ملف دعوة التقويم (<code>.ics</code>) لإضافته مباشرة إلى Google Calendar أو Outlook أو Apple Calendar.</p>
-        <p>للتعديل أو الإلغاء: <a href="mailto:solutions@optimiqconsultus.com">solutions@optimiqconsultus.com</a></p>
+        <p>للتعديل أو الإلغاء: <a href="mailto:${safeHostNotify}">${safeHostNotify}</a></p>
       </div>`
     : `<div style="font-family:Arial,sans-serif;line-height:1.6;color:#0C2E2A">
         <p>Hello ${safeName},</p>
@@ -291,7 +296,7 @@ export async function sendZoomBookingEmail(
             : `<p>Your ${safeProvider} meeting link will be emailed to you ahead of the call.</p>`
         }
         <p style="font-size:13px;color:#47615A">A calendar invite (<code>.ics</code>) is attached for Google Calendar, Outlook, and Apple Calendar.</p>
-        <p>Need to reschedule? Email <a href="mailto:solutions@optimiqconsultus.com">solutions@optimiqconsultus.com</a>.</p>
+        <p>Need to reschedule? Email <a href="mailto:${safeHostNotify}">${safeHostNotify}</a>.</p>
       </div>`;
 
   try {
@@ -306,14 +311,14 @@ export async function sendZoomBookingEmail(
     await transport.sendMail({
       from: config.from,
       to: payload.email,
+      replyTo: hostNotify,
       subject,
       text: textLines.filter(Boolean).join('\n'),
       html,
       attachments: [icsAttachment],
     });
 
-    // Optional host notification email with the same .ics invite attached
-    const hostNotify = process.env.ZOOM_HOST_NOTIFY_EMAIL?.trim();
+    // Host notification email with the same .ics invite attached
     if (hostNotify && hostNotify.includes('@')) {
       const hostText = [
         `New ${providerName} call booked by ${payload.fullName} (${payload.audience})`,

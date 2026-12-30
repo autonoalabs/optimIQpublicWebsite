@@ -6,7 +6,12 @@ import { usePathname } from 'next/navigation';
 import { FileText, Loader2, MessageCircle, RotateCcw, Sparkles, X } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useMembersPortalLoginUrl } from '@/context/RuntimeConfigContext';
-import { SITE_CONFIG } from '@/config/siteConfig';
+import {
+  buildWhatsAppUrl,
+  DEFAULT_WHATSAPP_MESSAGE_AR,
+  DEFAULT_WHATSAPP_MESSAGE_EN,
+  SITE_CONFIG,
+} from '@/config/siteConfig';
 import type { FaqPageKey } from '@/data/faqs';
 import { ZoomBookingModal } from './ZoomBookingModal';
 
@@ -602,7 +607,9 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
           </span>
         </button>
         <a
-          href={SITE_CONFIG.whatsappUrl}
+          href={buildWhatsAppUrl(
+            isAr ? DEFAULT_WHATSAPP_MESSAGE_AR : DEFAULT_WHATSAPP_MESSAGE_EN
+          )}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={isAr ? 'تواصل عبر واتساب' : 'Chat on WhatsApp'}

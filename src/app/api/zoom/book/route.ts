@@ -3,7 +3,11 @@ import type { ResultSetHeader, RowDataPacket } from 'mysql2/promise';
 import { z } from 'zod';
 import { getPool } from '@/lib/db';
 import { sendZoomBookingEmail } from '@/lib/email';
-import { buildGoogleCalendarUrl, buildZoomIcsInvite } from '@/lib/ics';
+import {
+  buildGoogleCalendarUrl,
+  buildZoomIcsInvite,
+  DEFAULT_MEETING_EMAIL,
+} from '@/lib/ics';
 import {
   createMeetingForProvider,
   getProviderLabel,
@@ -286,6 +290,10 @@ export async function POST(req: NextRequest) {
       .filter(Boolean)
       .join('\n');
 
+    const organizerEmail = (
+      process.env.ZOOM_HOST_NOTIFY_EMAIL?.trim() || DEFAULT_MEETING_EMAIL
+    ).toLowerCase();
+
     const icsContent = buildZoomIcsInvite({
       uid: `meeting-booking-${bookingId}@optimiqconsultus.com`,
       title: meetingTitle,
@@ -295,6 +303,7 @@ export async function POST(req: NextRequest) {
       timezone,
       description: calendarDescription,
       location: meeting.joinUrl || `${providerLabel} (link to follow by email)`,
+      organizerEmail,
       attendeeEmail: normalizedEmail,
       attendeeName: data.fullName,
     });

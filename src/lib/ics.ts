@@ -3,6 +3,8 @@
  * plus Google Calendar quick-add URL builder.
  */
 
+export const DEFAULT_MEETING_EMAIL = 'meet@optimiqconsultus.com';
+
 export interface CalendarInviteInput {
   uid: string;
   title: string;
@@ -74,7 +76,7 @@ export function zonedDateTimeToUtc(dateIso: string, timeHm: string, timezone: st
 export function buildZoomIcsInvite(input: CalendarInviteInput): string {
   const startUtc = zonedDateTimeToUtc(input.slotDate, input.startTime, input.timezone);
   const endUtc = zonedDateTimeToUtc(input.slotDate, input.endTime, input.timezone);
-  const organizerEmail = (input.organizerEmail || 'solutions@optimiqconsultus.com').toLowerCase();
+  const organizerEmail = (input.organizerEmail || DEFAULT_MEETING_EMAIL).toLowerCase();
   const organizerName = escapeIcsText(input.organizerName || 'OptimIQ Consultus');
   const location = input.location?.trim() || 'Zoom (meeting link to follow by email)';
 
