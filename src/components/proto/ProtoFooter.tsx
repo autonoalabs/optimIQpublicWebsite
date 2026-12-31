@@ -156,7 +156,7 @@ export function ProtoFooter() {
           Optim<span className="italic">IQ</span> Consultus
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-4 sm:pe-16 border-t border-[#7BD5C2]/15 text-[11px] text-[#8FB0A6]">
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-4 pe-12 sm:pe-16 border-t border-[#7BD5C2]/15 text-[11px] text-[#8FB0A6]">
           <div className="tabular-nums">
             © {new Date().getFullYear()} OptimIQ Consultus.{' '}
             {isAr ? 'جميع الحقوق محفوظة.' : 'All rights reserved.'}

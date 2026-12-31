@@ -264,7 +264,7 @@ export function ProtoClientCalculator({
       <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         <div className="lg:col-span-7 space-y-10 pt-2">
           <div className="space-y-4">
-            <div className="flex flex-wrap justify-between items-baseline gap-2">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 sm:gap-2">
               <label htmlFor="c-budget" className="mono-label text-[10px] text-[#1E6C5D]">
                 {isAr ? '01 · الميزانية المخططة للمشروع' : '01 · Planned consulting budget'}
               </label>

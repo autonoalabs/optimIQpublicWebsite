@@ -137,6 +137,14 @@ export function ProtoThankYou({ kind }: { kind: ThankYouKind }) {
           )}
         </div>
 
+        {c.showPortalLogin && (
+          <p className="text-[13.5px] text-[#1E6C5D] font-medium">
+            {isAr
+              ? 'تحقق من بريدك الإلكتروني للحصول على كلمة المرور المؤقتة لتسجيل الدخول إلى بوابة الأعضاء.'
+              : 'Check your email for your temporary Members Portal password to sign in.'}
+          </p>
+        )}
+
         {/* 28 Dec 2026 spec: Every thank-you page offers Book a Zoom call · WhatsApp us · Ask OptimIQ AI */}
         <div className="pt-6 border-t border-[#C6D4CE] flex flex-wrap gap-3">
           <button

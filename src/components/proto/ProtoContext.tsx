@@ -589,7 +589,7 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
 
       {/* Bottom-right Dock: compact vertical stack expanding leftward on hover/focus */}
       <div
-        className="fixed bottom-4 end-4 sm:bottom-5 sm:end-5 z-40 flex flex-col items-end gap-2"
+        className="fixed bottom-3 end-3 sm:bottom-5 sm:end-5 z-40 flex flex-col items-end gap-1.5 sm:gap-2"
         aria-label={isAr ? 'شريط التواصل السريع' : 'Quick contact dock'}
       >
         <button
@@ -597,12 +597,12 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
           onClick={() => setAssistantOpen((v) => !v)}
           aria-expanded={assistantOpen}
           aria-label={isAr ? 'اسأل OptimIQ' : 'Ask OptimIQ'}
-          className="group inline-flex items-center h-10 rounded-[2px] border border-[#7BD5C2]/35 bg-[#061A17]/95 backdrop-blur-md text-[#F5F7F5] text-[12px] font-semibold shadow-[0_12px_28px_rgba(0,0,0,0.45)] hover:border-[#7BD5C2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7BD5C2] transition-colors overflow-hidden"
+          className="group inline-flex items-center h-9 sm:h-10 rounded-[2px] border border-[#7BD5C2]/35 bg-[#061A17]/95 backdrop-blur-md text-[#F5F7F5] text-[12px] font-semibold shadow-[0_12px_28px_rgba(0,0,0,0.45)] hover:border-[#7BD5C2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7BD5C2] transition-colors overflow-hidden"
         >
           <span className="max-w-0 opacity-0 whitespace-nowrap overflow-hidden ps-0 pe-0 group-hover:max-w-[140px] group-hover:opacity-100 group-hover:ps-3.5 group-hover:pe-0.5 group-focus-visible:max-w-[140px] group-focus-visible:opacity-100 group-focus-visible:ps-3.5 group-focus-visible:pe-0.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
             {isAr ? 'اسأل OptimIQ' : 'Ask OptimIQ'}
           </span>
-          <span className="w-10 h-10 flex items-center justify-center flex-shrink-0">
+          <span className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center flex-shrink-0">
             <Sparkles className="w-4 h-4 text-[#7BD5C2]" />
           </span>
         </button>
@@ -613,12 +613,12 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={isAr ? 'تواصل عبر واتساب' : 'Chat on WhatsApp'}
-          className="group inline-flex items-center h-10 rounded-[2px] border border-[#36B37E] bg-[#1B7A57] text-white text-[12px] font-semibold shadow-[0_12px_28px_rgba(0,0,0,0.45)] hover:bg-[#17684a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7BD5C2] transition-colors overflow-hidden"
+          className="group inline-flex items-center h-9 sm:h-10 rounded-[2px] border border-[#36B37E] bg-[#1B7A57] text-white text-[12px] font-semibold shadow-[0_12px_28px_rgba(0,0,0,0.45)] hover:bg-[#17684a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7BD5C2] transition-colors overflow-hidden"
         >
           <span className="max-w-0 opacity-0 whitespace-nowrap overflow-hidden ps-0 pe-0 group-hover:max-w-[140px] group-hover:opacity-100 group-hover:ps-3.5 group-hover:pe-0.5 group-focus-visible:max-w-[140px] group-focus-visible:opacity-100 group-focus-visible:ps-3.5 group-focus-visible:pe-0.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
             {isAr ? 'واتساب' : 'WhatsApp'}
           </span>
-          <span className="w-10 h-10 flex items-center justify-center flex-shrink-0">
+          <span className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center flex-shrink-0">
             <MessageCircle className="w-4 h-4" />
           </span>
         </a>

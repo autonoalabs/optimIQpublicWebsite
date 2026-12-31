@@ -294,7 +294,7 @@ export function ZoomBookingModal({
                   ? isAr ? 'احجز مكالمة عبر Calendly' : 'Book a Call via Calendly'
                   : isAr ? `احجز مكالمة ${providerLabel}` : `Book a ${providerLabel} Call`}
               </h2>
-              <p className="mono-label text-[9.5px] text-[#9FE7D6] truncate">
+              <p className="mono-label text-[9.5px] text-[#9FE7D6] leading-snug">
                 {provider === 'calendly'
                   ? isAr ? 'اختر الموعد المناسب مباشرة من الجدول' : 'Choose a live time slot directly below'
                   : isAr

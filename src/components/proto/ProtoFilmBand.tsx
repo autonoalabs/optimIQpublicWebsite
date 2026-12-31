@@ -61,7 +61,7 @@ export function ProtoFilmBand({
       >
         <img
           src={posterSrc}
-          alt=""
+          alt={cardTitle}
           width={1280}
           height={720}
           loading="lazy"

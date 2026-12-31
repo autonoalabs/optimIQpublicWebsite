@@ -395,8 +395,9 @@ export function ProtoConsultants() {
                   <button
                     key={name}
                     type="button"
+                    aria-pressed={roleType === name}
                     onClick={() => setRoleType(name)}
-                    className={`pb-3 text-[13px] sm:text-[14px] transition-colors border-b-2 -mb-px ${
+                    className={`pb-3 text-[13px] sm:text-[14px] transition-colors border-b-2 -mb-px min-h-[40px] ${
                       roleType === name
                         ? 'border-[#061A17] text-[#061A17] font-semibold'
                         : 'border-transparent text-[#47615A] hover:text-[#061A17]'
@@ -406,6 +407,11 @@ export function ProtoConsultants() {
                   </button>
                 ))}
               </div>
+              {!roleType && (
+                <p className="text-[12px] text-[#5B7069]">
+                  {isAr ? 'اختر أحد المسارات أعلاه للمتابعة.' : 'Select one role above to continue.'}
+                </p>
+              )}
             </fieldset>
 
             <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
@@ -494,53 +500,60 @@ export function ProtoConsultants() {
               </select>
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
-              <div>
-                <label htmlFor="e-flink" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
-                  {isAr ? 'رابط LinkedIn' : 'LinkedIn URL'}
-                </label>
-                <input
-                  id="e-flink"
-                  type="text"
-                  value={linkedinUrl}
-                  onChange={(e) => setLinkedinUrl(e.target.value)}
-                  placeholder="https://linkedin.com/in/…"
-                  className="editorial-input"
-                />
+            <div className="space-y-3">
+              <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+                <div>
+                  <label htmlFor="e-flink" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                    {isAr ? 'رابط LinkedIn' : 'LinkedIn URL'}
+                  </label>
+                  <input
+                    id="e-flink"
+                    type="text"
+                    value={linkedinUrl}
+                    onChange={(e) => setLinkedinUrl(e.target.value)}
+                    placeholder="https://linkedin.com/in/…"
+                    className="editorial-input"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="e-fcv" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                    {isAr ? 'أو أرفق السيرة الذاتية (PDF أو Word، بحد أقصى 5 ميجابايت)' : 'Or attach your CV (PDF or Word, max 5 MB)'}
+                  </label>
+                  <input
+                    id="e-fcv"
+                    type="file"
+                    accept=".pdf,.doc,.docx"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0] || null;
+                      if (file && file.size > 5 * 1024 * 1024) {
+                        setErrorMsg(
+                          isAr
+                            ? 'حجم السيرة الذاتية يجب ألا يتجاوز 5 ميجابايت.'
+                            : 'CV file must be 5 MB or smaller.'
+                        );
+                        e.target.value = '';
+                        setCvFile(null);
+                        setCvFileName('');
+                        return;
+                      }
+                      setErrorMsg('');
+                      setCvFile(file);
+                      setCvFileName(file?.name || '');
+                    }}
+                    className="block w-full text-[13px] text-[#061A17] pt-2 file:me-3 file:rounded-[2px] file:border-0 file:bg-[#061A17] file:text-[#7BD5C2] file:px-3.5 file:py-2 file:text-[12px] file:font-semibold file:cursor-pointer"
+                  />
+                  {cvFileName && (
+                    <span className="block text-[12px] text-[#1E6C5D] mt-1">
+                      {isAr ? `الملف المختار: ${cvFileName}` : `Selected: ${cvFileName}`}
+                    </span>
+                  )}
+                </div>
               </div>
-              <div>
-                <label htmlFor="e-fcv" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
-                  {isAr ? 'أو أرفق السيرة الذاتية (PDF أو Word، بحد أقصى 5 ميجابايت)' : 'Or attach your CV (PDF or Word, max 5 MB)'}
-                </label>
-                <input
-                  id="e-fcv"
-                  type="file"
-                  accept=".pdf,.doc,.docx"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0] || null;
-                    if (file && file.size > 5 * 1024 * 1024) {
-                      setErrorMsg(
-                        isAr
-                          ? 'حجم السيرة الذاتية يجب ألا يتجاوز 5 ميجابايت.'
-                          : 'CV file must be 5 MB or smaller.'
-                      );
-                      e.target.value = '';
-                      setCvFile(null);
-                      setCvFileName('');
-                      return;
-                    }
-                    setErrorMsg('');
-                    setCvFile(file);
-                    setCvFileName(file?.name || '');
-                  }}
-                  className="block w-full text-[13px] text-[#061A17] pt-2 file:me-3 file:rounded-[2px] file:border-0 file:bg-[#061A17] file:text-[#7BD5C2] file:px-3.5 file:py-2 file:text-[12px] file:font-semibold file:cursor-pointer"
-                />
-                {cvFileName && (
-                  <span className="block text-[12px] text-[#1E6C5D] mt-1">
-                    {isAr ? `الملف المختار: ${cvFileName}` : `Selected: ${cvFileName}`}
-                  </span>
-                )}
-              </div>
+              <p className="text-[12px] text-[#5B7069]">
+                {isAr
+                  ? '* أدخل رابط LinkedIn أو أرفق سيرتك الذاتية (أحدهما مطلوب).'
+                  : '* Provide either your LinkedIn URL or attach your CV (at least one is required).'}
+              </p>
             </div>
 
             <div className="space-y-2.5">

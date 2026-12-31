@@ -194,9 +194,7 @@ export async function POST(req: NextRequest) {
           ok: true,
           id: insertId,
           kind: data.kind,
-          userId: account.userId,
           publicId: account.publicId,
-          profileId: account.profileId,
           emailSent: emailResult.sent,
         },
         { status: 201 }
@@ -255,9 +253,7 @@ export async function POST(req: NextRequest) {
           ok: true,
           id: insertId,
           kind: data.kind,
-          userId: account.userId,
           publicId: account.publicId,
-          profileId: account.profileId,
           emailSent: emailResult.sent,
         },
         { status: 201 }
@@ -313,9 +309,7 @@ export async function POST(req: NextRequest) {
           ok: true,
           id: insertId,
           kind: data.kind,
-          userId: account.userId,
           publicId: account.publicId,
-          profileId: account.profileId,
           emailSent: emailResult.sent,
         },
         { status: 201 }

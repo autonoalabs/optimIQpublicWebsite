@@ -467,7 +467,7 @@ export function ProtoContact() {
                 </div>
                 <a
                   href={`mailto:${SITE_CONFIG.clientsEmail}`}
-                  className="block text-[#061A17] hover:text-[#1E6C5D] transition break-all font-medium"
+                  className="inline-flex items-center min-h-[28px] text-[#061A17] hover:text-[#1E6C5D] transition break-all font-medium"
                   dir="ltr"
                 >
                   {SITE_CONFIG.clientsEmail}
@@ -480,7 +480,7 @@ export function ProtoContact() {
                 </div>
                 <a
                   href={`mailto:${SITE_CONFIG.professionalsEmail}`}
-                  className="block text-[#061A17] hover:text-[#1E6C5D] transition break-all font-medium"
+                  className="inline-flex items-center min-h-[28px] text-[#061A17] hover:text-[#1E6C5D] transition break-all font-medium"
                   dir="ltr"
                 >
                   {SITE_CONFIG.professionalsEmail}
@@ -503,7 +503,7 @@ export function ProtoContact() {
                     href={SITE_CONFIG.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[13px] font-semibold text-[#1E6C5D] underline underline-offset-4"
+                    className="inline-flex items-center min-h-[28px] text-[13px] font-semibold text-[#1E6C5D] underline underline-offset-4"
                   >
                     {isAr ? 'واتساب ←' : 'WhatsApp →'}
                   </a>

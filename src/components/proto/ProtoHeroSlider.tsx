@@ -332,7 +332,7 @@ export function ProtoHeroSlider({
                     onClick={() => setSlideIdx(idx)}
                     aria-label={isAr ? `الشريحة ${idx + 1}` : `Slide ${idx + 1}`}
                     aria-current={idx === safeIdx ? 'true' : undefined}
-                    className="group py-2 flex-1 focus:outline-none"
+                    className="group py-3 min-h-[28px] flex items-center flex-1 focus:outline-none"
                   >
                     <span
                       className={`block h-[2px] w-full transition-colors duration-300 ${

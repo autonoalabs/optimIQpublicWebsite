@@ -4,7 +4,7 @@ import './globals.css';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { RuntimeConfigProvider } from '@/context/RuntimeConfigContext';
 import { getSafeMembersPortalLoginUrlForUi } from '@/lib/env';
-import { SITE_NAME, SITE_URL } from '@/lib/seo';
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL, isProductionIndexingEnabled } from '@/lib/seo';
 
 const newsreader = Newsreader({
   subsets: ['latin'],
@@ -56,26 +56,38 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
+  icons: {
+    icon: '/icon',
+    shortcut: '/icon',
+    apple: '/apple-icon',
+  },
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,
     locale: 'en_GB',
     alternateLocale: ['ar_AE', 'ar_SA'],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
+    images: ['/opengraph-image'],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  robots: isProductionIndexingEnabled()
+    ? {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          'max-video-preview': -1,
+          'max-image-preview': 'large',
+          'max-snippet': -1,
+        },
+      }
+    : {
+        index: false,
+        follow: false,
+      },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -1,7 +1,18 @@
 import type { MetadataRoute } from 'next';
-import { SITE_URL } from '@/lib/seo';
+import { SITE_URL, isProductionIndexingEnabled } from '@/lib/seo';
 
 export default function robots(): MetadataRoute.Robots {
+  if (!isProductionIndexingEnabled()) {
+    return {
+      rules: [
+        {
+          userAgent: '*',
+          disallow: '/',
+        },
+      ],
+    };
+  }
+
   return {
     rules: [
       {

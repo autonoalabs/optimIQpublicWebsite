@@ -1,6 +1,20 @@
 import type { NextConfig } from 'next';
 
 const isDev = process.env.NODE_ENV !== 'production';
+const appEnv = (process.env.APP_ENV || '').trim().toLowerCase();
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || '').trim().toLowerCase();
+const isProdIndexableHost = (() => {
+  if (appEnv === 'local' || appEnv === 'dev' || appEnv === 'development' || appEnv === 'staging') {
+    return false;
+  }
+  if (!siteUrl) return !isDev;
+  try {
+    const h = new URL(siteUrl).hostname;
+    return h === 'optimiqconsultus.com' || h === 'www.optimiqconsultus.com';
+  } catch {
+    return false;
+  }
+})();
 
 const ContentSecurityPolicy = [
   "default-src 'self'",
@@ -26,6 +40,15 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
+  async redirects() {
+    return [
+      {
+        source: '/favicon.ico',
+        destination: '/icon',
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {
@@ -40,10 +63,14 @@ const nextConfig: NextConfig = {
                   value: 'max-age=63072000; includeSubDomains; preload',
                 },
               ]),
+          ...(isProdIndexableHost
+            ? []
+            : [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]),
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+          { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
           { key: 'X-DNS-Prefetch-Control', value: 'off' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
         ],
@@ -76,11 +103,11 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/privacy',
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
       {
         source: '/terms',
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
       {
         source: '/api/:path*',
