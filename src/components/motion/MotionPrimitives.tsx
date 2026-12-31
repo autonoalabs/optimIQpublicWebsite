@@ -703,118 +703,107 @@ export function NineArcBlueprint({ className = 'w-64 h-64' }: { className?: stri
   const ref = useRef<SVGSVGElement | null>(null);
   const inView = useInView(ref, { once: true, amount: 0.35 });
 
+  // Exact Brand Kit Nine Arc Rise geometry (r = 42 around (60, 60), scaled cleanly into 120×120 viewBox)
   const dots = [
-    [120, 32],
-    [176, 52],
-    [206, 102],
-    [196, 160],
-    [152, 198],
-    [88, 198],
-    [44, 160],
-    [34, 102],
-    [64, 52],
+    { cx: 60, cy: 18, isCrown: true },
+    { cx: 87, cy: 27.8 },
+    { cx: 101.4, cy: 52.7 },
+    { cx: 96.4, cy: 81 },
+    { cx: 74.4, cy: 99.5 },
+    { cx: 45.6, cy: 99.5 },
+    { cx: 23.6, cy: 81 },
+    { cx: 18.6, cy: 52.7 },
+    { cx: 33, cy: 27.8 },
   ];
 
   const bars = [
-    { x: 64, y: 144, h: 30, fill: '#2E8C77' },
-    { x: 87, y: 126, h: 48, fill: '#4AA892' },
-    { x: 110, y: 104, h: 70, fill: '#7BD5C2' },
-    { x: 133, y: 82, h: 92, fill: '#9FE7D6' },
-    { x: 156, y: 58, h: 116, fill: '#D8F8ED' },
+    { x: 34.4, y: 69, w: 8.6, h: 14, fill: '#2E8C77' },
+    { x: 45.1, y: 60, w: 8.6, h: 28, fill: '#7BD5C2' },
+    { x: 55.8, y: 51, w: 8.6, h: 39, fill: '#9FE7D6' },
+    { x: 66.5, y: 42, w: 8.6, h: 46, fill: '#BDF0E3' },
+    { x: 77.2, y: 34, w: 8.6, h: 48, fill: '#D8F8ED' },
   ];
 
   return (
     <svg
       ref={ref}
-      viewBox="0 0 240 240"
+      viewBox="0 0 120 120"
       className={className}
       role="img"
-      aria-label="OptimIQ Nine Arc Rise Architectural Diagram"
+      aria-label="OptimIQ Consultus Nine Arc Rise Primary Mark"
     >
       <motion.line
-        x1="120"
-        y1="4"
-        x2="120"
-        y2="236"
+        x1="60"
+        y1="3"
+        x2="60"
+        y2="117"
         stroke="rgba(123,213,194,0.14)"
-        strokeWidth="1"
-        strokeDasharray="3 4"
+        strokeWidth="0.6"
+        strokeDasharray="1.8 2.4"
         initial={{ pathLength: 0 }}
         animate={inView ? { pathLength: 1 } : {}}
-        transition={{ duration: 0.9, ease: EASE_EDITORIAL }}
+        transition={{ duration: 0.85, ease: EASE_EDITORIAL }}
       />
       <motion.line
-        x1="4"
-        y1="120"
-        x2="236"
-        y2="120"
+        x1="3"
+        y1="60"
+        x2="117"
+        y2="60"
         stroke="rgba(123,213,194,0.14)"
-        strokeWidth="1"
-        strokeDasharray="3 4"
+        strokeWidth="0.6"
+        strokeDasharray="1.8 2.4"
         initial={{ pathLength: 0 }}
         animate={inView ? { pathLength: 1 } : {}}
-        transition={{ duration: 0.9, delay: 0.1, ease: EASE_EDITORIAL }}
+        transition={{ duration: 0.85, delay: 0.08, ease: EASE_EDITORIAL }}
       />
       <motion.circle
-        cx="120"
-        cy="120"
-        r="88"
+        cx="60"
+        cy="60"
+        r="42"
         fill="none"
-        stroke="rgba(245,247,245,0.28)"
-        strokeWidth="1.2"
-        initial={{ pathLength: 0 }}
-        animate={inView ? { pathLength: 1 } : {}}
-        transition={{ duration: 1.25, delay: 0.15, ease: EASE_EDITORIAL }}
-      />
-      <motion.circle
-        cx="120"
-        cy="120"
-        r="70"
-        fill="none"
-        stroke="rgba(123,213,194,0.18)"
-        strokeWidth="1"
-        strokeDasharray="2 5"
+        stroke="#F4FBF9"
+        strokeWidth="7.2"
         initial={{ pathLength: 0, rotate: -90 }}
-        animate={inView ? { pathLength: 1, rotate: 0 } : {}}
-        transition={{ duration: 1.4, delay: 0.25, ease: EASE_EDITORIAL }}
-        style={{ transformOrigin: '120px 120px' }}
+        animate={inView ? { pathLength: 1, rotate: -90 } : {}}
+        transition={{ duration: 1.2, delay: 0.14, ease: EASE_EDITORIAL }}
+        style={{ transformOrigin: '60px 60px' }}
       />
       {bars.map((bar, i) => (
         <motion.rect
           key={bar.x}
           x={bar.x}
           y={bar.y}
-          width="16"
+          width={bar.w}
           height={bar.h}
-          rx="1"
+          rx={bar.w / 2}
           fill={bar.fill}
           initial={{ scaleY: 0 }}
           animate={inView ? { scaleY: 1 } : {}}
           transition={{
-            duration: 0.65,
-            delay: 0.35 + i * 0.08,
+            duration: 0.62,
+            delay: 0.34 + i * 0.08,
             ease: EASE_EDITORIAL,
           }}
-          style={{ transformOrigin: `${bar.x + 8}px ${bar.y + bar.h}px` }}
+          style={{ transformOrigin: `${bar.x + bar.w / 2}px ${bar.y + bar.h}px` }}
         />
       ))}
-      {dots.map(([cx, cy], i) => (
+      {dots.map((dot, i) => (
         <motion.circle
-          key={`${cx}-${cy}`}
-          cx={cx}
-          cy={cy}
-          r={i === 0 ? 6 : 4}
-          fill={i === 0 ? '#7BD5C2' : '#061A17'}
-          stroke="#7BD5C2"
-          strokeWidth="1.5"
+          key={`${dot.cx}-${dot.cy}`}
+          cx={dot.cx}
+          cy={dot.cy}
+          r={dot.isCrown ? 6.2 : 3.6}
+          fill="#7BD5C2"
+          stroke={dot.isCrown ? '#0C2E2A' : undefined}
+          strokeWidth={dot.isCrown ? 2.4 : undefined}
           initial={{ opacity: 0, scale: 0.6 }}
           animate={inView ? { opacity: 1, scale: 1 } : {}}
           transition={{
-            duration: 0.4,
-            delay: 0.55 + i * 0.05,
+            duration: 0.38,
+            delay: 0.56 + i * 0.05,
             ease: EASE_EDITORIAL,
           }}
-          style={{ transformOrigin: `${cx}px ${cy}px` }}
+          style={{ transformOrigin: `${dot.cx}px ${dot.cy}px` }}
         />
       ))}
     </svg>

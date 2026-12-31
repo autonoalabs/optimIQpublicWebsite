@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { NineArcRiseMark } from '@/components/BrandMark';
+import { BrandTagline, BrandWordmark, NineArcRiseMark } from '@/components/BrandMark';
 import {
   ApertureImage,
   EditorialReveal,
@@ -95,8 +95,8 @@ export function ProtoAbout() {
     },
     {
       q: isAr
-        ? 'ماذا تعني عبارة Global Expertise · Connected Impact · Optimized Results؟'
-        : 'What does “Global Expertise · Connected Impact · Optimized Results” mean?',
+        ? 'ماذا تعني عبارة Global Expertise | Connected Impact | Optimized Results.؟'
+        : 'What does “Global Expertise | Connected Impact | Optimized Results.” mean?',
       a: isAr
         ? 'خبراء من أي مكان، متصلون بالمشاريع التي تحتاج إليهم، ويُقيَّمون على النتائج التي يحققونها.'
         : 'Experts from anywhere, connected to the projects that need them, judged on the results they deliver.',
@@ -267,16 +267,10 @@ export function ProtoAbout() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-8 space-y-8">
             <div className="flex items-center gap-4">
-              <NineArcRiseMark className="w-12 h-12 flex-shrink-0" />
-              <div>
-                <div className="serif-brand text-3xl sm:text-4xl font-normal text-[#F5F7F5]">
-                  Optim<span className="text-[#7BD5C2] italic">IQ</span> Consultus
-                </div>
-                <div className="mono-label text-[9px] text-[#9EB9B0] mt-1">
-                  {isAr
-                    ? 'خبرة عالمية · تأثير مترابط · نتائج مُحسَّنة'
-                    : 'Global Expertise · Connected Impact · Optimized Results'}
-                </div>
+              <NineArcRiseMark className="w-14 h-14 flex-shrink-0" />
+              <div className="flex flex-col">
+                <BrandWordmark className="text-3xl sm:text-4xl leading-[1.08]" />
+                <BrandTagline isAr={isAr} className="text-[11px] sm:text-[12px] mt-1.5" />
               </div>
             </div>
 

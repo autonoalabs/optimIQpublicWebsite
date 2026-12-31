@@ -3,7 +3,18 @@
 import React, { useCallback, useContext, createContext, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { FileText, Loader2, MessageCircle, RotateCcw, Sparkles, X } from 'lucide-react';
+import {
+  Loader2,
+  MessageCircle,
+  Mic,
+  MicOff,
+  RotateCcw,
+  Sparkles,
+  Square,
+  Volume2,
+  VolumeX,
+  X,
+} from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useMembersPortalLoginUrl } from '@/context/RuntimeConfigContext';
 import {
@@ -14,6 +25,7 @@ import {
 } from '@/config/siteConfig';
 import type { FaqPageKey } from '@/data/faqs';
 import { ZoomBookingModal } from './ZoomBookingModal';
+import { useAssistantVoice } from './useAssistantVoice';
 
 interface ChatMessage {
   role: 'user' | 'assistant';
@@ -34,14 +46,51 @@ function getPageKeyFromPath(pathname: string | null): FaqPageKey {
   return 'home';
 }
 
+function isSafeChatHref(raw: string): boolean {
+  const href = raw.trim();
+  if (href.startsWith('/') && !href.startsWith('//')) return true;
+  if (/^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/i.test(href)) return true;
+  try {
+    const parsed = new URL(href);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
 function renderFormattedText(text: string): React.ReactNode {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g);
-  return parts.map((part, idx) => {
+  const tokens = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return tokens.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       return (
         <strong key={idx} className="font-semibold text-[#F5F7F5]">
           {part.slice(2, -2)}
         </strong>
+      );
+    }
+    const linkMatch = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+    if (linkMatch && isSafeChatHref(linkMatch[2])) {
+      const label = linkMatch[1];
+      const href = linkMatch[2].trim();
+      const isInternal = href.startsWith('/');
+      return isInternal ? (
+        <Link
+          key={idx}
+          href={href}
+          className="text-[#7BD5C2] underline underline-offset-2 hover:text-[#F5F7F5]"
+        >
+          {label}
+        </Link>
+      ) : (
+        <a
+          key={idx}
+          href={href}
+          target={href.startsWith('mailto:') ? undefined : '_blank'}
+          rel={href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+          className="text-[#7BD5C2] underline underline-offset-2 hover:text-[#F5F7F5]"
+        >
+          {label}
+        </a>
       );
     }
     return <React.Fragment key={idx}>{part}</React.Fragment>;
@@ -166,7 +215,22 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
   const [asking, setAsking] = useState(false);
   const [chatError, setChatError] = useState('');
   const [assistantMode, setAssistantMode] = useState<'idle' | 'gemini' | 'gemini-rag' | 'faq-fallback'>('idle');
+  const [audience, setAudience] = useState<'client' | 'professional' | 'firm' | 'other' | null>(null);
   const chatEndRef = useRef<HTMLDivElement | null>(null);
+  const lastSpokenLenRef = useRef(0);
+
+  const handleVoiceTranscript = useCallback((text: string) => {
+    setQuestion(text);
+  }, []);
+  const handleVoiceError = useCallback((msg: string) => {
+    setChatError(msg);
+  }, []);
+
+  const voice = useAssistantVoice({
+    isAr,
+    onTranscript: handleVoiceTranscript,
+    onVoiceError: handleVoiceError,
+  });
 
   const filmDlgRef = useRef<HTMLDialogElement | null>(null);
   const filmVidRef = useRef<HTMLVideoElement | null>(null);
@@ -228,10 +292,39 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
     }
   }, [messages, asking, assistantOpen]);
 
+  useEffect(() => {
+    if (!assistantOpen) {
+      voice.stopAll();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [assistantOpen]);
+
+  useEffect(() => {
+    if (messages.length === 0) {
+      lastSpokenLenRef.current = 0;
+      return;
+    }
+    if (
+      assistantOpen &&
+      voice.autoRead &&
+      voice.ttsSupported &&
+      messages.length > lastSpokenLenRef.current
+    ) {
+      const lastIdx = messages.length - 1;
+      const lastMsg = messages[lastIdx];
+      if (lastMsg.role === 'assistant' && lastMsg.text) {
+        lastSpokenLenRef.current = messages.length;
+        voice.speakMessage(lastIdx, lastMsg.text);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [messages, assistantOpen, voice.autoRead, voice.ttsSupported]);
+
   const sendAssistantMessage = useCallback(
     async (rawPrompt: string) => {
       const prompt = rawPrompt.trim();
       if (prompt.length < 2 || asking) return;
+      voice.stopListening();
       setChatError('');
       setQuestion('');
 
@@ -248,6 +341,7 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
           body: JSON.stringify({
             message: prompt.slice(0, 600),
             pageKey: getPageKeyFromPath(pathname),
+            audience: audience || 'unspecified',
             language: lang,
             history: historyPayload,
           }),
@@ -284,7 +378,7 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
         setAsking(false);
       }
     },
-    [asking, messages, pathname, lang, isAr]
+    [asking, messages, pathname, audience, lang, isAr, voice]
   );
 
   const g = guideOpen ? GUIDE_CONTENT[guideOpen] : null;
@@ -420,80 +514,172 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
           role="dialog"
           aria-modal="true"
           aria-label={isAr ? 'اسأل OptimIQ' : 'Ask OptimIQ'}
-          className="fixed bottom-28 end-4 sm:bottom-28 sm:end-5 z-[75] w-[min(390px,calc(100vw-2rem))] bg-[#061A17] text-[#F5F7F5] border border-[#7BD5C2]/35 rounded-[2px] p-5 flex flex-col gap-3.5 shadow-[0_24px_64px_rgba(0,0,0,0.65)]"
+          className="fixed bottom-24 end-4 sm:bottom-28 sm:end-5 z-[75] w-[min(470px,calc(100vw-2rem))] max-h-[min(82vh,640px)] bg-[#061A17] text-[#F5F7F5] border border-[#7BD5C2]/40 rounded-[4px] p-5 sm:p-6 flex flex-col gap-4 shadow-[0_28px_72px_rgba(0,0,0,0.72)]"
         >
-          <div className="flex items-center justify-between gap-2 border-b border-[#7BD5C2]/18 pb-2.5">
-            <div className="flex items-center gap-2 min-w-0">
-              <Sparkles className="w-3.5 h-3.5 text-[#7BD5C2] flex-shrink-0" />
-              <span className="mono-label text-[10px] text-[#7BD5C2] truncate">
-                {isAr ? 'اسأل OptimIQ' : 'Ask OptimIQ'}
+          <div className="flex items-center justify-between gap-2 border-b border-[#7BD5C2]/20 pb-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="w-8 h-8 rounded-full bg-[#0C2E2A] border border-[#7BD5C2]/35 flex items-center justify-center flex-shrink-0">
+                <Sparkles className="w-4 h-4 text-[#7BD5C2]" />
               </span>
-              {assistantMode === 'gemini-rag' && (
-                <span className="mono-label text-[8.5px] px-1.5 py-0.5 border border-[#7BD5C2]/40 text-[#9FE7D6]">
-                  {isAr ? 'موثّق' : 'RAG'}
-                </span>
-              )}
-              {assistantMode === 'gemini' && (
-                <span className="mono-label text-[8.5px] px-1.5 py-0.5 border border-[#7BD5C2]/30 text-[#9FE7D6]">
-                  AI
-                </span>
-              )}
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <span className="mono-label text-[11px] text-[#F5F7F5] font-semibold truncate">
+                    {isAr ? 'اسأل OptimIQ' : 'Ask OptimIQ'}
+                  </span>
+                  {assistantMode === 'gemini-rag' && (
+                    <span className="mono-label text-[9px] px-1.5 py-0.5 rounded-[2px] border border-[#7BD5C2]/40 text-[#9FE7D6]">
+                      {isAr ? 'موثّق' : 'RAG'}
+                    </span>
+                  )}
+                  {assistantMode === 'gemini' && (
+                    <span className="mono-label text-[9px] px-1.5 py-0.5 rounded-[2px] border border-[#7BD5C2]/30 text-[#9FE7D6]">
+                      AI
+                    </span>
+                  )}
+                </div>
+                <p className="text-[11px] text-[#9EB9B0] leading-tight mt-0.5 truncate">
+                  {isAr ? 'مساعد OptimIQ · نص وصوت' : 'Instant answers · text & voice'}
+                </p>
+              </div>
             </div>
             <div className="flex items-center gap-1 flex-shrink-0">
+              {voice.ttsSupported && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = !voice.autoRead;
+                    voice.setAutoRead(next);
+                    if (!next) voice.stopSpeaking();
+                  }}
+                  aria-pressed={voice.autoRead}
+                  aria-label={
+                    voice.autoRead
+                      ? isAr ? 'إيقاف القراءة التلقائية' : 'Disable auto-read replies'
+                      : isAr ? 'تفعيل القراءة التلقائية' : 'Enable auto-read replies'
+                  }
+                  title={
+                    voice.autoRead
+                      ? isAr ? 'القراءة التلقائية مفعّلة' : 'Auto-read ON'
+                      : isAr ? 'قراءة الردود تلقائياً' : 'Auto-read replies'
+                  }
+                  className={`w-9 h-9 flex items-center justify-center rounded-[2px] transition ${
+                    voice.autoRead
+                      ? 'text-[#061A17] bg-[#7BD5C2]'
+                      : 'text-[#9EB9B0] hover:text-[#7BD5C2] hover:bg-[#0C2E2A]'
+                  }`}
+                >
+                  {voice.autoRead ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+                </button>
+              )}
               {messages.length > 0 && (
                 <button
                   type="button"
                   onClick={() => {
+                    voice.stopAll();
                     setMessages([]);
+                    setAudience(null);
                     setChatError('');
                   }}
                   aria-label={isAr ? 'مسح المحادثة' : 'Clear conversation'}
-                  title={isAr ? 'مسح المحادثة' : 'Clear conversation'}
-                  className="w-8 h-8 flex items-center justify-center text-[#9EB9B0] hover:text-[#7BD5C2] transition"
+                  title={isAr ? 'محادثة جديدة' : 'New chat'}
+                  className="w-9 h-9 flex items-center justify-center rounded-[2px] text-[#9EB9B0] hover:text-[#7BD5C2] hover:bg-[#0C2E2A] transition"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
+                  <RotateCcw className="w-4 h-4" />
                 </button>
               )}
               <button
                 type="button"
-                onClick={() => setAssistantOpen(false)}
+                onClick={() => {
+                  voice.stopAll();
+                  setAssistantOpen(false);
+                }}
                 aria-label={isAr ? 'إغلاق المساعد' : 'Close assistant'}
-                className="w-8 h-8 flex items-center justify-center text-[#C6DCD5] hover:text-[#F5F7F5] transition"
+                className="w-9 h-9 flex items-center justify-center rounded-[2px] text-[#C6DCD5] hover:text-[#F5F7F5] hover:bg-[#0C2E2A] transition"
               >
-                <X className="w-4 h-4" />
+                <X className="w-[18px] h-[18px]" />
               </button>
             </div>
           </div>
 
           {messages.length === 0 ? (
-            <>
-              <p className="text-[13px] text-[#C6DCD5] leading-relaxed">
-                {isAr
-                  ? 'اسألني عن خدمات OptimIQ أو الاعتماد أو آلية التسجيل والتقييم.'
-                  : 'Ask anything about OptimIQ services, certification, registration, or how we work.'}
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {[
-                  isAr ? 'كيف أتعاقد مع خبير؟' : 'How do I hire an expert?',
-                  isAr ? 'كيف أتقدّم كمستشار؟' : 'How do I apply as a consultant?',
-                  isAr ? 'ما هي مستويات الاعتماد؟' : 'What are the four certified levels?',
-                  isAr ? 'كيف تتعاون شركات الاستشارات؟' : 'How do consulting firms partner?',
-                ].map((chip) => (
-                  <button
-                    key={chip}
-                    type="button"
-                    disabled={asking}
-                    onClick={() => sendAssistantMessage(chip)}
-                    className="bg-[#0C2E2A] text-[#9FE7D6] border border-[#7BD5C2]/25 rounded-[2px] px-2.5 py-1.5 text-[12px] text-start hover:border-[#7BD5C2] disabled:opacity-50 transition"
-                  >
-                    {chip}
-                  </button>
-                ))}
+            !audience ? (
+              <div className="space-y-4 py-1 flex-1 overflow-y-auto">
+                <p className="text-[14px] text-[#DCEAE5] leading-[1.65]">
+                  {isAr
+                    ? 'أهلاً بكم في OptimIQ Consultus. لنخدمكم على أفضل وجه، أيٌّ مما يلي يصفكم؟'
+                    : 'Welcome to OptimIQ Consultus. To give you the most helpful answer, which describes you best?'}
+                </p>
+                <div className="flex flex-col gap-2">
+                  {(
+                    [
+                      ['client', isAr ? '1. جهة أو مؤسسة تبحث عن خبير' : '1. An organisation looking for an expert'],
+                      ['professional', isAr ? '2. مستشار أو مستشار استراتيجي أو مدير مشاريع' : '2. A consultant, strategic advisor or project manager'],
+                      ['firm', isAr ? '3. شركة استشارات' : '3. A consulting firm'],
+                      ['other', isAr ? '4. أخرى' : '4. Something else'],
+                    ] as const
+                  ).map(([key, label]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => setAudience(key)}
+                      className="bg-[#0C2E2A] text-[#DFEFEA] border border-[#7BD5C2]/25 rounded-[3px] px-4 py-3 text-[13.5px] text-start hover:border-[#7BD5C2] hover:bg-[#113C36] hover:text-[#FFFFFF] transition min-h-[44px]"
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
               </div>
-            </>
+            ) : (
+              <div className="space-y-4 py-1 flex-1 overflow-y-auto">
+                <div className="flex items-center justify-between gap-2 text-[12.5px] text-[#9FE7D6] bg-[#0C2E2A]/70 border border-[#7BD5C2]/20 rounded-[2px] px-3 py-2">
+                  <span>
+                    {audience === 'client'
+                      ? isAr ? 'المسار: جهة / عميل' : 'Mode: Organisation / Client'
+                      : audience === 'professional'
+                        ? isAr ? 'المسار: مهني / مستشار' : 'Mode: Professional'
+                        : audience === 'firm'
+                          ? isAr ? 'المسار: شركة استشارات' : 'Mode: Consulting firm'
+                          : isAr ? 'المسار: استفسار عام' : 'Mode: General enquiry'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setAudience(null)}
+                    className="underline underline-offset-2 text-[#7BD5C2] hover:text-[#F5F7F5] font-medium"
+                  >
+                    {isAr ? 'تغيير' : 'Change'}
+                  </button>
+                </div>
+                <p className="text-[14px] text-[#DCEAE5] leading-[1.65]">
+                  {isAr
+                    ? 'اسألني عن خدمات OptimIQ أو الاعتماد أو آلية التسجيل والتقييم — كتابةً أو عبر الميكروفون.'
+                    : 'Ask anything about OptimIQ services, certification, registration, or how we work — by typing or using the microphone.'}
+                </p>
+                <div className="flex flex-col gap-2">
+                  {[
+                    audience === 'professional'
+                      ? isAr ? 'كيف أتقدّم كمستشار؟' : 'How do I apply as a consultant?'
+                      : audience === 'firm'
+                        ? isAr ? 'كيف تتعاون شركات الاستشارات؟' : 'How do consulting firms partner?'
+                        : isAr ? 'كيف أتعاقد مع خبير؟' : 'How do I hire an expert?',
+                    isAr ? 'ما هي مستويات الاعتماد؟' : 'What are the four certified levels?',
+                    isAr ? 'كم مدة الاجتماع الافتراضي التعريفي؟' : 'How long is the introductory virtual meeting?',
+                  ].map((chip) => (
+                    <button
+                      key={chip}
+                      type="button"
+                      disabled={asking}
+                      onClick={() => sendAssistantMessage(chip)}
+                      className="bg-[#0C2E2A] text-[#9FE7D6] border border-[#7BD5C2]/25 rounded-[3px] px-3.5 py-2.5 text-[13px] text-start hover:border-[#7BD5C2] hover:text-[#F5F7F5] disabled:opacity-50 transition min-h-[42px]"
+                    >
+                      {chip}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )
           ) : (
             <div
-              className="max-h-[260px] overflow-y-auto space-y-3 pe-1"
+              className="flex-1 min-h-[240px] max-h-[380px] overflow-y-auto space-y-4 pe-1.5"
               role="log"
               aria-live="polite"
             >
@@ -502,35 +688,56 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
                   key={i}
                   className={
                     msg.role === 'user'
-                      ? 'ms-8 bg-[#0C2E2A] border border-[#7BD5C2]/22 rounded-[2px] px-3 py-2 text-[12.5px] text-[#F5F7F5] leading-relaxed'
-                      : 'border-s-2 border-[#7BD5C2] ps-3 py-1 text-[12.5px] text-[#DCEAE5] leading-relaxed space-y-2'
+                      ? 'ms-8 bg-[#0C2E2A] border border-[#7BD5C2]/28 rounded-[3px] px-3.5 py-2.5 text-[13.5px] sm:text-[14px] text-[#F5F7F5] leading-[1.6]'
+                      : 'border-s-2 border-[#7BD5C2] ps-3.5 py-1 text-[13.5px] sm:text-[14px] text-[#E3EFEA] leading-[1.65] space-y-2'
                   }
                 >
                   <div className="whitespace-pre-line">{renderFormattedText(msg.text)}</div>
                   {msg.notice && (
-                    <div className="text-[11px] text-[#9FE7D6]/85 italic">{msg.notice}</div>
+                    <div className="text-[12px] text-[#9FE7D6]/85 italic">{msg.notice}</div>
                   )}
-                  {msg.citations && msg.citations.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {msg.citations.map((cit, ci) => (
-                        <span
-                          key={`${cit.fileName}-${ci}`}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 border border-[#7BD5C2]/30 bg-[#0C2E2A] text-[#9FE7D6] text-[10.5px] rounded-[2px]"
-                        >
-                          <FileText className="w-2.5 h-2.5 flex-shrink-0" />
-                          <span className="truncate max-w-[180px]">
-                            {cit.fileName}
-                            {cit.pageNumber ? ` · p.${cit.pageNumber}` : ''}
-                          </span>
-                        </span>
-                      ))}
+                  {msg.role === 'assistant' && voice.ttsSupported && (
+                    <div className="pt-0.5">
+                      <button
+                        type="button"
+                        onClick={() => voice.speakMessage(i, msg.text)}
+                        aria-pressed={voice.speakingIndex === i || voice.loadingAudioIndex === i}
+                        aria-label={
+                          voice.speakingIndex === i
+                            ? isAr ? 'إيقاف القراءة' : 'Stop reading aloud'
+                            : voice.loadingAudioIndex === i
+                              ? isAr ? 'جارٍ تحضير الصوت...' : 'Loading audio...'
+                              : isAr ? 'استماع إلى الرد' : 'Listen to reply'
+                        }
+                        className="inline-flex items-center gap-1.5 min-h-[30px] px-2 -ms-1.5 rounded-[2px] mono-label text-[10px] text-[#9FE7D6]/90 hover:text-[#7BD5C2] hover:bg-[#0C2E2A] transition"
+                      >
+                        {voice.loadingAudioIndex === i ? (
+                          <>
+                            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                            <span>{isAr ? 'تحضير...' : 'Loading...'}</span>
+                          </>
+                        ) : voice.speakingIndex === i ? (
+                          <>
+                            <Square className="w-2.5 h-2.5 fill-current" />
+                            <span>
+                              {isAr ? 'إيقاف' : 'Stop'}
+                              {voice.playbackLabel ? ` · ${voice.playbackLabel}` : ''}
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <Volume2 className="w-3.5 h-3.5" />
+                            <span>{isAr ? 'استماع' : 'Listen'}</span>
+                          </>
+                        )}
+                      </button>
                     </div>
                   )}
                 </div>
               ))}
               {asking && (
-                <div className="inline-flex items-center gap-2 text-[12px] text-[#9FE7D6] ps-3 border-s-2 border-[#7BD5C2]/50 py-1">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <div className="inline-flex items-center gap-2 text-[13px] text-[#9FE7D6] ps-3.5 border-s-2 border-[#7BD5C2]/50 py-1">
+                  <Loader2 className="w-4 h-4 animate-spin" />
                   <span>{isAr ? 'جارٍ التفكير...' : 'Thinking...'}</span>
                 </div>
               )}
@@ -541,9 +748,22 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
           {chatError && (
             <div
               role="alert"
-              className="border-s-2 border-[#E07A6B] bg-[#241312] px-3 py-2 text-[12px] text-[#F5CFC9]"
+              className="border-s-2 border-[#E07A6B] bg-[#241312] px-3 py-2 text-[12.5px] text-[#F5CFC9]"
             >
               {chatError}
+            </div>
+          )}
+
+          {voice.listening && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="flex items-center gap-2 text-[12px] text-[#7BD5C2] mono-label"
+            >
+              <span className="w-2 h-2 rounded-full bg-[#7BD5C2] animate-pulse" aria-hidden="true" />
+              <span>
+                {isAr ? 'جارٍ الاستماع… تحدث الآن' : 'Listening… speak now'}
+              </span>
             </div>
           )}
 
@@ -560,20 +780,49 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
               maxLength={600}
               disabled={asking}
               onChange={(e) => setQuestion(e.target.value)}
-              placeholder={isAr ? 'اكتب سؤالك...' : 'Ask a question...'}
-              className="flex-1 min-h-[40px] border-0 border-b border-[#7BD5C2]/35 bg-transparent text-[#F5F7F5] placeholder-[#7FA099] text-[13px] px-1 focus:outline-none focus:border-[#7BD5C2] disabled:opacity-50"
+              placeholder={
+                voice.listening
+                  ? isAr ? 'جارٍ التحويل إلى نص...' : 'Transcribing...'
+                  : isAr ? 'اكتب أو تحدث سؤالك...' : 'Ask or speak a question...'
+              }
+              className="flex-1 min-w-0 min-h-[44px] rounded-[3px] border border-[#7BD5C2]/30 bg-[#08221E] text-[#F5F7F5] placeholder-[#7FA099] text-[14px] px-3.5 focus:outline-none focus:border-[#7BD5C2] disabled:opacity-50"
             />
+            {voice.sttSupported && (
+              <button
+                type="button"
+                disabled={asking}
+                onClick={() => voice.toggleListening(question)}
+                aria-pressed={voice.listening}
+                aria-label={
+                  voice.listening
+                    ? isAr ? 'إيقاف الإملاء الصوتي' : 'Stop voice input'
+                    : isAr ? 'تحدث بسؤالك' : 'Speak your question'
+                }
+                title={
+                  voice.listening
+                    ? isAr ? 'إيقاف الميكروفون' : 'Stop listening'
+                    : isAr ? 'إملاء صوتي' : 'Voice input'
+                }
+                className={`w-11 h-11 flex-shrink-0 rounded-[3px] border flex items-center justify-center transition disabled:opacity-50 ${
+                  voice.listening
+                    ? 'border-[#7BD5C2] bg-[#7BD5C2] text-[#061A17] animate-pulse'
+                    : 'border-[#7BD5C2]/35 bg-[#0C2E2A] text-[#9FE7D6] hover:border-[#7BD5C2] hover:text-[#F5F7F5]'
+                }`}
+              >
+                {voice.listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+              </button>
+            )}
             <button
               type="submit"
               disabled={asking || question.trim().length < 2}
-              className="btn-mint rounded-[2px] px-4 py-2 text-[12px] min-h-[40px] disabled:opacity-50 inline-flex items-center gap-1.5"
+              className="btn-mint rounded-[3px] px-5 py-2.5 text-[13px] min-h-[44px] flex-shrink-0 disabled:opacity-50 inline-flex items-center gap-1.5"
             >
               {asking && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
               <span>{isAr ? 'إرسال' : 'Ask'}</span>
             </button>
           </form>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-[#7BD5C2]/15 mono-label text-[10px] text-[#9FE7D6]">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#7BD5C2]/15 mono-label text-[10.5px] text-[#9FE7D6]">
             <a href={membersLoginUrl} className="hover:text-[#F5F7F5] transition">
               {isAr ? 'دخول الأعضاء' : 'Members Login'}
             </a>

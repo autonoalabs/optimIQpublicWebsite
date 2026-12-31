@@ -101,7 +101,7 @@ export async function createZoomMeeting(input: ZoomMeetingInput): Promise<ZoomMe
         start_time: `${input.slotDate}T${hhmmss}`,
         duration: input.durationMinutes,
         timezone: input.timezone,
-        agenda: input.agenda || 'OptimIQ Consultus 30-minute introduction call.',
+        agenda: input.agenda || 'OptimIQ Consultus 20-minute introduction call.',
         settings: {
           waiting_room: true,
           join_before_host: false,

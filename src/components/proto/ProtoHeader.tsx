@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, BookOpen, Calendar, ChevronDown, Globe, LogIn, Menu, X } from 'lucide-react';
 import { AnimatedNineArcMark } from '@/components/AnimatedBrandMark';
+import { BrandWordmark } from '@/components/BrandMark';
 import { EASE_EDITORIAL, ScrollProgressRule } from '@/components/motion/MotionPrimitives';
 import { useLanguage } from '@/context/LanguageContext';
 import { useMembersPortalLoginUrl } from '@/context/RuntimeConfigContext';
@@ -125,11 +126,7 @@ export function ProtoHeader() {
               <AnimatedNineArcMark className="w-full h-full" />
             </div>
             <div className="min-w-0 flex flex-col">
-              <span className="serif-brand text-[15px] min-[420px]:text-[18px] sm:text-[22px] leading-none tracking-[-0.03em] whitespace-nowrap font-medium">
-                <span className="text-[#F5F7F5]">Optim</span>
-                <span className="text-[#7BD5C2] italic font-normal">IQ</span>{' '}
-                <span className="text-[#F5F7F5]">Consultus</span>
-              </span>
+              <BrandWordmark className="text-[16px] min-[420px]:text-[19px] sm:text-[22px] leading-none whitespace-nowrap" />
             </div>
           </Link>
 

@@ -43,13 +43,13 @@ const INSTANT_ANSWERS: Array<{
   },
   {
     match: /^(how do i apply as a consultant|apply as a consultant|apply as consultant|كيف أتقدم كمستشار|كيف اتقدم كمستشار)$/,
-    en: `**For Consultants, Advisors & PMs:**\n${PAGE_FAQS.consultants.items[0].aEn} Apply in 2 minutes on /for-consultants#form; we verify your email and phone first, then you complete your profile in the Members Portal.`,
-    ar: `**للمستشارين والخبراء ومديري المشاريع:**\n${PAGE_FAQS.consultants.items[0].aAr} قدّم طلبك في دقيقتين عبر /for-consultants#form ثم استكمل ملفك في بوابة الأعضاء.`,
+    en: `**For Consultants, Advisors & PMs:**\n${PAGE_FAQS.consultants.items[0].aEn} Apply in 2 minutes on /for-consultants#form; we email your temporary Members Portal password so you can set your own password and complete your profile at your own pace.`,
+    ar: `**للمستشارين والخبراء ومديري المشاريع:**\n${PAGE_FAQS.consultants.items[0].aAr} قدّموا طلبكم في دقيقتين عبر /for-consultants#form؛ وستصلكم كلمة المرور المؤقتة لبوابة الأعضاء عبر البريد الإلكتروني لإكمال ملفكم بالوتيرة التي تناسبكم.`,
   },
   {
     match: /^(what are the four certified levels|four certified levels|certified levels|ما هي مستويات الاعتماد|مستويات الاعتماد)$/,
-    en: `**Four OptimIQ Certified Levels:**\n${PAGE_FAQS.certified.items[1].aEn} See /certified for indicative "Who qualifies" ranges.`,
-    ar: `**مستويات اعتماد OptimIQ الأربعة:**\n${PAGE_FAQS.certified.items[1].aAr} اطّلع على /certified لمراجعة تفاصيل التأهل الاسترشادية.`,
+    en: `**Four OptimIQ Certified Levels:**\n${PAGE_FAQS.certified.items[1].aEn} Visit /certified to learn how each level reflects the depth and scale of delivered work.`,
+    ar: `**مستويات اعتماد OptimIQ الأربعة:**\n${PAGE_FAQS.certified.items[1].aAr} اطّلعوا على /certified للتعرّف على كيف يعكس كل مستوى عمق الأعمال وحجمها.`,
   },
   {
     match: /^(how do consulting firms partner|partner a firm|for consulting firms|كيف تتعاون شركات الاستشارات|شراكة شركة)$/,
@@ -99,9 +99,10 @@ export function makeCacheKey(
   hasRag: boolean,
   language: 'en' | 'ar',
   pageKey: FaqPageKey,
-  message: string
+  message: string,
+  audience: string = 'unspecified'
 ): string {
-  return `${hasRag ? 'rag' : 'base'}:${language}:${pageKey}:${normalizeQuery(message)}`;
+  return `${hasRag ? 'rag' : 'base'}:${language}:${audience}:${pageKey}:${normalizeQuery(message)}`;
 }
 
 export function getCachedAssistantAnswer(key: string): CachedAssistantAnswer | null {

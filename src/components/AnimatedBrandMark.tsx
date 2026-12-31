@@ -3,15 +3,17 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { EASE_EDITORIAL } from '@/components/motion/MotionPrimitives';
+import { NINE_ARC_BARS, NINE_ARC_DOTS } from '@/components/BrandMark';
 
 /**
- * Header-scale animated Nine Arc Rise emblem without perimeter dots —
- * plain solid outer circle line + subtle crosshair axes + 5 rising bars.
- * Draws on mount and replays periodically while respecting prefers-reduced-motion.
+ * Exact Brand Kit animated Nine Arc Rise primary mark:
+ * Paper #F4FBF9 ring + 9 Mint #7BD5C2 dots (crown dot bordered in Deep Teal #0C2E2A)
+ * + 5 pill-rounded rising arc bars (#2E8C77 -> #D8F8ED).
+ * Preserves exact brand geometry and colours while replaying a quiet entrance on an interval.
  */
 export function AnimatedNineArcMark({
   className = 'w-full h-full',
-  intervalMs = 9000,
+  intervalMs = 9500,
 }: {
   className?: string;
   intervalMs?: number;
@@ -29,27 +31,36 @@ export function AnimatedNineArcMark({
     return () => window.clearInterval(timer);
   }, [prefersReducedMotion, intervalMs]);
 
-  const bars = [
-    { x: 64, y: 144, h: 30, fill: '#2E8C77' },
-    { x: 87, y: 126, h: 48, fill: '#4AA892' },
-    { x: 110, y: 104, h: 70, fill: '#7BD5C2' },
-    { x: 133, y: 82, h: 92, fill: '#9FE7D6' },
-    { x: 156, y: 58, h: 116, fill: '#D8F8ED' },
-  ];
-
   if (prefersReducedMotion) {
     return (
       <svg
-        viewBox="0 0 240 240"
+        viewBox="0 0 120 120"
         className={className}
         role="img"
         aria-label="OptimIQ Consultus Nine Arc Rise Mark"
       >
-        <line x1="120" y1="22" x2="120" y2="218" stroke="rgba(123,213,194,0.18)" strokeWidth="2.5" />
-        <line x1="22" y1="120" x2="218" y2="120" stroke="rgba(123,213,194,0.18)" strokeWidth="2.5" />
-        <circle cx="120" cy="120" r="88" fill="none" stroke="#F5F7F5" strokeWidth="7" strokeOpacity="0.92" />
-        {bars.map((bar) => (
-          <rect key={bar.x} x={bar.x} y={bar.y} width="16" height={bar.h} rx="1.5" fill={bar.fill} />
+        <circle cx="60" cy="60" r="42" fill="none" stroke="#F4FBF9" strokeWidth="7.2" />
+        {NINE_ARC_BARS.map((bar) => (
+          <rect
+            key={bar.x}
+            x={bar.x}
+            y={bar.y}
+            width={bar.w}
+            height={bar.h}
+            rx={bar.w / 2}
+            fill={bar.dark}
+          />
+        ))}
+        {NINE_ARC_DOTS.map((dot, i) => (
+          <circle
+            key={i}
+            cx={dot.cx}
+            cy={dot.cy}
+            r={dot.isCrown ? 6.2 : 3.6}
+            fill="#7BD5C2"
+            stroke={dot.isCrown ? '#0C2E2A' : undefined}
+            strokeWidth={dot.isCrown ? 2.4 : undefined}
+          />
         ))}
       </svg>
     );
@@ -57,64 +68,60 @@ export function AnimatedNineArcMark({
 
   return (
     <svg
-      viewBox="0 0 240 240"
+      viewBox="0 0 120 120"
       className={className}
       role="img"
       aria-label="OptimIQ Consultus Nine Arc Rise Mark"
     >
       <g key={cycle}>
-        <motion.line
-          x1="120"
-          y1="22"
-          x2="120"
-          y2="218"
-          stroke="rgba(123,213,194,0.2)"
-          strokeWidth="2.5"
-          initial={{ pathLength: 0, opacity: 0.4 }}
-          animate={{ pathLength: 1, opacity: 1 }}
-          transition={{ duration: 0.8, ease: EASE_EDITORIAL }}
-        />
-        <motion.line
-          x1="22"
-          y1="120"
-          x2="218"
-          y2="120"
-          stroke="rgba(123,213,194,0.2)"
-          strokeWidth="2.5"
-          initial={{ pathLength: 0, opacity: 0.4 }}
-          animate={{ pathLength: 1, opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.08, ease: EASE_EDITORIAL }}
-        />
         <motion.circle
-          cx="120"
-          cy="120"
-          r="88"
+          cx="60"
+          cy="60"
+          r="42"
           fill="none"
-          stroke="#F5F7F5"
-          strokeWidth="7"
-          strokeOpacity="0.92"
+          stroke="#F4FBF9"
+          strokeWidth="7.2"
           initial={{ pathLength: 0, rotate: -90 }}
           animate={{ pathLength: 1, rotate: -90 }}
-          transition={{ duration: 1.15, delay: 0.14, ease: EASE_EDITORIAL }}
-          style={{ transformOrigin: '120px 120px' }}
+          transition={{ duration: 1.05, ease: EASE_EDITORIAL }}
+          style={{ transformOrigin: '60px 60px' }}
         />
-        {bars.map((bar, i) => (
+        {NINE_ARC_BARS.map((bar, i) => (
           <motion.rect
             key={bar.x}
             x={bar.x}
             y={bar.y}
-            width="16"
+            width={bar.w}
             height={bar.h}
-            rx="1.5"
-            fill={bar.fill}
+            rx={bar.w / 2}
+            fill={bar.dark}
             initial={{ scaleY: 0 }}
             animate={{ scaleY: 1 }}
             transition={{
-              duration: 0.62,
-              delay: 0.34 + i * 0.08,
+              duration: 0.56,
+              delay: 0.28 + i * 0.075,
               ease: EASE_EDITORIAL,
             }}
-            style={{ transformOrigin: `${bar.x + 8}px ${bar.y + bar.h}px` }}
+            style={{ transformOrigin: `${bar.x + bar.w / 2}px ${bar.y + bar.h}px` }}
+          />
+        ))}
+        {NINE_ARC_DOTS.map((dot, i) => (
+          <motion.circle
+            key={i}
+            cx={dot.cx}
+            cy={dot.cy}
+            r={dot.isCrown ? 6.2 : 3.6}
+            fill="#7BD5C2"
+            stroke={dot.isCrown ? '#0C2E2A' : undefined}
+            strokeWidth={dot.isCrown ? 2.4 : undefined}
+            initial={{ opacity: 0, scale: 0.55 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{
+              duration: 0.34,
+              delay: 0.52 + i * 0.045,
+              ease: EASE_EDITORIAL,
+            }}
+            style={{ transformOrigin: `${dot.cx}px ${dot.cy}px` }}
           />
         ))}
       </g>

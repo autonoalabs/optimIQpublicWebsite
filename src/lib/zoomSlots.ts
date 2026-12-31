@@ -17,8 +17,8 @@ export interface PublicZoomSlot {
 
 const DEFAULT_TIMEZONE = 'Asia/Dubai'; // GST (UTC+4)
 const DEFAULT_WEEKEND_SLOTS: ReadonlyArray<{ start: string; end: string; label: string }> = [
-  { start: '10:00:00', end: '10:30:00', label: 'Morning Call' },
-  { start: '15:00:00', end: '15:30:00', label: 'Afternoon Call' },
+  { start: '10:00:00', end: '10:20:00', label: 'Morning Call' },
+  { start: '15:00:00', end: '15:20:00', label: 'Afternoon Call' },
 ];
 
 let lastSeedCheckAt = 0;
@@ -171,5 +171,5 @@ export function computeDurationMinutes(startTime: string, endTime: string): numb
   const [sh, sm] = startTime.slice(0, 5).split(':').map(Number);
   const [eh, em] = endTime.slice(0, 5).split(':').map(Number);
   const diff = eh * 60 + em - (sh * 60 + sm);
-  return diff > 0 ? diff : 30;
+  return diff > 0 ? diff : 20;
 }

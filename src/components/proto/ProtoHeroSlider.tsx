@@ -62,8 +62,10 @@ export function ProtoHeroSlider({
   const prefersReducedMotion = useReducedMotion();
   const [slideIdx, setSlideIdx] = useState(0);
   const [bgPaused, setBgPaused] = useState(false);
+  const [heroHovered, setHeroHovered] = useState(false);
   const heroRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const AUTO_SLIDE_MS = 10_000;
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -91,6 +93,18 @@ export function ProtoHeroSlider({
     }
   }, [bgPaused, showVideo]);
 
+  // Slow, calm auto-advance (10s per slide) so visitors have plenty of time to read.
+  // Automatically pauses on hover, keyboard focus, hidden tab, or reduced-motion preference.
+  useEffect(() => {
+    if (!hasSlider || prefersReducedMotion || heroHovered) return;
+    const timer = window.setTimeout(() => {
+      if (!document.hidden) {
+        setSlideIdx((prev) => (prev + 1) % slides.length);
+      }
+    }, AUTO_SLIDE_MS);
+    return () => window.clearTimeout(timer);
+  }, [hasSlider, prefersReducedMotion, heroHovered, slideIdx, slides.length]);
+
   const goPrev = () => setSlideIdx((prev) => (prev + slides.length - 1) % slides.length);
   const goNext = () => setSlideIdx((prev) => (prev + 1) % slides.length);
 
@@ -104,6 +118,14 @@ export function ProtoHeroSlider({
   return (
     <section
       ref={heroRef}
+      onMouseEnter={() => setHeroHovered(true)}
+      onMouseLeave={() => setHeroHovered(false)}
+      onFocus={() => setHeroHovered(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          setHeroHovered(false);
+        }
+      }}
       onKeyDown={(e) => {
         if (!hasSlider) return;
         if (e.key === 'ArrowRight') {
@@ -334,13 +356,21 @@ export function ProtoHeroSlider({
                     aria-current={idx === safeIdx ? 'true' : undefined}
                     className="group py-3 min-h-[28px] flex items-center flex-1 focus:outline-none"
                   >
-                    <span
-                      className={`block h-[2px] w-full transition-colors duration-300 ${
-                        idx === safeIdx
-                          ? 'bg-[#7BD5C2]'
-                          : 'bg-[#7BD5C2]/30 group-hover:bg-[#7BD5C2]/65'
-                      }`}
-                    />
+                    <span className="relative block h-[2px] w-full bg-[#7BD5C2]/30 group-hover:bg-[#7BD5C2]/65 overflow-hidden transition-colors duration-300">
+                      {idx === safeIdx && (
+                        prefersReducedMotion || heroHovered ? (
+                          <span className="block h-full w-full bg-[#7BD5C2]" />
+                        ) : (
+                          <motion.span
+                            key={`progress-${safeIdx}`}
+                            initial={{ scaleX: 0 }}
+                            animate={{ scaleX: 1 }}
+                            transition={{ duration: AUTO_SLIDE_MS / 1000, ease: 'linear' }}
+                            className="block h-full w-full bg-[#7BD5C2] origin-left rtl:origin-right"
+                          />
+                        )
+                      )}
+                    </span>
                   </button>
                 ))}
               </div>
@@ -381,7 +411,7 @@ export function ProtoHeroSlider({
                   ? isAr ? 'تشغيل الخلفية' : 'Play background loop'
                   : isAr ? 'إيقاف الخلفية' : 'Pause background loop'
               }
-              className="w-11 h-11 flex-shrink-0 rounded-[2px] border border-[#7BD5C2]/30 bg-[#061A17]/55 backdrop-blur-sm text-[#C6DCD5] hover:text-[#7BD5C2] hover:border-[#7BD5C2] transition flex items-center justify-center"
+              className="me-14 sm:me-16 w-11 h-11 flex-shrink-0 rounded-[2px] border border-[#7BD5C2]/30 bg-[#061A17]/55 backdrop-blur-sm text-[#C6DCD5] hover:text-[#7BD5C2] hover:border-[#7BD5C2] transition flex items-center justify-center"
             >
               {bgPaused ? <Play className="w-3.5 h-3.5 fill-current ms-0.5" /> : <Pause className="w-3.5 h-3.5" />}
             </button>

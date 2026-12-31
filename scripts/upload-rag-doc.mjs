@@ -53,13 +53,27 @@ async function main() {
     console.log(`Using existing store: ${storeName}`);
   }
 
+const MIME_BY_EXT = {
+  '.md': 'text/markdown',
+  '.markdown': 'text/markdown',
+  '.txt': 'text/plain',
+  '.pdf': 'application/pdf',
+  '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  '.doc': 'application/msword',
+  '.json': 'application/json',
+  '.csv': 'text/csv',
+  '.html': 'text/html',
+};
+
   for (const filePath of files) {
     const displayName = path.basename(filePath);
-    console.log(`Uploading & indexing "${displayName}"...`);
+    const ext = path.extname(filePath).toLowerCase();
+    const mimeType = MIME_BY_EXT[ext];
+    console.log(`Uploading & indexing "${displayName}"${mimeType ? ` (${mimeType})` : ''}...`);
     let operation = await ai.fileSearchStores.uploadToFileSearchStore({
       file: filePath,
       fileSearchStoreName: storeName,
-      config: { displayName },
+      config: mimeType ? { displayName, mimeType } : { displayName },
     });
 
     while (!operation.done) {

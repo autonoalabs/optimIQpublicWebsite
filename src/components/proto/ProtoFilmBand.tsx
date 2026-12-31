@@ -141,9 +141,9 @@ export function ProtoFilmBand({
 
   if (layout === 'wide') {
     return (
-      <section id={id} className={`py-20 lg:py-28 ${sectionBg} scroll-mt-24`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 lg:space-y-12">
-          <EditorialReveal className="max-w-3xl mx-auto text-center space-y-4">
+      <section id={id} className={`py-7 lg:py-9 ${sectionBg} scroll-mt-[104px]`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 lg:space-y-5">
+          <EditorialReveal className="max-w-3xl mx-auto text-center space-y-2">
             {eyebrow && (
               <div className="flex items-center justify-center gap-3">
                 <span
@@ -164,7 +164,7 @@ export function ProtoFilmBand({
               </div>
             )}
             <h2
-              className={`serif-brand text-3xl sm:text-[3rem] leading-[1.06] font-normal ${
+              className={`serif-brand text-3xl sm:text-[2.35rem] lg:text-[2.6rem] leading-[1.06] font-normal ${
                 isDark ? 'text-[#F5F7F5]' : 'text-[#061A17]'
               }`}
             >
@@ -179,13 +179,13 @@ export function ProtoFilmBand({
               )}
             </h2>
             {subtitle && (
-              <p className={`text-[15.5px] sm:text-[16px] ${isDark ? 'text-[#C6DCD5]' : 'text-[#47615A]'}`}>
+              <p className={`text-[14.5px] sm:text-[15px] ${isDark ? 'text-[#C6DCD5]' : 'text-[#47615A]'}`}>
                 {subtitle}
               </p>
             )}
           </EditorialReveal>
 
-          <div className="max-w-5xl mx-auto">{filmCard}</div>
+          <div className="max-w-[780px] mx-auto">{filmCard}</div>
         </div>
       </section>
     );

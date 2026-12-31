@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { NineArcRiseMark, NineDotsTrail } from '@/components/BrandMark';
+import { BrandTagline, BrandWordmark, NineArcRiseMark, NineDotsTrail } from '@/components/BrandMark';
 import { useLanguage } from '@/context/LanguageContext';
 import { useMembersPortalLoginUrl } from '@/context/RuntimeConfigContext';
 import { SITE_CONFIG } from '@/config/siteConfig';
@@ -19,18 +19,14 @@ export function ProtoFooter() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-24 sm:pb-20 space-y-12">
         <div className="grid md:grid-cols-12 gap-10 pb-12 border-b border-[#7BD5C2]/15">
           <div className="md:col-span-4 space-y-5">
-            <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 flex-shrink-0">
-                <NineArcRiseMark className="w-full h-full" />
-              </div>
-              <div>
-                <div className="serif-brand text-2xl font-medium text-[#F5F7F5]">
-                  Optim<span className="text-[#7BD5C2] italic font-normal">IQ</span> Consultus
+            <div className="flex flex-col items-start gap-3">
+              <div className="flex items-center gap-3.5">
+                <div className="w-12 h-12 flex-shrink-0">
+                  <NineArcRiseMark className="w-full h-full" />
                 </div>
-                <div className="mono-label text-[9px] text-[#9EB9B0] mt-1">
-                  {isAr
-                    ? 'خبرة عالمية · تأثير مترابط · نتائج مُحسَّنة'
-                    : 'Global Expertise · Connected Impact · Optimized Results'}
+                <div className="flex flex-col">
+                  <BrandWordmark className="text-[24px] leading-[1.08]" />
+                  <BrandTagline isAr={isAr} className="text-[10.5px] leading-[1.35] mt-1" />
                 </div>
               </div>
             </div>
@@ -151,9 +147,9 @@ export function ProtoFooter() {
         <div
           aria-hidden="true"
           dir="ltr"
-          className="select-none pointer-events-none serif-brand text-[clamp(2.4rem,9.2vw,8.4rem)] leading-[0.88] tracking-[-0.04em] text-[#F5F7F5]/[0.045] font-medium text-center py-2 px-2 whitespace-nowrap overflow-hidden"
+          className="select-none pointer-events-none serif-brand text-[clamp(2.4rem,9.2vw,8.4rem)] leading-[0.88] tracking-[-0.03em] text-[#F4FBF9]/[0.045] font-normal text-center py-2 px-2 whitespace-nowrap overflow-hidden"
         >
-          Optim<span className="italic">IQ</span> Consultus
+          OptimIQ Consultus
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 pt-4 pe-12 sm:pe-16 border-t border-[#7BD5C2]/15 text-[11px] text-[#8FB0A6]">
