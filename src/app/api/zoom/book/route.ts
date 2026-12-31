@@ -15,11 +15,13 @@ import {
 } from '@/lib/meetingProvider';
 import { upsertProspect } from '@/lib/prospects';
 import {
+  canonicalizeEmail,
   checkRateLimit,
   getClientIp,
   isBotSubmission,
   isPayloadTooLarge,
   verifySameOrigin,
+  verifyTurnstileToken,
 } from '@/lib/security';
 import {
   computeDurationMinutes,
@@ -81,11 +83,25 @@ export async function POST(req: NextRequest) {
       isBotSubmission({
         websiteHp: typeof body.websiteHp === 'string' ? body.websiteHp : undefined,
         formLoadedAt: typeof body.formLoadedAt === 'number' ? body.formLoadedAt : undefined,
+        minElapsedMs: 2000,
       })
     ) {
       return NextResponse.json(
         { ok: false, error: 'Booking rejected by automated spam protection.' },
         { status: 400 }
+      );
+    }
+
+    const turnstileOk = await verifyTurnstileToken(
+      body && typeof body === 'object' && typeof body.turnstileToken === 'string'
+        ? body.turnstileToken
+        : undefined,
+      ip
+    );
+    if (!turnstileOk) {
+      return NextResponse.json(
+        { ok: false, error: 'Verification check failed. Please try again.' },
+        { status: 403 }
       );
     }
 
@@ -103,6 +119,21 @@ export async function POST(req: NextRequest) {
 
     const data = parsed.data;
     const normalizedEmail = data.email.toLowerCase();
+    const { canonical: canonicalMailbox } = canonicalizeEmail(normalizedEmail);
+    const mailboxRate = checkRateLimit(
+      `zoom:book:mailbox:${canonicalMailbox}`,
+      2,
+      60 * 60 * 1000
+    );
+    if (!mailboxRate.allowed) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: 'Too many recent booking attempts for this email address. Please wait before trying again.',
+        },
+        { status: 429, headers: { 'Retry-After': String(mailboxRate.retryAfterSec) } }
+      );
+    }
     const resolved = resolveBookingProvider();
     const activeProvider = resolved === 'calendly' ? 'zoom' : resolved;
     const providerLabel = getProviderLabel(activeProvider);

@@ -5,12 +5,14 @@ import { DuplicateEmailError, createUser } from '@/lib/createUser';
 import { sendWelcomeTempPasswordEmail } from '@/lib/email';
 import { upsertProspect } from '@/lib/prospects';
 import {
+  canonicalizeEmail,
   checkRateLimit,
   getClientIp,
   isBotSubmission,
   isPayloadTooLarge,
   isSafeProfileUrl,
   verifySameOrigin,
+  verifyTurnstileToken,
 } from '@/lib/security';
 
 const langSchema = z.enum(['en', 'ar']).default('en');
@@ -119,11 +121,25 @@ export async function POST(req: NextRequest) {
       isBotSubmission({
         websiteHp: typeof body.websiteHp === 'string' ? body.websiteHp : undefined,
         formLoadedAt: typeof body.formLoadedAt === 'number' ? body.formLoadedAt : undefined,
+        minElapsedMs: 2000,
       })
     ) {
       return NextResponse.json(
         { ok: false, error: 'Submission rejected by automated spam protection.' },
         { status: 400 }
+      );
+    }
+
+    const turnstileOk = await verifyTurnstileToken(
+      body && typeof body === 'object' && typeof body.turnstileToken === 'string'
+        ? body.turnstileToken
+        : undefined,
+      ip
+    );
+    if (!turnstileOk) {
+      return NextResponse.json(
+        { ok: false, error: 'Verification check failed. Please try again.' },
+        { status: 403 }
       );
     }
 
@@ -141,6 +157,42 @@ export async function POST(req: NextRequest) {
     }
 
     const data = parsed.data;
+    // Per-canonical-mailbox rate limit + global hourly registration safety valve
+    const submittedEmail =
+      data.kind === 'contact' || data.kind === 'concept_note'
+        ? data.email
+        : data.workEmail;
+    const { canonical: canonicalMailbox } = canonicalizeEmail(submittedEmail);
+    const mailboxRate = checkRateLimit(
+      `submissions:mailbox:${data.kind}:${canonicalMailbox}`,
+      data.kind === 'contact' || data.kind === 'concept_note' ? 3 : 2,
+      60 * 60 * 1000
+    );
+    if (!mailboxRate.allowed) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            'Too many recent requests for this email address. Please wait before trying again.',
+        },
+        { status: 429, headers: { 'Retry-After': String(mailboxRate.retryAfterSec) } }
+      );
+    }
+
+    if (data.kind === 'client' || data.kind === 'consultant' || data.kind === 'firm') {
+      const globalCap = Math.max(10, Number(process.env.MAX_REGISTRATIONS_PER_HOUR || 40));
+      const globalRate = checkRateLimit('submissions:global:registrations', globalCap, 60 * 60 * 1000);
+      if (!globalRate.allowed) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: 'Registration is temporarily busy. Please try again shortly.',
+          },
+          { status: 429, headers: { 'Retry-After': String(globalRate.retryAfterSec) } }
+        );
+      }
+    }
+
     let insertId = 0;
 
     if (data.kind === 'client') {

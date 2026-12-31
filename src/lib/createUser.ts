@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import type { ResultSetHeader, RowDataPacket } from 'mysql2/promise';
 import { getPool } from '@/lib/db';
 import { markProspectInactiveByRegistration } from '@/lib/prospects';
+import { canonicalizeEmail } from '@/lib/security';
 
 export type UserType = 'consultant' | 'firm' | 'client';
 
@@ -140,11 +141,37 @@ export async function createUser(payload: CreateUserPayload): Promise<CreateUser
   try {
     await conn.beginTransaction();
 
-    // 1. Reject duplicate email
-    const [existingUsers] = await conn.execute<RowDataPacket[]>(
-      'SELECT id FROM users WHERE email = ? LIMIT 1',
-      [email]
-    );
+    // 1. Reject duplicate email OR canonical mailbox alias (blocks Gmail `+alias` & dot tricks)
+    const canon = canonicalizeEmail(email);
+    let existingUsers: RowDataPacket[];
+    if (canon.isGmail) {
+      [existingUsers] = await conn.execute<RowDataPacket[]>(
+        `SELECT id FROM users
+          WHERE LOWER(email) = ?
+             OR (
+               LOWER(SUBSTRING_INDEX(email, '@', -1)) IN ('gmail.com', 'googlemail.com')
+               AND REPLACE(SUBSTRING_INDEX(SUBSTRING_INDEX(LOWER(email), '@', 1), '+', 1), '.', '') = ?
+             )
+          LIMIT 1`,
+        [email, canon.localBase]
+      );
+    } else if (canon.isPlusAliasProvider) {
+      [existingUsers] = await conn.execute<RowDataPacket[]>(
+        `SELECT id FROM users
+          WHERE LOWER(email) = ?
+             OR (
+               LOWER(SUBSTRING_INDEX(email, '@', -1)) = ?
+               AND SUBSTRING_INDEX(SUBSTRING_INDEX(LOWER(email), '@', 1), '+', 1) = ?
+             )
+          LIMIT 1`,
+        [email, canon.domain, canon.localBase]
+      );
+    } else {
+      [existingUsers] = await conn.execute<RowDataPacket[]>(
+        'SELECT id FROM users WHERE LOWER(email) = ? LIMIT 1',
+        [email]
+      );
+    }
     if (existingUsers.length > 0) {
       throw new DuplicateEmailError(email);
     }
