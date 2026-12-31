@@ -65,7 +65,7 @@ export function ProtoHeroSlider({
   const [heroHovered, setHeroHovered] = useState(false);
   const heroRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const AUTO_SLIDE_MS = 10_000;
+  const AUTO_SLIDE_MS = 6_500;
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -334,19 +334,38 @@ export function ProtoHeroSlider({
           </div>
         </motion.div>
 
-        {/* Bottom rail: strictly manual slider controls + subtle background loop pause/play toggle */}
+        {/* Bottom rail: manual slider controls + unmistakable auto-slide progress sweep */}
         <div
-          className={`flex items-center gap-4 pt-5 ${
-            hasSlider ? 'justify-between border-t border-[#7BD5C2]/22' : 'justify-end'
+          className={`relative flex items-center gap-4 pt-5 ${
+            hasSlider ? 'justify-between border-t border-[#7BD5C2]/20' : 'justify-end'
           }`}
         >
+          {hasSlider && !prefersReducedMotion && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-[-1px] inset-x-0 h-[2px] overflow-hidden"
+            >
+              {heroHovered ? (
+                <span className="block h-full w-full bg-[#7BD5C2]/35" />
+              ) : (
+                <motion.span
+                  key={`rail-progress-${safeIdx}`}
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: AUTO_SLIDE_MS / 1000, ease: 'linear' }}
+                  className="block h-full w-full bg-[#7BD5C2] shadow-[0_0_10px_rgba(123,213,194,0.65)] origin-left rtl:origin-right"
+                />
+              )}
+            </div>
+          )}
+
           {hasSlider && (
             <div className="flex items-center gap-4 flex-1 min-w-0 max-w-[680px]">
               <span className="mono-label text-[11px] text-[#7BD5C2] flex-shrink-0" dir="ltr">
                 {String(safeIdx + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
               </span>
 
-              <div className="flex items-center gap-1.5 flex-1 max-w-[200px]">
+              <div className="flex items-center gap-2 flex-1 max-w-[260px]">
                 {slides.map((_, idx) => (
                   <button
                     key={idx}
@@ -356,7 +375,10 @@ export function ProtoHeroSlider({
                     aria-current={idx === safeIdx ? 'true' : undefined}
                     className="group py-3 min-h-[28px] flex items-center flex-1 focus:outline-none"
                   >
-                    <span className="relative block h-[2px] w-full bg-[#7BD5C2]/30 group-hover:bg-[#7BD5C2]/65 overflow-hidden transition-colors duration-300">
+                    <span className="relative block h-[3px] w-full rounded-full bg-[#7BD5C2]/25 group-hover:bg-[#7BD5C2]/55 overflow-hidden transition-colors duration-300">
+                      {idx < safeIdx && (
+                        <span className="block h-full w-full bg-[#7BD5C2]/65" />
+                      )}
                       {idx === safeIdx && (
                         prefersReducedMotion || heroHovered ? (
                           <span className="block h-full w-full bg-[#7BD5C2]" />
@@ -366,7 +388,7 @@ export function ProtoHeroSlider({
                             initial={{ scaleX: 0 }}
                             animate={{ scaleX: 1 }}
                             transition={{ duration: AUTO_SLIDE_MS / 1000, ease: 'linear' }}
-                            className="block h-full w-full bg-[#7BD5C2] origin-left rtl:origin-right"
+                            className="block h-full w-full bg-[#7BD5C2] origin-left rtl:origin-right shadow-[0_0_8px_rgba(123,213,194,0.85)]"
                           />
                         )
                       )}
@@ -374,6 +396,12 @@ export function ProtoHeroSlider({
                   </button>
                 ))}
               </div>
+
+              {heroHovered && !prefersReducedMotion && (
+                <span className="hidden sm:inline mono-label text-[9.5px] text-[#9FE7D6]/85 flex-shrink-0">
+                  {isAr ? 'موقوف مؤقتاً' : 'Paused'}
+                </span>
+              )}
 
               <div className="flex items-center gap-1 flex-shrink-0">
                 <button
