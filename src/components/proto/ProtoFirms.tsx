@@ -209,8 +209,8 @@ export function ProtoFirms() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="space-y-3">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
-              <span className="mono-label text-[10px] text-[#1E6C5D]">
+              <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'التحدي ← الحل' : 'Challenge → Resolution'}
               </span>
             </div>
@@ -249,8 +249,8 @@ export function ProtoFirms() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <EditorialReveal className="max-w-3xl space-y-3">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
-              <span className="mono-label text-[10px] text-[#1E6C5D]">
+              <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'حاسبة الفرص الفائتة' : 'Missed Work Calculator'}
               </span>
             </div>
@@ -318,8 +318,8 @@ export function ProtoFirms() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-5 space-y-5">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-px bg-[#7BD5C2]" aria-hidden="true" />
-              <span className="mono-label text-[10px] text-[#7BD5C2]">
+              <span className="w-5 h-[2px] bg-[#7BD5C2] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#F4FBF9]">
                 {isAr ? 'حلقة النمو' : 'The Growth Loop'}
               </span>
             </div>
@@ -400,8 +400,8 @@ export function ProtoFirms() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-20 items-start">
           <EditorialReveal className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
-              <span className="mono-label text-[10px] text-[#1E6C5D]">
+              <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'تسجيل الشركاء' : 'Firm Enquiry Form'}
               </span>
             </div>
@@ -430,7 +430,7 @@ export function ProtoFirms() {
 
             <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
               <div>
-                <label htmlFor="f-ffirm" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                <label htmlFor="f-ffirm" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'اسم الشركة *' : 'Firm name *'}
                 </label>
                 <input
@@ -444,7 +444,7 @@ export function ProtoFirms() {
                 />
               </div>
               <div>
-                <label htmlFor="f-fname" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                <label htmlFor="f-fname" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'اسمك والمسمى الوظيفي *' : 'Your name & title *'}
                 </label>
                 <input
@@ -461,7 +461,7 @@ export function ProtoFirms() {
 
             <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
               <div>
-                <label htmlFor="f-femail" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                <label htmlFor="f-femail" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'البريد الإلكتروني *' : 'Email *'}
                 </label>
                 <input
@@ -475,7 +475,7 @@ export function ProtoFirms() {
                 />
               </div>
               <div>
-                <label htmlFor="f-fphone" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                <label htmlFor="f-fphone" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'الهاتف / واتساب *' : 'Phone / WhatsApp *'}
                 </label>
                 <input
@@ -514,7 +514,7 @@ export function ProtoFirms() {
 
             <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
               <div>
-                <label htmlFor="f-farea" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                <label htmlFor="f-farea" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'المجال الرئيسي' : 'Main area'}
                 </label>
                 <select
@@ -532,7 +532,7 @@ export function ProtoFirms() {
                 </select>
               </div>
               <div>
-                <label htmlFor="f-fsize" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                <label htmlFor="f-fsize" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'حجم الشركة' : 'Firm size'}
                 </label>
                 <select
@@ -552,7 +552,7 @@ export function ProtoFirms() {
             </div>
 
             <div>
-              <label htmlFor="f-fmore" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+              <label htmlFor="f-fmore" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                 {isAr ? 'أي تفاصيل أخرى؟' : 'Anything else?'}
               </label>
               <textarea

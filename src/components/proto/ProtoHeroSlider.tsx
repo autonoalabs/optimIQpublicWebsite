@@ -6,8 +6,6 @@ import {
   AnimatePresence,
   motion,
   useReducedMotion,
-  useScroll,
-  useTransform,
 } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
 import {
@@ -66,15 +64,6 @@ export function ProtoHeroSlider({
   const heroRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const AUTO_SLIDE_MS = 6_500;
-
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  });
-  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '10%']);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.88], [1, 0.38]);
-  const mediaY = useTransform(scrollYProgress, [0, 1], ['0%', '10%']);
-  const mediaScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
 
   const hasSlider = slides.length > 1;
   const safeIdx = slideIdx % slides.length;
@@ -141,10 +130,9 @@ export function ProtoHeroSlider({
       className="surface-dark editorial-grid-dark relative overflow-hidden border-b border-[#7BD5C2]/20 min-h-[540px] lg:min-h-[clamp(580px,78vh,760px)] flex flex-col"
     >
       {/* Layer 1: Full-bleed background ambient loop video / animation / still fallback */}
-      <motion.div
+      <div
         aria-hidden="true"
-        style={prefersReducedMotion ? undefined : { y: mediaY, scale: mediaScale }}
-        className="absolute inset-0 z-0 overflow-hidden pointer-events-none will-change-transform"
+        className="absolute inset-0 z-0 overflow-hidden pointer-events-none"
       >
         {backgroundNode ? (
           <div className="w-full h-full">{backgroundNode}</div>
@@ -183,16 +171,15 @@ export function ProtoHeroSlider({
           className="absolute inset-0"
           style={{ background: verticalVignette }}
         />
-      </motion.div>
+      </div>
 
       {/* Layer 3: Subtle pointer-reactive mint depth spotlight */}
       <AmbientSpotlight size={680} color="rgba(123, 213, 194, 0.1)" />
 
       {/* Layer 4: Start-aligned editorial overlay content (opposite half breathes for background motion) */}
       <div className="relative z-10 flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20 flex flex-col justify-between gap-10">
-        <motion.div
-          style={prefersReducedMotion ? undefined : { y: textY, opacity: textOpacity }}
-          className="w-full max-w-[680px] flex-1 flex flex-col justify-center will-change-transform"
+        <div
+          className="w-full max-w-[680px] flex-1 flex flex-col justify-center"
         >
           {hasTabs && (
             <div
@@ -252,10 +239,10 @@ export function ProtoHeroSlider({
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: 1 }}
                     transition={{ duration: 0.5, ease: EASE_EDITORIAL }}
-                    className="w-7 h-px bg-[#7BD5C2] origin-left rtl:origin-right"
+                    className="w-5 h-[2px] bg-[#7BD5C2] origin-left rtl:origin-right flex-shrink-0"
                     aria-hidden="true"
                   />
-                  <span className="mono-label text-[10px] sm:text-[11px] text-[#7BD5C2]">
+                  <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#F4FBF9]">
                     {activeSlide.eye}
                   </span>
                 </motion.div>
@@ -332,7 +319,7 @@ export function ProtoHeroSlider({
               </motion.div>
             </AnimatePresence>
           </div>
-        </motion.div>
+        </div>
 
         {/* Bottom rail: manual slider controls + unmistakable auto-slide progress sweep */}
         <div

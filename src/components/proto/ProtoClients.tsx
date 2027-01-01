@@ -212,8 +212,8 @@ export function ProtoClients() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <EditorialReveal className="max-w-2xl space-y-3">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
-              <span className="mono-label text-[10px] text-[#1E6C5D]">
+              <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'لماذا التكلفة أقل' : 'Why It Costs Less'}
               </span>
             </div>
@@ -400,8 +400,9 @@ export function ProtoClients() {
           </div>
 
           <div className="space-y-4">
-            <div className="mono-label text-[10px] text-[#1E6C5D]">
-              {isAr ? 'ميزة OptimIQ' : 'The OptimIQ advantage'}
+            <div className="inline-flex items-center gap-2.5 text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+              <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+              <span>{isAr ? 'ميزة OptimIQ' : 'The OptimIQ advantage'}</span>
             </div>
             <div className="grid md:grid-cols-3 gap-10 border-t border-[#C6D4CE] pt-7">
               {[
@@ -428,8 +429,8 @@ export function ProtoClients() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <EditorialReveal className="max-w-2xl space-y-3">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
-              <span className="mono-label text-[10px] text-[#1E6C5D]">
+              <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'حاسبة القيمة' : 'Value Calculator'}
               </span>
             </div>
@@ -496,8 +497,8 @@ export function ProtoClients() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
-                <span className="mono-label text-[10px] text-[#1E6C5D]">
+                <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                   {isAr ? 'تسعة مجالات' : 'Nine Areas'}
                 </span>
               </div>
@@ -549,8 +550,8 @@ export function ProtoClients() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-20 items-start">
           <EditorialReveal className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
-              <span className="mono-label text-[10px] text-[#1E6C5D]">
+              <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'نموذج المتطلبات' : 'Requirement Form'}
               </span>
             </div>
@@ -581,7 +582,7 @@ export function ProtoClients() {
 
             <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
               <div>
-                <label htmlFor="c-fname" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                <label htmlFor="c-fname" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'الاسم الكامل *' : 'Full name *'}
                 </label>
                 <input
@@ -595,7 +596,7 @@ export function ProtoClients() {
                 />
               </div>
               <div>
-                <label htmlFor="c-femail" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                <label htmlFor="c-femail" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'البريد الإلكتروني للعمل *' : 'Work email *'}
                 </label>
                 <input
@@ -612,7 +613,7 @@ export function ProtoClients() {
 
             <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
               <div>
-                <label htmlFor="c-fphone" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                <label htmlFor="c-fphone" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'رقم الهاتف / واتساب *' : 'Phone / WhatsApp *'}
                 </label>
                 <input
@@ -626,7 +627,7 @@ export function ProtoClients() {
                 />
               </div>
               <div>
-                <label htmlFor="c-forg" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                <label htmlFor="c-forg" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'المؤسسة *' : 'Organization *'}
                 </label>
                 <input
@@ -664,7 +665,7 @@ export function ProtoClients() {
             </fieldset>
 
             <div>
-              <label htmlFor="c-farea" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+              <label htmlFor="c-farea" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                 {isAr ? 'المجال' : 'Area'}
               </label>
               <select
@@ -683,7 +684,7 @@ export function ProtoClients() {
             </div>
 
             <div>
-              <label htmlFor="c-fsolve" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+              <label htmlFor="c-fsolve" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                 {isAr ? 'ما الذي تريد حله؟' : 'What do you want to solve?'}
               </label>
               <textarea

@@ -5,14 +5,12 @@ import {
   AnimatePresence,
   MotionConfig,
   motion,
-  useAnimationFrame,
   useInView,
   useMotionValue,
   useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
-  useVelocity,
 } from 'framer-motion';
 
 /** Shared architectural easing curve (fast entry, calm precision settle). */
@@ -22,20 +20,15 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }
 
-/** Razor-thin scroll progress hairline anchored to the sticky header. */
+/** Razor-thin scroll progress hairline anchored to the sticky header (direct GPU scaleX, zero spring lag). */
 export function ScrollProgressRule() {
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 240,
-    damping: 32,
-    restDelta: 0.001,
-  });
 
   return (
     <motion.div
       aria-hidden="true"
-      className="h-[2px] w-full origin-left rtl:origin-right bg-[#7BD5C2]"
-      style={{ scaleX }}
+      className="h-[2px] w-full origin-left rtl:origin-right bg-[#7BD5C2] will-change-transform"
+      style={{ scaleX: scrollYProgress }}
     />
   );
 }
@@ -191,7 +184,7 @@ export function MagneticTrigger({
   );
 }
 
-/** Continuous scroll-velocity-reactive horizontal marquee (reverses smoothly on scroll-up). */
+/** Pure GPU CSS horizontal marquee (zero JS animation frames during scroll, pauses smoothly on hover). */
 export function VelocityMarquee({
   children,
   baseVelocity = 18,
@@ -204,57 +197,35 @@ export function VelocityMarquee({
   className?: string;
 }) {
   const prefersReduced = useReducedMotion();
-  const baseX = useMotionValue(0);
-  const { scrollY } = useScroll();
-  const scrollVelocity = useVelocity(scrollY);
-  const smoothVelocity = useSpring(scrollVelocity, { damping: 50, stiffness: 320 });
-  const velocityFactor = useTransform(smoothVelocity, [0, 1200], [0, 2.8], { clamp: false });
-  const directionRef = useRef(1);
-  const pausedRef = useRef(false);
-
-  useAnimationFrame((_, delta) => {
-    if (prefersReduced || pausedRef.current) return;
-    const dt = Math.min(delta, 50) / 1000;
-    const vFactor = velocityFactor.get();
-    if (vFactor < -0.05) directionRef.current = -1;
-    else if (vFactor > 0.05) directionRef.current = 1;
-
-    const dirSign = isAr ? 1 : -1;
-    let moveBy = dirSign * directionRef.current * (baseVelocity * 0.14) * dt;
-    moveBy += dirSign * Math.sign(directionRef.current) * Math.min(Math.abs(vFactor), 3.5) * 2.2 * dt;
-
-    let next = baseX.get() + moveBy;
-    if (isAr) {
-      if (next >= 50) next -= 50;
-      if (next < 0) next += 50;
-    } else {
-      if (next <= -50) next += 50;
-      if (next > 0) next -= 50;
-    }
-    baseX.set(next);
-  });
-
-  const x = useTransform(baseX, (v) => `${v}%`);
+  const [paused, setPaused] = useState(false);
+  const durationSec = Math.max(22, Math.round(780 / Math.max(8, baseVelocity)));
 
   return (
     <div
       className={`overflow-hidden ${className}`}
-      onMouseEnter={() => {
-        pausedRef.current = true;
-      }}
-      onMouseLeave={() => {
-        pausedRef.current = false;
-      }}
+      style={{ contain: 'layout paint' }}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
     >
-      <motion.div
-        style={prefersReduced ? undefined : { x }}
+      <div
         className="flex w-max items-center will-change-transform"
+        style={
+          prefersReduced
+            ? undefined
+            : {
+                animationName: isAr ? 'marqueeScrollRtl' : 'marqueeScroll',
+                animationDuration: `${durationSec}s`,
+                animationTimingFunction: 'linear',
+                animationIterationCount: 'infinite',
+                animationPlayState: paused ? 'paused' : 'running',
+              }
+        }
       >
         <div className="flex items-center shrink-0">{children}</div>
         <div className="flex items-center shrink-0" aria-hidden="true">
           {children}
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -376,7 +347,7 @@ export function HairlineDraw({
   );
 }
 
-/** Scroll-scrubbed image aperture opening smoothly with continuous parallax depth. */
+/** GPU-composited scroll-linked image frame (zero clip-path repaint on scroll). */
 export function ApertureImage({
   src,
   alt,
@@ -397,25 +368,17 @@ export function ApertureImage({
     target: ref,
     offset: ['start end', 'end start'],
   });
-  const y = useTransform(scrollYProgress, [0, 1], ['-8%', '8%']);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.22, 1.12, 1.06]);
-  const clipPath = useTransform(
-    scrollYProgress,
-    [0, 0.38],
-    ['inset(7% 5% 7% 5%)', 'inset(0% 0% 0% 0%)']
-  );
+  const y = useTransform(scrollYProgress, [0, 1], ['-5%', '5%']);
 
   return (
     <div ref={ref} className={`relative overflow-hidden bg-[#061A17] ${aspectClass} ${className}`}>
-      <motion.div style={{ clipPath }} className="w-full h-full will-change-[clip-path]">
-        <motion.img
-          src={src}
-          alt={alt}
-          loading={priority ? 'eager' : 'lazy'}
-          style={{ y, scale }}
-          className={`w-full h-full object-cover will-change-transform ${imgClassName}`}
-        />
-      </motion.div>
+      <motion.img
+        src={src}
+        alt={alt}
+        loading={priority ? 'eager' : 'lazy'}
+        style={{ y, scale: 1.12 }}
+        className={`w-full h-full object-cover will-change-transform ${imgClassName}`}
+      />
     </div>
   );
 }

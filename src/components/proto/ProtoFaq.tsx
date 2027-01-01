@@ -32,8 +32,8 @@ export function ProtoFaq({
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-20 items-start">
           <EditorialReveal className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
-              <span className="mono-label text-[10px] text-[#1E6C5D]">
+              <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'الأسئلة الشائعة' : 'Frequently Asked'}
               </span>
             </div>

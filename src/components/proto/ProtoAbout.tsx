@@ -137,8 +137,8 @@ export function ProtoAbout() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-14 lg:gap-20 items-center">
           <EditorialReveal className="lg:col-span-6 space-y-7">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
-              <span className="mono-label text-[10px] text-[#1E6C5D]">
+              <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'قصتنا' : 'Our Story'}
               </span>
             </div>
@@ -195,8 +195,8 @@ export function ProtoAbout() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="space-y-3 max-w-3xl">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
-              <span className="mono-label text-[10px] text-[#1E6C5D]">
+              <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'غايتنا' : 'Our Purpose'}
               </span>
             </div>
@@ -226,8 +226,8 @@ export function ProtoAbout() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <EditorialReveal className="space-y-3 max-w-2xl">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
-              <span className="mono-label text-[10px] text-[#1E6C5D]">
+              <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'القيادة' : 'Leadership'}
               </span>
             </div>
@@ -275,8 +275,9 @@ export function ProtoAbout() {
             </div>
 
             <div className="space-y-3">
-              <div className="mono-label text-[10px] text-[#7BD5C2]">
-                {isAr ? 'أين نعمل' : 'Where We Work'}
+              <div className="inline-flex items-center gap-2.5 text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#F4FBF9]">
+                <span className="w-5 h-[2px] bg-[#7BD5C2] flex-shrink-0" aria-hidden="true" />
+                <span>{isAr ? 'أين نعمل' : 'Where We Work'}</span>
               </div>
               <div className="flex flex-wrap gap-3">
                 {[
@@ -313,8 +314,9 @@ export function ProtoAbout() {
       {/* Three Doors */}
       <section id="about-doors" className="py-20 lg:py-24 surface-paper border-b border-[#C6D4CE] scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="mono-label text-[10px] text-[#1E6C5D]">
-            {isAr ? 'أين موقعك معنا؟' : 'Where Do You Fit?'}
+          <div className="inline-flex items-center gap-2.5 text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+            <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+            <span>{isAr ? 'أين موقعك معنا؟' : 'Where Do You Fit?'}</span>
           </div>
           <div className="grid md:grid-cols-3 gap-10 border-t border-[#C6D4CE] pt-10">
             {[

@@ -232,8 +232,8 @@ export function ProtoConsultants() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="space-y-3">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
-              <span className="mono-label text-[10px] text-[#1E6C5D]">
+              <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'اختر مسارك' : 'Choose Your Path'}
               </span>
             </div>
@@ -273,8 +273,8 @@ export function ProtoConsultants() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="space-y-3">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
-              <span className="mono-label text-[10px] text-[#1E6C5D]">
+              <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'رحلة الانضمام' : 'Your Journey'}
               </span>
             </div>
@@ -331,8 +331,8 @@ export function ProtoConsultants() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <EditorialReveal className="max-w-2xl space-y-3">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
-              <span className="mono-label text-[10px] text-[#1E6C5D]">
+              <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'مسار العوائد' : 'Earnings Pathway'}
               </span>
             </div>
@@ -358,8 +358,8 @@ export function ProtoConsultants() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-20 items-start">
           <EditorialReveal className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
-              <span className="mono-label text-[10px] text-[#1E6C5D]">
+              <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'التقديم السريع' : 'Quick Application'}
               </span>
             </div>
@@ -416,7 +416,7 @@ export function ProtoConsultants() {
 
             <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
               <div>
-                <label htmlFor="e-fname" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                <label htmlFor="e-fname" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'الاسم الكامل *' : 'Full name *'}
                 </label>
                 <input
@@ -430,7 +430,7 @@ export function ProtoConsultants() {
                 />
               </div>
               <div>
-                <label htmlFor="e-femail" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                <label htmlFor="e-femail" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'البريد الإلكتروني للعمل *' : 'Work email *'}
                 </label>
                 <input
@@ -447,7 +447,7 @@ export function ProtoConsultants() {
 
             <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
               <div>
-                <label htmlFor="e-fphone" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                <label htmlFor="e-fphone" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'الهاتف / واتساب *' : 'Phone / WhatsApp *'}
                 </label>
                 <input
@@ -461,7 +461,7 @@ export function ProtoConsultants() {
                 />
               </div>
               <div>
-                <label htmlFor="e-fyears" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                <label htmlFor="e-fyears" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'سنوات الخبرة *' : 'Years of experience *'}
                 </label>
                 <select
@@ -481,7 +481,7 @@ export function ProtoConsultants() {
             </div>
 
             <div>
-              <label htmlFor="e-farea" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+              <label htmlFor="e-farea" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                 {isAr ? 'المجال الرئيسي *' : 'Main area *'}
               </label>
               <select
@@ -503,7 +503,7 @@ export function ProtoConsultants() {
             <div className="space-y-3">
               <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
                 <div>
-                  <label htmlFor="e-flink" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  <label htmlFor="e-flink" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                     {isAr ? 'رابط LinkedIn' : 'LinkedIn URL'}
                   </label>
                   <input
@@ -516,7 +516,7 @@ export function ProtoConsultants() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="e-fcv" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                  <label htmlFor="e-fcv" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                     {isAr ? 'أو أرفق السيرة الذاتية (PDF أو Word، بحد أقصى 5 ميجابايت)' : 'Or attach your CV (PDF or Word, max 5 MB)'}
                   </label>
                   <input

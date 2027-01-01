@@ -75,8 +75,8 @@ export function ProtoCalculators() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-3xl space-y-5">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-px bg-[#7BD5C2]" aria-hidden="true" />
-              <span className="mono-label text-[10px] text-[#7BD5C2]">
+              <span className="w-5 h-[2px] bg-[#7BD5C2] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#F4FBF9]">
                 {isAr ? 'حاسبات القيمة' : 'Value Calculators'}
               </span>
             </div>

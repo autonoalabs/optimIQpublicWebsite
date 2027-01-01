@@ -147,18 +147,16 @@ export function ProtoFilmBand({
             {eyebrow && (
               <div className="flex items-center justify-center gap-3">
                 <span
-                  className={`w-6 h-px ${isDark ? 'bg-[#7BD5C2]' : 'bg-[#2E8C77]'}`}
+                  className={`w-5 h-[2px] flex-shrink-0 ${isDark ? 'bg-[#7BD5C2]' : 'bg-[#2E8C77]'}`}
                   aria-hidden="true"
                 />
                 <span
-                  className={`mono-label text-[10px] ${
-                    isDark ? 'text-[#7BD5C2]' : 'text-[#1E6C5D]'
-                  }`}
+                  className={`text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] ${isDark ? 'text-[#F4FBF9]' : 'text-[#061A17]'}`}
                 >
                   {eyebrow}
                 </span>
                 <span
-                  className={`w-6 h-px ${isDark ? 'bg-[#7BD5C2]' : 'bg-[#2E8C77]'}`}
+                  className={`w-5 h-[2px] flex-shrink-0 ${isDark ? 'bg-[#7BD5C2]' : 'bg-[#2E8C77]'}`}
                   aria-hidden="true"
                 />
               </div>
@@ -199,13 +197,11 @@ export function ProtoFilmBand({
           {eyebrow && (
             <div className="flex items-center gap-3">
               <span
-                className={`w-6 h-px ${isDark ? 'bg-[#7BD5C2]' : 'bg-[#2E8C77]'}`}
+                className={`w-5 h-[2px] flex-shrink-0 ${isDark ? 'bg-[#7BD5C2]' : 'bg-[#2E8C77]'}`}
                 aria-hidden="true"
               />
               <span
-                className={`mono-label text-[10px] ${
-                  isDark ? 'text-[#7BD5C2]' : 'text-[#1E6C5D]'
-                }`}
+                className={`text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] ${isDark ? 'text-[#F4FBF9]' : 'text-[#061A17]'}`}
               >
                 {eyebrow}
               </span>

@@ -132,8 +132,8 @@ export function ProtoContact() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="space-y-5 max-w-3xl">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-px bg-[#7BD5C2]" aria-hidden="true" />
-              <span className="mono-label text-[10px] text-[#7BD5C2]">
+              <span className="w-5 h-[2px] bg-[#7BD5C2] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#F4FBF9]">
                 {isAr ? 'التواصل المباشر' : 'Direct Desk'}
               </span>
             </div>
@@ -248,8 +248,9 @@ export function ProtoContact() {
       {/* What Happens Next */}
       <section className="py-12 surface-paper border-b border-[#C6D4CE]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="mono-label text-[10px] text-[#1E6C5D]">
-            {isAr ? 'ماذا يحدث بعد ذلك.' : 'What Happens Next.'}
+          <div className="inline-flex items-center gap-2.5 text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+            <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+            <span>{isAr ? 'ماذا يحدث بعد ذلك.' : 'What Happens Next.'}</span>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {[
@@ -316,7 +317,7 @@ export function ProtoContact() {
 
             <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
               <div>
-                <label htmlFor="ct-name" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                <label htmlFor="ct-name" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'الاسم الكامل *' : 'Full name *'}
                 </label>
                 <input
@@ -331,7 +332,7 @@ export function ProtoContact() {
                 />
               </div>
               <div>
-                <label htmlFor="ct-email" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                <label htmlFor="ct-email" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'البريد الإلكتروني *' : 'Email *'}
                 </label>
                 <input
@@ -349,7 +350,7 @@ export function ProtoContact() {
 
             <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
               <div>
-                <label htmlFor="ct-phone" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                <label htmlFor="ct-phone" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'الهاتف / واتساب' : 'Phone / WhatsApp'}
                 </label>
                 <input
@@ -363,7 +364,7 @@ export function ProtoContact() {
                 />
               </div>
               <div>
-                <label htmlFor="ct-role" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+                <label htmlFor="ct-role" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'أنا *' : 'I am a *'}
                 </label>
                 <select
@@ -403,7 +404,7 @@ export function ProtoContact() {
             </div>
 
             <div>
-              <label htmlFor="ct-msg" className="block mono-label text-[10px] text-[#1E6C5D] mb-1">
+              <label htmlFor="ct-msg" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                 {isAr ? 'الرسالة *' : 'Message *'}
               </label>
               <textarea

@@ -56,6 +56,41 @@ function sliderFillStyle(value: number, min: number, max: number, isAr: boolean)
   };
 }
 
+function CalcStepLabel({
+  num,
+  text,
+  htmlFor,
+  asLegend = false,
+}: {
+  num: string;
+  text: string;
+  htmlFor?: string;
+  asLegend?: boolean;
+}) {
+  const inner = (
+    <>
+      <span
+        aria-hidden="true"
+        className="inline-flex items-center justify-center w-6 h-6 rounded-[2px] bg-[#061A17] text-[#7BD5C2] font-mono text-[10.5px] font-semibold tabular-nums flex-shrink-0"
+      >
+        {num}
+      </span>
+      <span className="text-[15px] sm:text-[16px] font-semibold tracking-[-0.015em] text-[#061A17] leading-snug">
+        {text}
+      </span>
+    </>
+  );
+
+  if (asLegend) {
+    return <legend className="flex items-center gap-2.5 mb-3">{inner}</legend>;
+  }
+  return (
+    <label htmlFor={htmlFor} className="inline-flex items-center gap-2.5 cursor-pointer">
+      {inner}
+    </label>
+  );
+}
+
 function UnderlineControl<T extends string>({
   layoutId,
   value,
@@ -152,9 +187,15 @@ export function ConceptNoteGate({ kind }: { kind: 'Clients' | 'Consultants' | 'F
           onChange={(e) => setWebsiteHp(e.target.value)}
         />
       </div>
-      <div className="flex-1 min-w-[240px] space-y-1">
-        <label htmlFor={`cn-${kind}`} className="block mono-label text-[10px] text-[#1E6C5D]">
-          {isAr ? 'احصل على المذكرة المفاهيمية بالبريد الإلكتروني' : 'Get the concept note by email'}
+      <div className="flex-1 min-w-[240px] space-y-2">
+        <label
+          htmlFor={`cn-${kind}`}
+          className="inline-flex items-center gap-2.5 text-[15px] sm:text-[16px] font-semibold tracking-[-0.015em] text-[#061A17] cursor-pointer"
+        >
+          <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+          <span>
+            {isAr ? 'احصل على المذكرة المفاهيمية بالبريد الإلكتروني' : 'Get the concept note by email'}
+          </span>
         </label>
         <input
           id={`cn-${kind}`}
@@ -264,10 +305,12 @@ export function ProtoClientCalculator({
       <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         <div className="lg:col-span-7 space-y-10 pt-2">
           <div className="space-y-4">
-            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 sm:gap-2">
-              <label htmlFor="c-budget" className="mono-label text-[10px] text-[#1E6C5D]">
-                {isAr ? '01 · الميزانية المخططة للمشروع' : '01 · Planned consulting budget'}
-              </label>
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+              <CalcStepLabel
+                num="01"
+                htmlFor="c-budget"
+                text={isAr ? 'الميزانية المخططة للمشروع' : 'Planned consulting budget'}
+              />
               <AnimatedValue
                 value={budgetLabel}
                 className="serif-brand text-4xl sm:text-5xl font-normal text-[#061A17]"
@@ -290,9 +333,11 @@ export function ProtoClientCalculator({
           </div>
 
           <fieldset className="space-y-3 border-0 p-0 m-0">
-            <legend className="mono-label text-[10px] text-[#1E6C5D] mb-2">
-              {isAr ? '02 · من تتعاقد معه عادةً؟' : '02 · Who would you normally hire?'}
-            </legend>
+            <CalcStepLabel
+              asLegend
+              num="02"
+              text={isAr ? 'من تتعاقد معه عادةً؟' : 'Who would you normally hire?'}
+            />
             <UnderlineControl
               layoutId="proto-client-who"
               value={who}
@@ -302,9 +347,11 @@ export function ProtoClientCalculator({
           </fieldset>
 
           <fieldset className="space-y-3 border-0 p-0 m-0">
-            <legend className="mono-label text-[10px] text-[#1E6C5D] mb-2">
-              {isAr ? '03 · ما نوع المشروع؟' : '03 · What kind of project?'}
-            </legend>
+            <CalcStepLabel
+              asLegend
+              num="03"
+              text={isAr ? 'ما نوع المشروع؟' : 'What kind of project?'}
+            />
             <UnderlineControl
               layoutId="proto-client-kind"
               value={projectKind}
@@ -450,9 +497,11 @@ export function ProtoConsultantCalculator({
       <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         <div className="lg:col-span-7 space-y-8 pt-2">
           <fieldset className="space-y-3 border-0 p-0 m-0">
-            <legend className="mono-label text-[10px] text-[#1E6C5D] mb-2">
-              {isAr ? '01 · ما دورك المهني؟' : '01 · What do you do?'}
-            </legend>
+            <CalcStepLabel
+              asLegend
+              num="01"
+              text={isAr ? 'ما دورك المهني؟' : 'What do you do?'}
+            />
             <UnderlineControl
               layoutId="proto-cons-role"
               value={role}
@@ -462,10 +511,12 @@ export function ProtoConsultantCalculator({
           </fieldset>
 
           <div className="space-y-3 pt-2">
-            <div className="flex justify-between items-baseline">
-              <label htmlFor="e-yrs" className="mono-label text-[10px] text-[#1E6C5D]">
-                {isAr ? '02 · سنوات الخبرة' : '02 · Years of experience'}
-              </label>
+            <div className="flex justify-between items-center gap-2">
+              <CalcStepLabel
+                num="02"
+                htmlFor="e-yrs"
+                text={isAr ? 'سنوات الخبرة' : 'Years of experience'}
+              />
               <span className="serif-brand text-3xl font-normal text-[#061A17] tabular-nums" dir="ltr">
                 {years}
               </span>
@@ -486,10 +537,12 @@ export function ProtoConsultantCalculator({
           </div>
 
           <div className="space-y-3 pt-2">
-            <div className="flex justify-between items-baseline">
-              <label htmlFor="e-days" className="mono-label text-[10px] text-[#1E6C5D]">
-                {isAr ? '03 · الأيام المفوترة العام الماضي' : '03 · Days billed last year'}
-              </label>
+            <div className="flex justify-between items-center gap-2">
+              <CalcStepLabel
+                num="03"
+                htmlFor="e-days"
+                text={isAr ? 'الأيام المفوترة العام الماضي' : 'Days billed last year'}
+              />
               <span className="serif-brand text-3xl font-normal text-[#061A17] tabular-nums" dir="ltr">
                 {days}
               </span>
@@ -511,10 +564,12 @@ export function ProtoConsultantCalculator({
           </div>
 
           <div className="space-y-3 pt-2">
-            <div className="flex justify-between items-baseline">
-              <label htmlFor="e-rate" className="mono-label text-[10px] text-[#1E6C5D]">
-                {isAr ? '04 · أجرك اليومي' : '04 · Your day rate'}
-              </label>
+            <div className="flex justify-between items-center gap-2">
+              <CalcStepLabel
+                num="04"
+                htmlFor="e-rate"
+                text={isAr ? 'أجرك اليومي' : 'Your day rate'}
+              />
               <span className="serif-brand text-3xl font-normal text-[#061A17] tabular-nums" dir="ltr">
                 ${rate.toLocaleString('en-US')}
               </span>
@@ -697,10 +752,12 @@ export function ProtoFirmCalculator({
       <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         <div className="lg:col-span-7 space-y-8 pt-2">
           <div className="space-y-3">
-            <div className="flex justify-between items-baseline">
-              <label htmlFor="f-ppl" className="mono-label text-[10px] text-[#1E6C5D]">
-                {isAr ? '01 · عدد الممارسين في شركتك' : '01 · Practitioners in your firm'}
-              </label>
+            <div className="flex justify-between items-center gap-2">
+              <CalcStepLabel
+                num="01"
+                htmlFor="f-ppl"
+                text={isAr ? 'عدد الممارسين في شركتك' : 'Practitioners in your firm'}
+              />
               <span className="serif-brand text-3xl font-normal text-[#061A17] tabular-nums" dir="ltr">
                 {practitioners}
               </span>
@@ -721,10 +778,12 @@ export function ProtoFirmCalculator({
           </div>
 
           <div className="space-y-3 pt-2">
-            <div className="flex justify-between items-baseline">
-              <label htmlFor="f-lost" className="mono-label text-[10px] text-[#1E6C5D]">
-                {isAr ? '02 · مشاريع خسرتها أو اعتذرت عنها العام الماضي' : '02 · Projects lost or turned down last year'}
-              </label>
+            <div className="flex justify-between items-center gap-2">
+              <CalcStepLabel
+                num="02"
+                htmlFor="f-lost"
+                text={isAr ? 'مشاريع خسرتها أو اعتذرت عنها العام الماضي' : 'Projects lost or turned down last year'}
+              />
               <span className="serif-brand text-3xl font-normal text-[#061A17] tabular-nums" dir="ltr">
                 {lost}
               </span>
@@ -745,10 +804,12 @@ export function ProtoFirmCalculator({
           </div>
 
           <div className="space-y-3 pt-2">
-            <div className="flex justify-between items-baseline">
-              <label htmlFor="f-val" className="mono-label text-[10px] text-[#1E6C5D]">
-                {isAr ? '03 · متوسط قيمة المشروع' : '03 · Typical project value'}
-              </label>
+            <div className="flex justify-between items-center gap-2">
+              <CalcStepLabel
+                num="03"
+                htmlFor="f-val"
+                text={isAr ? 'متوسط قيمة المشروع' : 'Typical project value'}
+              />
               <span className="serif-brand text-3xl font-normal text-[#061A17] tabular-nums" dir="ltr">
                 {typicalLabel}
               </span>
@@ -769,9 +830,11 @@ export function ProtoFirmCalculator({
           </div>
 
           <fieldset className="space-y-3 pt-2 border-0 p-0 m-0">
-            <legend className="mono-label text-[10px] text-[#1E6C5D] mb-2">
-              {isAr ? '04 · لماذا فاتتك تلك المشاريع؟' : '04 · Why they slipped away'}
-            </legend>
+            <CalcStepLabel
+              asLegend
+              num="04"
+              text={isAr ? 'لماذا فاتتك تلك المشاريع؟' : 'Why they slipped away'}
+            />
             <UnderlineControl
               layoutId="proto-firm-why"
               value={why}

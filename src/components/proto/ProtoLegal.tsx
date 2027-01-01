@@ -13,8 +13,8 @@ export function PrivacyPolicyView() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-8">
         <div className="space-y-3 pb-6 border-b border-[#061A17]">
           <div className="flex items-center gap-3">
-            <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
-            <span className="mono-label text-[10px] text-[#1E6C5D]">
+            <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
               {isAr ? 'قانوني · مسودة مبدئية' : 'Legal · Draft Notice'}
             </span>
           </div>
@@ -84,8 +84,8 @@ export function TermsView() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-8">
         <div className="space-y-3 pb-6 border-b border-[#061A17]">
           <div className="flex items-center gap-3">
-            <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
-            <span className="mono-label text-[10px] text-[#1E6C5D]">
+            <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
               {isAr ? 'قانوني · مسودة مبدئية' : 'Legal · Draft Notice'}
             </span>
           </div>

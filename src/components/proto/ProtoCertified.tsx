@@ -265,8 +265,8 @@ export function ProtoCertified() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="space-y-3 max-w-3xl">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
-              <span className="mono-label text-[10px] text-[#1E6C5D]">
+              <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'الركائز الأربع' : 'Four Foundations'}
               </span>
             </div>
@@ -302,8 +302,8 @@ export function ProtoCertified() {
       <section className="surface-dark editorial-grid-dark relative overflow-hidden py-20 lg:py-24">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex items-center gap-3">
-            <span className="w-6 h-px bg-[#7BD5C2]" aria-hidden="true" />
-            <span className="mono-label text-[10px] text-[#7BD5C2]">
+            <span className="w-5 h-[2px] bg-[#7BD5C2] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#F4FBF9]">
               {isAr ? 'أربع مراحل. دون اختصارات.' : 'Four Stages. No Shortcuts.'}
             </span>
           </div>
@@ -354,8 +354,8 @@ export function ProtoCertified() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <EditorialReveal className="max-w-2xl space-y-3">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
-              <span className="mono-label text-[10px] text-[#1E6C5D]">
+              <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'أربعة مستويات' : 'Four Levels'}
               </span>
             </div>
@@ -512,7 +512,7 @@ export function ProtoCertified() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 border-t border-[#C6D4CE] pt-10">
             {elig.map(([h, p]) => (
               <div key={h} className="space-y-2">
-                <h3 className="mono-label text-[10px] text-[#1E6C5D]">{h}</h3>
+                <h3 className="inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.015em] text-[#061A17]"><span className="w-4 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" /><span>{h}</span></h3>
                 <p className="text-[14.5px] text-[#061A17] leading-relaxed">{p}</p>
               </div>
             ))}

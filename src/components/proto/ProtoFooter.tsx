@@ -39,7 +39,7 @@ export function ProtoFooter() {
           </div>
 
           <div className="md:col-span-2 md:col-start-6 space-y-3">
-            <div className="mono-label text-[10px] text-[#7BD5C2] pb-2 border-b border-[#7BD5C2]/15">
+            <div className="inline-flex items-center gap-2 text-[14px] font-semibold tracking-[-0.01em] text-[#F4FBF9] pb-2 border-b border-[#7BD5C2]/20 w-full">
               {isAr ? 'المسارات' : 'Pathways'}
             </div>
             <ul className="space-y-2.5 text-[13px] text-[#C6DCD5]">
@@ -72,7 +72,7 @@ export function ProtoFooter() {
           </div>
 
           <div className="md:col-span-2 space-y-3">
-            <div className="mono-label text-[10px] text-[#7BD5C2] pb-2 border-b border-[#7BD5C2]/15">
+            <div className="inline-flex items-center gap-2 text-[14px] font-semibold tracking-[-0.01em] text-[#F4FBF9] pb-2 border-b border-[#7BD5C2]/20 w-full">
               {isAr ? 'المؤسسة' : 'Institution'}
             </div>
             <ul className="space-y-2.5 text-[13px] text-[#C6DCD5]">
@@ -118,7 +118,7 @@ export function ProtoFooter() {
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <div className="mono-label text-[10px] text-[#7BD5C2] pb-2 border-b border-[#7BD5C2]/15">
+            <div className="inline-flex items-center gap-2 text-[14px] font-semibold tracking-[-0.01em] text-[#F4FBF9] pb-2 border-b border-[#7BD5C2]/20 w-full">
               {isAr ? 'قنوات التواصل' : 'Direct Desks'}
             </div>
             <div className="space-y-2 text-[12px] text-[#B8D0C8]">

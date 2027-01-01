@@ -42,27 +42,31 @@ function HomeChapterNav() {
   const [active, setActive] = useState('problem');
 
   useEffect(() => {
-    const onScroll = () => {
-      const marker = window.scrollY + 220;
-      for (let i = chapters.length - 1; i >= 0; i--) {
-        const el = document.getElementById(chapters[i].id);
-        if (el && el.offsetTop <= marker) {
-          setActive(chapters[i].id);
-          return;
+    const els = chapters
+      .map((c) => document.getElementById(c.id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (els.length === 0 || typeof IntersectionObserver === 'undefined') return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]?.target?.id) {
+          setActive(visible[0].target.id);
         }
-      }
-      setActive('problem');
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+      },
+      { rootMargin: '-18% 0px -65% 0px', threshold: 0 }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
     <nav
       aria-label={isAr ? 'أقسام الصفحة' : 'Page chapters'}
-      className="hidden md:block sticky top-[62px] z-30 bg-[#F5F7F5]/95 backdrop-blur-md border-b border-[#C6D4CE]"
+      className="hidden md:block sticky top-[62px] z-30 transform-gpu bg-[#F5F7F5]/[0.98] border-b border-[#C6D4CE]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-5 divide-x rtl:divide-x-reverse divide-[#DCE5E1]">
         {chapters.map((ch) => {
@@ -71,6 +75,14 @@ function HomeChapterNav() {
             <a
               key={ch.id}
               href={`#${ch.id}`}
+              onClick={(e) => {
+                const target = document.getElementById(ch.id);
+                if (target) {
+                  e.preventDefault();
+                  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  setActive(ch.id);
+                }
+              }}
               className={`relative py-3 text-center text-[12px] whitespace-nowrap transition-colors ${
                 isCurrent
                   ? 'text-[#061A17] font-semibold bg-[#E6ECE9]/55'
@@ -273,8 +285,8 @@ export function ProtoHome() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 lg:space-y-6">
           <EditorialReveal className="max-w-3xl space-y-2">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
-              <span className="mono-label text-[10px] text-[#1E6C5D]">
+              <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'المشكلة' : 'The Problem'}
               </span>
             </div>
@@ -292,7 +304,7 @@ export function ProtoHome() {
             {/* Process Track 1: TODAY (Left → Right) */}
             <div className="space-y-2.5">
               <div className="flex items-center gap-3">
-                <span className="inline-flex items-center gap-2 mono-label text-[10px] text-[#7A3530] font-semibold">
+                <span className="inline-flex items-center gap-2 text-[13.5px] font-semibold tracking-[-0.01em] text-[#7A3530]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#7A3530]/75" aria-hidden="true" />
                   <span>{isAr ? 'اليوم' : 'Today'}</span>
                 </span>
@@ -353,7 +365,7 @@ export function ProtoHome() {
             {/* Process Track 2: WITH OPTIMIQ (Left → Right) */}
             <div className="space-y-2.5">
               <div className="flex items-center gap-3">
-                <span className="inline-flex items-center gap-2 mono-label text-[10px] text-[#1E6C5D] font-semibold">
+                <span className="inline-flex items-center gap-2 text-[13.5px] font-semibold tracking-[-0.01em] text-[#0C2E2A]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#2E8C77]" aria-hidden="true" />
                   <span>{isAr ? 'مع OptimIQ' : 'With OptimIQ'}</span>
                 </span>
@@ -437,8 +449,8 @@ export function ProtoHome() {
           <div className="grid lg:grid-cols-12 gap-4 items-end">
             <EditorialReveal className="lg:col-span-8 space-y-2.5">
               <div className="flex items-center gap-3">
-                <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
-                <span className="mono-label text-[10px] text-[#1E6C5D]">
+                <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                   {isAr ? 'الركائز الأربع' : 'Four Foundations'}
                 </span>
               </div>
@@ -553,8 +565,8 @@ export function ProtoHome() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <EditorialReveal className="space-y-2">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-px bg-[#2E8C77]" aria-hidden="true" />
-              <span className="mono-label text-[10px] text-[#1E6C5D]">
+              <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
+              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'اختر مسارك' : 'Three Doors'}
               </span>
             </div>

@@ -27,7 +27,10 @@ export function ProtoHeader() {
   }, [pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      const next = window.scrollY > 24;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -107,9 +110,9 @@ export function ProtoHeader() {
       </div>
 
       <header
-        className={`sticky top-0 z-40 transition-all duration-300 ${
+        className={`sticky top-0 z-40 transform-gpu transition-[background-color,border-color,box-shadow] duration-200 ${
           scrolled
-            ? 'bg-[#061A17]/95 backdrop-blur-xl border-b border-[#7BD5C2]/25 shadow-[0_12px_32px_-20px_rgba(0,0,0,0.75)]'
+            ? 'bg-[#061A17]/[0.97] border-b border-[#7BD5C2]/25 shadow-[0_12px_32px_-20px_rgba(0,0,0,0.75)]'
             : 'bg-[#061A17] border-b border-[#7BD5C2]/15'
         } text-[#F5F7F5]`}
       >
