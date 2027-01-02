@@ -33,28 +33,33 @@ const INSTANT_ANSWERS: Array<{
 }> = [
   {
     match: /^(hi|hello|hey|salam|salaam|assalamualaikum|مرحبا|السلام عليكم|اهلا|أهلا)$/,
-    en: 'Hello! I can help with hiring verified experts, applying as a consultant, partnering as a consulting firm, OptimIQ Certified levels, or booking a Zoom call. What would you like to know?',
-    ar: 'مرحباً! يمكنني مساعدتك في التعاقد مع خبراء موثّقين أو التقديم كمستشار أو شراكة شركات الاستشارات أو مستويات اعتماد OptimIQ أو حجز مكالمة Zoom. كيف يمكنني مساعدتك؟',
+    en: 'Hello! I can help with hiring verified experts, applying as a consultant, partnering as a consulting firm, [OptimIQ Certified](/certified), or booking a short introductory call. What would you like to know?',
+    ar: 'مرحباً! يمكنني مساعدتك في التعاقد مع خبراء موثّقين، أو التقديم كمستشار، أو شراكة شركات الاستشارات، أو [اعتماد OptimIQ](/certified)، أو حجز اجتماع تعريفي قصير. كيف يمكنني مساعدتك؟',
   },
   {
     match: /^(how do i hire an expert|i need an expert|hire an expert|كيف أتعاقد مع خبير|كيف اتعاقد مع خبير|أحتاج خبيرا|احتاج خبيرا)$/,
-    en: `**For Organizations:**\n${PAGE_FAQS.clients.items[0].aEn} Start in about 2 minutes on /for-clients#form, or book a weekend Zoom slot from any "Book a Zoom Call" button.`,
-    ar: `**للمؤسسات والعملاء:**\n${PAGE_FAQS.clients.items[0].aAr} ابدأ خلال دقيقتين عبر /for-clients#form أو احجز مكالمة Zoom في عطلة نهاية الأسبوع.`,
+    en: `**For Organisations:**\n${PAGE_FAQS.clients.items[0].aEn} Start in about 2 minutes via [Share Your Requirement](/for-clients#form), or [Book a 20-Min Call](#book-call) on a weekend slot.`,
+    ar: `**للمؤسسات والعملاء:**\n${PAGE_FAQS.clients.items[0].aAr} ابدؤوا خلال دقيقتين عبر [شاركنا متطلبات مشروعك](/for-clients#form) أو عبر [حجز مكالمة لمدة 20 دقيقة](#book-call) في عطلة نهاية الأسبوع.`,
   },
   {
     match: /^(how do i apply as a consultant|apply as a consultant|apply as consultant|كيف أتقدم كمستشار|كيف اتقدم كمستشار)$/,
-    en: `**For Consultants, Advisors & PMs:**\n${PAGE_FAQS.consultants.items[0].aEn} Apply in 2 minutes on /for-consultants#form; we email your temporary Members Portal password so you can set your own password and complete your profile at your own pace.`,
-    ar: `**للمستشارين والخبراء ومديري المشاريع:**\n${PAGE_FAQS.consultants.items[0].aAr} قدّموا طلبكم في دقيقتين عبر /for-consultants#form؛ وستصلكم كلمة المرور المؤقتة لبوابة الأعضاء عبر البريد الإلكتروني لإكمال ملفكم بالوتيرة التي تناسبكم.`,
+    en: `**For Consultants, Advisors & PMs:**\n${PAGE_FAQS.consultants.items[0].aEn} Start in 2 minutes using [Apply as a Consultant](/for-consultants#form); we email your temporary Members Portal password so you can set your own password and complete your profile at your own pace.`,
+    ar: `**للمستشارين والخبراء ومديري المشاريع:**\n${PAGE_FAQS.consultants.items[0].aAr} قدّموا طلبكم في دقيقتين عبر [التقديم كمستشار](/for-consultants#form)؛ وستصلكم كلمة المرور المؤقتة لبوابة الأعضاء عبر البريد الإلكتروني لإكمال ملفكم بالوتيرة التي تناسبكم.`,
   },
   {
     match: /^(what are the four certified levels|four certified levels|certified levels|ما هي مستويات الاعتماد|مستويات الاعتماد)$/,
-    en: `**Four OptimIQ Certified Levels:**\n${PAGE_FAQS.certified.items[1].aEn} Visit /certified to learn how each level reflects the depth and scale of delivered work.`,
-    ar: `**مستويات اعتماد OptimIQ الأربعة:**\n${PAGE_FAQS.certified.items[1].aAr} اطّلعوا على /certified للتعرّف على كيف يعكس كل مستوى عمق الأعمال وحجمها.`,
+    en: `**Four OptimIQ Certified Levels:**\n${PAGE_FAQS.certified.items[1].aEn} Explore [OptimIQ Certified](/certified) to see how each level reflects the depth and scale of delivered work.`,
+    ar: `**مستويات اعتماد OptimIQ الأربعة:**\n${PAGE_FAQS.certified.items[1].aAr} اطّلعوا على [اعتماد OptimIQ](/certified) للتعرّف على كيف يعكس كل مستوى عمق الأعمال وحجمها.`,
   },
   {
     match: /^(how do consulting firms partner|partner a firm|for consulting firms|كيف تتعاون شركات الاستشارات|شراكة شركة)$/,
-    en: `**For Consulting Firms:**\n${PAGE_FAQS.firms.items[0].aEn} ${PAGE_FAQS.firms.items[3].aEn} Register on /for-consulting-firms#form.`,
-    ar: `**لشركات الاستشارات:**\n${PAGE_FAQS.firms.items[0].aAr} ${PAGE_FAQS.firms.items[3].aAr} سجّل شركتك عبر /for-consulting-firms#form.`,
+    en: `**For Consulting Firms:**\n${PAGE_FAQS.firms.items[0].aEn} ${PAGE_FAQS.firms.items[3].aEn} Get started via [Register Your Firm](/for-consulting-firms#form).`,
+    ar: `**لشركات الاستشارات:**\n${PAGE_FAQS.firms.items[0].aAr} ${PAGE_FAQS.firms.items[3].aAr} ابدؤوا عبر [سجّل شركتك](/for-consulting-firms#form).`,
+  },
+  {
+    match: /^(how long is the introductory virtual meeting|how long is the meeting|meeting length|كم مدة الاجتماع الافتراضي التعريفي|مدة الاجتماع)$/,
+    en: `**Introductory Virtual Meeting:**\nEach introductory virtual meeting lasts **20 minutes**, held on **Saturday and Sunday** (Gulf Standard Time, Asia/Dubai). Pick a convenient time via [Book a 20-Min Call](#book-call) or email meet@optimiqconsultus.com.`,
+    ar: `**الاجتماع الافتراضي التعريفي:**\nتستغرق كل جلسة تعريفية **20 دقيقة**، وتُعقد يومَي **السبت والأحد** (بتوقيت الخليج). اختاروا الوقت المناسب عبر [حجز مكالمة لمدة 20 دقيقة](#book-call) أو راسلونا على meet@optimiqconsultus.com.`,
   },
 ];
 
@@ -130,6 +135,39 @@ export function setCachedAssistantAnswer(
     ...value,
     expiresAt: Date.now() + CACHE_TTL_MS,
   });
+}
+
+let localQuotaDay = '';
+let localQuotaCount = 0;
+
+/**
+ * Fast-path daily quota check for the streaming chat hot path.
+ * Avoids a synchronous MySQL round-trip before calling Gemini when well below the daily cap,
+ * while still persisting every increment asynchronously and checking DB synchronously near the cap.
+ */
+export async function reserveDailyGeminiQuotaFast(dailyCap: number): Promise<boolean> {
+  const today = new Date().toISOString().slice(0, 10);
+  if (localQuotaDay !== today) {
+    localQuotaDay = today;
+    localQuotaCount = 0;
+  }
+
+  // If well below the cap (with a generous safety margin), increment locally and persist in background.
+  const safetyBuffer = Math.max(10, Math.floor(dailyCap * 0.1));
+  if (localQuotaCount < dailyCap - safetyBuffer) {
+    localQuotaCount += 1;
+    void reserveDailyGeminiQuota(dailyCap).catch(() => {});
+    return true;
+  }
+
+  // Near the cap: enforce strictly against MySQL.
+  const allowed = await reserveDailyGeminiQuota(dailyCap);
+  if (allowed) {
+    localQuotaCount += 1;
+  } else {
+    localQuotaCount = dailyCap;
+  }
+  return allowed;
 }
 
 /**

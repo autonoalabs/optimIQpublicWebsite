@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'OptimIQ Consultus — Global Expertise | Connected Impact | Optimized Results',
     short_name: 'OptimIQ',
     description:
-      'OptimIQ Consultus connects GCC and global organizations with pre-evaluated consultants, strategic advisors, project managers, and boutique consulting firms.',
+      'OptimIQ Consultus connects GCC and global organisations with pre-evaluated consultants, strategic advisors, project managers and boutique firms.',
     start_url: '/',
     display: 'standalone',
     background_color: '#0C2E2A',

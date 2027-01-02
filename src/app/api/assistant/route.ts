@@ -11,7 +11,7 @@ import {
   getCachedAssistantAnswer,
   getInstantZeroQuotaAnswer,
   makeCacheKey,
-  reserveDailyGeminiQuota,
+  reserveDailyGeminiQuotaFast,
   setCachedAssistantAnswer,
 } from '@/lib/assistantQuota';
 import {
@@ -25,7 +25,19 @@ import { getRuntimeMembersPortalLoginUrl, getRuntimeSiteUrl } from '@/lib/env';
 const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 const MAX_MESSAGE_CHARS = 600;
 const MAX_HISTORY_ITEMS = 4; // Kept tight to reduce input tokens per turn on Free Tier
-const MAX_OUTPUT_TOKENS = 460;
+const MAX_OUTPUT_TOKENS = 340;
+
+let cachedAiClient: { apiKey: string; client: GoogleGenAI } | null = null;
+function getGenAiClient(apiKey: string): GoogleGenAI {
+  if (cachedAiClient && cachedAiClient.apiKey === apiKey) {
+    return cachedAiClient.client;
+  }
+  const client = new GoogleGenAI({ apiKey });
+  cachedAiClient = { apiKey, client };
+  return client;
+}
+
+const systemInstructionCache = new Map<string, string>();
 
 type AudienceKey = 'client' | 'professional' | 'firm' | 'other' | 'unspecified';
 
@@ -59,9 +71,23 @@ const assistantRequestSchema = z.object({
     .max(6)
     .optional()
     .default([]),
+  stream: z.boolean().optional().default(false),
 });
 
 const KNOWLEDGE_BASE = buildAssistantKnowledgeBase();
+
+function getSystemInstruction(
+  pageKey: FaqPageKey,
+  language: 'en' | 'ar',
+  audience: AudienceKey
+): string {
+  const key = `${pageKey}:${language}:${audience}`;
+  const existing = systemInstructionCache.get(key);
+  if (existing) return existing;
+  const built = buildSystemInstruction(pageKey, language, audience);
+  systemInstructionCache.set(key, built);
+  return built;
+}
 
 function buildSystemInstruction(
   pageKey: FaqPageKey,
@@ -120,9 +146,10 @@ function buildSystemInstruction(
     '- Clients & Consulting Firms (CRE): solutions@optimiqconsultus.com',
     '- Consultants, Strategic Advisors & PMs (ERE): joinus@optimiqconsultus.com',
     '- Meetings & Scheduling (20-minute weekend slots, Sat & Sun, Gulf Standard Time Asia/Dubai): meet@optimiqconsultus.com',
-    `- Contact Page: ${siteUrl}/contact (reply within 1 business day, Sun–Thu Gulf time)`,
-    `- Members Portal Login: ${portalLoginUrl}`,
-    '- Exact Website Paths (NEVER invent paths like /consultants): / (Home), /for-clients (For Clients), /for-consultants (For Consultants), /for-consulting-firms (For Consulting Firms), /certified (OptimIQ Certified), /calculators (Value Calculators), /about (About), /contact (Contact).',
+    `- Contact Page: [Contact Us](/contact) (reply within 1 business day, Sun–Thu Gulf time)`,
+    `- Members Portal Login: [Members Portal](${portalLoginUrl})`,
+    '- LINK FORMATTING RULE (IMPORTANT): NEVER display raw URL paths or #hash anchors (like /for-clients#form) as plain text. Always write clickable Markdown links with clear human labels:',
+    '  [Share Your Requirement](/for-clients#form), [For Organizations](/for-clients), [Apply as a Consultant](/for-consultants#form), [For Consultants](/for-consultants), [Register Your Firm](/for-consulting-firms#form), [For Consulting Firms](/for-consulting-firms), [OptimIQ Certified](/certified), [Value Calculators](/calculators), [About OptimIQ](/about), [Contact Us](/contact), [Book a 20-Min Call](#book-call).',
     '- Signup note: Clients may email solutions@optimiqconsultus.com directly with no account needed; account-creating forms email a temporary Members Portal password (no OTP code step yet).',
     '',
     '# Fallback Verified Website Facts & FAQs',
@@ -201,7 +228,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { message, pageKey, audience, language, history } = parsed.data;
+    const { message, pageKey, audience, language, history, stream: wantStream } = parsed.data;
     const apiKey = process.env.GEMINI_API_KEY?.trim();
     const fileSearchStoreName = process.env.GEMINI_FILE_SEARCH_STORE_NAME?.trim();
 
@@ -272,7 +299,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const dailyAllowed = await reserveDailyGeminiQuota(rpdCap);
+    const dailyAllowed = await reserveDailyGeminiQuotaFast(rpdCap);
     if (!dailyAllowed) {
       return NextResponse.json(
         {
@@ -291,32 +318,112 @@ export async function POST(req: NextRequest) {
     }
 
     const model = process.env.GEMINI_MODEL?.trim() || DEFAULT_MODEL;
-    const ai = new GoogleGenAI({ apiKey });
+    const ai = getGenAiClient(apiKey);
+    const systemInstruction = getSystemInstruction(pageKey, language, audience);
+    const generationConfig = {
+      max_output_tokens: MAX_OUTPUT_TOKENS,
+      ...(model.startsWith('gemini-3') ? { thinking_level: 'minimal' as const } : {}),
+    };
+    const tools = fileSearchStoreName
+      ? [
+          {
+            type: 'file_search' as const,
+            file_search_store_names: [fileSearchStoreName],
+          },
+        ]
+      : undefined;
+    const mode = fileSearchStoreName ? 'gemini-rag' : 'gemini';
+
+    if (wantStream) {
+      const encoder = new TextEncoder();
+      const readable = new ReadableStream({
+        async start(controller) {
+          let fullText = '';
+          const emit = (payload: Record<string, unknown>) => {
+            controller.enqueue(encoder.encode(`${JSON.stringify(payload)}\n`));
+          };
+          try {
+            const interactionStream = await ai.interactions.create({
+              model,
+              input: buildConversationInput(history, message),
+              system_instruction: systemInstruction,
+              store: false,
+              stream: true,
+              generation_config: generationConfig,
+              ...(tools ? { tools } : {}),
+            });
+
+            for await (const event of interactionStream) {
+              if (event.event_type === 'step.delta' && event.delta?.type === 'text') {
+                const chunk = event.delta.text ?? '';
+                if (chunk) {
+                  fullText += chunk;
+                  emit({ type: 'delta', text: chunk });
+                }
+              }
+            }
+
+            const finalReply =
+              fullText.trim() || findFaqFallback(message, pageKey, language);
+            if (!fullText.trim()) {
+              emit({ type: 'delta', text: finalReply });
+            } else if (cacheKey) {
+              setCachedAssistantAnswer(cacheKey, {
+                reply: finalReply,
+                citations: [],
+                mode,
+                model,
+              });
+            }
+            emit({ type: 'done', ok: true, mode, reply: finalReply });
+          } catch (streamError) {
+            const msg = streamError instanceof Error ? streamError.message : String(streamError);
+            if (
+              msg.includes('429') ||
+              msg.toLowerCase().includes('quota') ||
+              msg.toLowerCase().includes('rate limit')
+            ) {
+              emit({
+                type: 'error',
+                error:
+                  language === 'ar'
+                    ? 'وصل المساعد إلى حد الاستخدام المؤقت. يرجى المحاولة بعد قليل.'
+                    : 'The assistant reached its temporary rate limit. Please try again shortly.',
+              });
+            } else {
+              console.error('Gemini assistant stream error:', streamError);
+              const fallback = findFaqFallback(message, pageKey, language);
+              emit({ type: 'delta', text: fallback });
+              emit({ type: 'done', ok: true, mode: 'faq-fallback', reply: fallback });
+            }
+          } finally {
+            controller.close();
+          }
+        },
+      });
+
+      return new NextResponse(readable, {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/x-ndjson; charset=utf-8',
+          'Cache-Control': 'no-cache, no-transform',
+          'X-Accel-Buffering': 'no',
+        },
+      });
+    }
 
     const interaction = await ai.interactions.create({
       model,
       input: buildConversationInput(history, message),
-      system_instruction: buildSystemInstruction(pageKey, language, audience),
+      system_instruction: systemInstruction,
       store: false,
-      generation_config: {
-        max_output_tokens: MAX_OUTPUT_TOKENS,
-      },
-      ...(fileSearchStoreName
-        ? {
-            tools: [
-              {
-                type: 'file_search',
-                file_search_store_names: [fileSearchStoreName],
-              },
-            ],
-          }
-        : {}),
+      generation_config: generationConfig,
+      ...(tools ? { tools } : {}),
     });
 
     const reply =
       interaction.output_text?.trim() ||
       findFaqFallback(message, pageKey, language);
-    const mode = fileSearchStoreName ? 'gemini-rag' : 'gemini';
 
     if (cacheKey && interaction.output_text?.trim()) {
       // Never expose internal knowledge-base filenames to visitors
@@ -345,7 +452,7 @@ export async function POST(req: NextRequest) {
         {
           ok: false,
           error:
-            'The AI assistant has reached its free-tier rate limit right now. Please try again shortly or reach us via /contact.',
+            'The AI assistant has reached its free-tier rate limit right now. Please try again shortly or reach us via our Contact page.',
         },
         { status: 429, headers: { 'Retry-After': '60' } }
       );
@@ -354,7 +461,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         ok: false,
-        error: 'Unable to reach the AI assistant right now. Please try again or use /contact.',
+        error: 'Unable to reach the AI assistant right now. Please try again or use our Contact page.',
       },
       { status: 502 }
     );

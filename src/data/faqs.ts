@@ -74,7 +74,7 @@ export const PAGE_FAQS: Record<FaqPageKey, PageFaqConfig> = {
       {
         qEn: 'How are your experts evaluated?',
         qAr: 'كيف يتم تقييم الخبراء لديكم؟',
-        aEn: 'Every profile is checked for knowledge, client behavior and judgment, with results confirmed by past clients, before you ever see it. See OptimIQ Certified.',
+        aEn: 'Every profile is checked for knowledge, client behaviour and judgement, with results confirmed by past clients, before you ever see it. See [OptimIQ Certified](/certified).',
         aAr: 'يتم فحص كل ملف من حيث المعرفة، وسلوك التعامل مع العملاء، والحكم المهني، مع تأكيد النتائج من العملاء السابقين قبل أن تراه. اطّلع على اعتماد OptimIQ.',
       },
       {
@@ -365,6 +365,6 @@ export function findFaqFallback(query: string, pageKey: FaqPageKey, lang: 'en' |
   }
 
   return lang === 'ar'
-    ? 'لا تتوفر إجابة مباشرة لهذا السؤال حالياً. يمكنك تصفح الأسئلة الشائعة أعلاه أو التواصل معنا عبر solutions@optimiqconsultus.com أو صفحة /contact وسنرد خلال يوم عمل واحد.'
-    : 'I could not find an exact FAQ match for your question — please contact solutions@optimiqconsultus.com (clients/firms) or joinus@optimiqconsultus.com (consultants), or visit /contact and our team will reply within 1 business day.';
+    ? 'لا تتوفر إجابة مباشرة لهذا السؤال حالياً. يمكنك التواصل معنا عبر solutions@optimiqconsultus.com أو زيارة [تواصل معنا](/contact) وسنرد خلال يوم عمل واحد.'
+    : 'I could not find an exact FAQ match for your question — please email solutions@optimiqconsultus.com (clients/firms) or joinus@optimiqconsultus.com (consultants), or visit [Contact Us](/contact) and our team will reply within 1 business day.';
 }

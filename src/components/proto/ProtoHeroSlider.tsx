@@ -14,6 +14,7 @@ import {
   WordReveal,
 } from '@/components/motion/MotionPrimitives';
 import { useLanguage } from '@/context/LanguageContext';
+import { useProtoUi } from './ProtoContext';
 
 export interface ProtoSlide {
   tab?: string;
@@ -55,8 +56,11 @@ export function ProtoHeroSlider({
   loopPoster = '/prototype/poster.jpg',
   backgroundNode,
   backgroundImage,
+  filmDialogTitle,
+  filmSrc,
 }: ProtoHeroSliderProps) {
   const { isAr } = useLanguage();
+  const { openFilm } = useProtoUi();
   const prefersReducedMotion = useReducedMotion();
   const [slideIdx, setSlideIdx] = useState(0);
   const [bgPaused, setBgPaused] = useState(false);
@@ -71,6 +75,9 @@ export function ProtoHeroSlider({
   const hasTabs = hasSlider && slides.some((s) => Boolean(s.tab));
   const posterSrc = loopPoster || backgroundImage || '/prototype/poster.jpg';
   const showVideo = !backgroundNode && Boolean(loopVideo) && !prefersReducedMotion;
+  const activeCtaIsFilm =
+    activeSlide.cta.toLowerCase().includes('watch the film') ||
+    activeSlide.cta.includes('شاهد الفيلم');
 
   useEffect(() => {
     const vid = videoRef.current;
@@ -314,6 +321,17 @@ export function ProtoHeroSlider({
                         {secondaryCta.label}
                       </Link>
                     )
+                  )}
+
+                  {!activeCtaIsFilm && (
+                    <button
+                      type="button"
+                      onClick={() => openFilm(filmDialogTitle || 'OptimIQ Consultus · 60 sec', filmSrc)}
+                      className="btn-outline-mint rounded-[2px] px-7 py-3.5 text-[13.5px] inline-flex items-center gap-2 min-h-[48px]"
+                    >
+                      <Play className="w-3.5 h-3.5 fill-current flex-shrink-0" aria-hidden="true" />
+                      <span>{isAr ? 'شاهد الفيلم' : 'Watch the Film'}</span>
+                    </button>
                   )}
                 </motion.div>
               </motion.div>

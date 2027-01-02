@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { GoogleGenAI } from '@google/genai';
 import { z } from 'zod';
 import { AI_ASSISTANT_ENABLED } from '@/data/faqs';
-import { reserveDailyGeminiQuota } from '@/lib/assistantQuota';
+import { reserveDailyGeminiQuotaFast } from '@/lib/assistantQuota';
 import {
   checkRateLimit,
   getClientIp,
@@ -25,6 +25,16 @@ interface CachedAudio {
 
 const audioCache = new Map<string, CachedAudio>();
 
+let cachedTtsClient: { apiKey: string; client: GoogleGenAI } | null = null;
+function getTtsClient(apiKey: string): GoogleGenAI {
+  if (cachedTtsClient && cachedTtsClient.apiKey === apiKey) {
+    return cachedTtsClient.client;
+  }
+  const client = new GoogleGenAI({ apiKey, httpOptions: { apiVersion: 'v1beta' } });
+  cachedTtsClient = { apiKey, client };
+  return client;
+}
+
 const ttsSchema = z.object({
   text: z.string().trim().min(2).max(1600),
   language: z.enum(['en', 'ar']).optional().default('en'),
@@ -36,6 +46,8 @@ function cleanForSpeech(raw: string): string {
     .replace(/\*([^*]+)\*/g, '$1')
     .replace(/`([^`]+)`/g, '$1')
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(/\/(?:for-clients|for-consultants|for-consulting-firms|certified|calculators|about|contact|privacy|terms)(?:#[a-z0-9-]+)?/gi, '')
     .replace(/^[-•*]\s+/gm, '')
     .replace(/\s+/g, ' ')
     .trim()
@@ -127,7 +139,7 @@ export async function POST(req: NextRequest) {
     }
 
     const rpdCap = Math.max(1, Number(process.env.GEMINI_FREE_TIER_RPD_CAP || 400));
-    const allowed = await reserveDailyGeminiQuota(rpdCap);
+    const allowed = await reserveDailyGeminiQuotaFast(rpdCap);
     if (!allowed) {
       return NextResponse.json(
         { ok: false, error: 'Daily audio limit reached.' },
@@ -140,7 +152,7 @@ export async function POST(req: NextRequest) {
       ? 'calm, clear, warm and professional Modern Standard Arabic'
       : 'calm, clear, warm and professional British English';
 
-    const ai = new GoogleGenAI({ apiKey, httpOptions: { apiVersion: 'v1beta' } });
+    const ai = getTtsClient(apiKey);
     const interaction = await ai.interactions.create({
       model,
       store: false,

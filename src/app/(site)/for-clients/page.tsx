@@ -5,9 +5,9 @@ import { buildFaqSchema } from '@/data/faqs';
 import { SITE_URL, buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'For Clients — Hire Verified Consultants & Strategic Advisors',
+  title: 'Hire Verified Consultants in the GCC',
   description:
-    'Get pre-evaluated consultants, strategic advisors and project managers without big-firm overhead. Estimate the value your project could keep and share your requirement.',
+    'Skip CV guesswork. Meet pre-evaluated consultants, strategic advisors and PMO leads without big-firm overhead. Estimate your savings today.',
   path: '/for-clients',
   keywords: ['hire verified consultants', 'strategic advisor GCC', 'PMO lead Saudi Arabia UAE'],
 });
@@ -21,10 +21,21 @@ const breadcrumbSchema = {
   ],
 };
 
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Client Advisory & Expert Shortlisting',
+  provider: { '@type': 'Organization', name: 'OptimIQ Consultus', url: SITE_URL },
+  serviceType: 'Verified Management Consultants & Interim Advisors',
+  areaServed: ['Saudi Arabia', 'United Arab Emirates', 'GCC'],
+  description:
+    'Matched shortlists of independently evaluated consultants, strategic advisors and project managers for GCC and global mandates.',
+};
+
 export default function ForClientsPage() {
   return (
     <>
-      <JsonLd data={[buildFaqSchema('clients'), breadcrumbSchema]} />
+      <JsonLd data={[buildFaqSchema('clients'), breadcrumbSchema, serviceSchema]} />
       <ProtoClients />
     </>
   );

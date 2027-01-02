@@ -5,9 +5,9 @@ import { buildFaqSchema } from '@/data/faqs';
 import { SITE_URL, buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'For Consultants, Strategic Advisors & Project Managers',
+  title: 'For Independent Consultants & Advisors',
   description:
-    'Join OptimIQ Consultus as a verified consultant, strategic advisor or project manager. Let your real results speak first and reach mandates that are not advertised publicly.',
+    'Join OptimIQ as a verified consultant, strategic advisor or project manager. Let delivered results speak first and reach private mandates.',
   path: '/for-consultants',
   keywords: ['independent consultant network', 'GCC advisory mandates', 'OptimIQ Certified'],
 });

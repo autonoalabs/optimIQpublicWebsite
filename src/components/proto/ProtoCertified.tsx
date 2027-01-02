@@ -45,12 +45,12 @@ const LEVELS: LevelInfo[] = [
     shortAr: 'أعمال عملاء موثوقة',
     descEn: 'Trusted to deliver structured client work within a team.',
     descAr: 'موثوق لتنفيذ أعمال العملاء ضمن فريق استشاري.',
-    experienceEn: '3–6 years total',
-    experienceAr: '3–6 سنوات إجمالاً',
-    consultingEn: '1–3 years consulting',
-    consultingAr: '1–3 سنوات استشارات',
-    projectsEn: '2+ delivered engagements',
-    projectsAr: 'مشروعان منفّذان فأكثر',
+    experienceEn: 'Structured industry grounding',
+    experienceAr: 'أساس مهني منظم',
+    consultingEn: 'Guided advisory delivery',
+    consultingAr: 'تنفيذ استشاري موثوق',
+    projectsEn: 'Defined client workstreams',
+    projectsAr: 'مسارات عمل واضحة للعملاء',
     internationalEn: 'Regional or home market',
     internationalAr: 'سوق محلي أو إقليمي',
     roleEn: 'Workstream contributor / analyst',
@@ -65,12 +65,12 @@ const LEVELS: LevelInfo[] = [
     shortAr: 'يقود مسارات العمل',
     descEn: 'Leads workstreams and owns clear parts of a client project.',
     descAr: 'يقود مسارات عمل ويتحمّل مسؤولية أجزاء واضحة من المشروع.',
-    experienceEn: '6–12 years total',
-    experienceAr: '6–12 سنة إجمالاً',
-    consultingEn: '3–7 years consulting',
-    consultingAr: '3–7 سنوات استشارات',
-    projectsEn: '5+ delivered engagements',
-    projectsAr: '5 مشاريع منفّذة فأكثر',
+    experienceEn: 'Established track record',
+    experienceAr: 'خبرة مهنية راسخة',
+    consultingEn: 'Independent workstream leadership',
+    consultingAr: 'قيادة مستقلة لمسارات العمل',
+    projectsEn: 'Confirmed delivered components',
+    projectsAr: 'مخرجات مشاريع مؤكدة',
     internationalEn: 'Multi-market exposure preferred',
     internationalAr: 'خبرة متعددة الأسواق مفضّلة',
     roleEn: 'Workstream or module lead',
@@ -85,12 +85,12 @@ const LEVELS: LevelInfo[] = [
     shortAr: 'مشاريع عالية الأهمية',
     descEn: 'Trusted to own complex, high-stakes mandates end to end.',
     descAr: 'موثوق لقيادة مشاريع معقدة وعالية الأهمية من البداية للنهاية.',
-    experienceEn: '12–20 years total',
-    experienceAr: '12–20 سنة إجمالاً',
-    consultingEn: '7+ years consulting',
-    consultingAr: '7 سنوات استشارات فأكثر',
-    projectsEn: '10+ high-impact mandates',
-    projectsAr: '10 مشاريع عالية الأثر فأكثر',
+    experienceEn: 'Extensive sector leadership',
+    experienceAr: 'قيادة قطاعية واسعة',
+    consultingEn: 'Complex engagement ownership',
+    consultingAr: 'إدارة مشاريع معقدة بالكامل',
+    projectsEn: 'High-impact client outcomes',
+    projectsAr: 'نتائج مؤثرة ومؤكدة من العملاء',
     internationalEn: 'Cross-border GCC / global delivery',
     internationalAr: 'تسليم عابر للحدود في الخليج والعالم',
     roleEn: 'Engagement lead / senior advisor',
@@ -105,10 +105,10 @@ const LEVELS: LevelInfo[] = [
     shortAr: 'أعلى مستوى من الثقة',
     descEn: 'The highest level of client trust, for board-level and flagship work.',
     descAr: 'أعلى مستوى من ثقة العملاء، لأعمال مجالس الإدارة والمبادرات الكبرى.',
-    experienceEn: '18+ years total',
-    experienceAr: '18 سنة إجمالاً فأكثر',
-    consultingEn: '12+ years senior advisory',
-    consultingAr: '12 سنة استشارات عليا فأكثر',
+    experienceEn: 'Executive & board-level calibre',
+    experienceAr: 'خبرة قيادية على مستوى مجالس الإدارة',
+    consultingEn: 'Strategic mandate direction',
+    consultingAr: 'توجيه المبادرات الاستراتيجية الكبرى',
     projectsEn: 'Flagship transformations & boards',
     projectsAr: 'تحوّلات كبرى وأعمال مجالس إدارة',
     internationalEn: 'Proven multi-region track record',
@@ -365,8 +365,8 @@ export function ProtoCertified() {
             </h2>
             <p className="text-[15px] text-[#47615A]">
               {isAr
-                ? 'اختر أي مستوى لاستعراض معايير التأهل الاسترشادية (قابلة للتأكيد النهائي).'
-                : 'Select any level to view indicative “Who qualifies” ranges (subject to final confirmation).'}
+                ? 'اختر أي مستوى لاستعراض طبيعة المسؤولية والأعمال المرتبطة به.'
+                : 'Select any level to view the scope of responsibility and delivered work it reflects.'}
             </p>
           </EditorialReveal>
 
@@ -435,8 +435,8 @@ export function ProtoCertified() {
                     <div className="border-t border-b border-[#B8C8C2] py-5 space-y-3">
                       <div className="mono-label text-[10px] text-[#1E6C5D]">
                         {isAr
-                          ? 'من يتأهل؟ (نطاقات استرشادية قيد التأكيد النهائي)'
-                          : 'Who qualifies (indicative ranges — subject to confirmation)'}
+                          ? 'ملخص مستوى المسؤولية'
+                          : 'Level scope & profile'}
                       </div>
                       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-[13.5px]">
                         {[
@@ -469,7 +469,7 @@ export function ProtoCertified() {
                 alt={
                   isAr
                     ? 'واجهة معمارية تعبر عن المعايير المهنية الصارمة'
-                    : 'Geometric glass facade symbolizing structured certification'
+                    : 'Geometric glass facade symbolising structured certification'
                 }
                 aspectClass="aspect-[21/9]"
                 imgClassName="contrast-[1.06] saturate-[0.45] brightness-[0.82]"

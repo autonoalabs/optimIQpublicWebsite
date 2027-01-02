@@ -7,7 +7,7 @@ import { SITE_URL, buildPageMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Contact OptimIQ Consultus — India, UAE & Saudi Arabia',
   description:
-    'Contact OptimIQ Consultus for client mandates, consultant applications or firm partnerships. We reply within 1 business day.',
+    'Reach OptimIQ Consultus for client mandates, consultant applications or firm partnerships across the GCC. Replies within 1 business day.',
   path: '/contact',
 });
 

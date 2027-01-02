@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     template: '%s | OptimIQ Consultus',
   },
   description:
-    'OptimIQ Consultus connects GCC and global organizations with pre-evaluated consultants, strategic advisors, project managers and boutique consulting firms.',
+    'OptimIQ Consultus connects GCC and global organisations with pre-evaluated consultants, strategic advisors, project managers and boutique firms.',
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,

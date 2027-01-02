@@ -7,7 +7,7 @@ import { SITE_URL, buildPageMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildPageMetadata({
   title: 'About OptimIQ Consultus — Built for Decisions That Matter',
   description:
-    'Learn why OptimIQ Consultus exists, how our proof-first advisory network works and where we operate across India, UAE and Saudi Arabia.',
+    'Discover why OptimIQ Consultus built a proof-first advisory network across Saudi Arabia, the UAE, India and the wider GCC.',
   path: '/about',
 });
 

@@ -9,11 +9,30 @@ const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'OptimIQ Consultus',
+  legalName: 'OptimIQ Consultus',
   url: SITE_URL,
+  logo: `${SITE_URL}/icon`,
   slogan: 'Proven, Not Polished.',
   description:
-    'Global advisory network connecting GCC and international organizations with verified consultants, strategic advisors, project managers and boutique consulting firms.',
-  areaServed: ['SA', 'AE', 'IN', 'GB', 'US'],
+    'Global advisory network connecting GCC and international organisations with verified consultants, strategic advisors, project managers and boutique consulting firms.',
+  areaServed: [
+    { '@type': 'Country', name: 'Saudi Arabia' },
+    { '@type': 'Country', name: 'United Arab Emirates' },
+    { '@type': 'Country', name: 'India' },
+    { '@type': 'Country', name: 'United Kingdom' },
+    { '@type': 'Country', name: 'United States' },
+  ],
+  knowsAbout: [
+    'Strategy & Corporate Transformation',
+    'Digital Transformation & AI Advisory',
+    'PMO & Programme Delivery',
+    'Finance & Capital Advisory',
+    'Supply Chain & Operations',
+    'Human Capital & Organisational Design',
+    'Risk, Governance & Compliance',
+    'Commercial Excellence & Growth',
+    'Public Sector & National Vision Delivery',
+  ],
   contactPoint: [
     {
       '@type': 'ContactPoint',
@@ -36,7 +55,7 @@ const websiteSchema = {
   '@type': 'WebSite',
   name: 'OptimIQ Consultus',
   url: SITE_URL,
-  inLanguage: ['en', 'ar'],
+  inLanguage: ['en-GB', 'ar'],
 };
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {

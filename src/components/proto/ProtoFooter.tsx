@@ -33,7 +33,7 @@ export function ProtoFooter() {
             <p className="text-[13px] text-[#B8D0C8] max-w-sm leading-[1.7]">
               {isAr
                 ? 'شبكة استشارية تربط المؤسسات في الخليج والعالم بمستشارين وخبراء استراتيجيين ومديري مشاريع وشركات استشارية موثّقين بالنتائج الفعلية.'
-                : 'A global advisory network connecting GCC and international organizations with pre-evaluated consultants, strategic advisors, project managers and boutique firms.'}
+                : 'A global advisory network connecting GCC and international organisations with pre-evaluated consultants, strategic advisors, project managers and boutique firms.'}
             </p>
             <NineDotsTrail className="w-56 h-4 pt-1" />
           </div>

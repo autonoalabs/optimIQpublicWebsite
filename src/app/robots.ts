@@ -20,6 +20,8 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
         disallow: [
           '/api/',
+          '/b94e2c71a5d3',
+          '/b94e2c71a5d3/',
           '/thank-you',
           '/thank-you-client',
           '/thank-you-consultant',

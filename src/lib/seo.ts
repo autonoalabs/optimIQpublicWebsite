@@ -85,11 +85,6 @@ export function buildPageMetadata({
     keywords: [...defaultKeywords, ...keywords],
     alternates: {
       canonical: canonicalUrl,
-      languages: {
-        'en': canonicalUrl,
-        'ar': `${canonicalUrl}?lang=ar`,
-        'x-default': canonicalUrl,
-      },
     },
     robots: shouldNoIndex
       ? { index: false, follow: false }

@@ -280,17 +280,17 @@ export function ProtoHome() {
       {/* Sticky chapter nav */}
       <HomeChapterNav />
 
-      {/* 2. The Problem — Dual Left-to-Right Process Infographics (compact single-screen fit) */}
-      <section id="problem" className="py-7 lg:py-9 surface-paper border-b border-[#C6D4CE] scroll-mt-[104px]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 lg:space-y-6">
-          <EditorialReveal className="max-w-3xl space-y-2">
+      {/* 2. The Problem — Dual Left-to-Right Process Infographics */}
+      <section id="problem" className="py-20 lg:py-28 surface-paper border-b border-[#C6D4CE] scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 lg:space-y-12">
+          <EditorialReveal className="max-w-3xl space-y-4">
             <div className="flex items-center gap-3">
               <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
               <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'المشكلة' : 'The Problem'}
               </span>
             </div>
-            <h2 className="serif-brand text-[2rem] sm:text-[2.65rem] leading-[1.06] font-normal text-[#061A17]">
+            <h2 className="serif-brand text-[2.2rem] sm:text-[3.1rem] leading-[1.06] font-normal text-[#061A17]">
               {isAr
                 ? 'معظم الخبراء يُختارون بناءً على'
                 : 'Most Experts Are Chosen on'}{' '}
@@ -300,9 +300,9 @@ export function ProtoHome() {
             </h2>
           </EditorialReveal>
 
-          <div className="space-y-4 lg:space-y-5">
+          <div className="space-y-7 lg:space-y-8">
             {/* Process Track 1: TODAY (Left → Right) */}
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               <div className="flex items-center gap-3">
                 <span className="inline-flex items-center gap-2 text-[13.5px] font-semibold tracking-[-0.01em] text-[#7A3530]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#7A3530]/75" aria-hidden="true" />
@@ -314,7 +314,7 @@ export function ProtoHome() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 lg:gap-0 items-stretch">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-0 items-stretch">
                 {gapRows.map((row, i) => (
                   <motion.div
                     key={`today-${row.idx}`}
@@ -325,22 +325,22 @@ export function ProtoHome() {
                     className="relative flex items-center"
                   >
                     <div
-                      className={`w-full h-full px-4 py-3.5 border rounded-[2px] flex flex-col justify-between gap-2 ${
+                      className={`w-full h-full px-5 py-5 border rounded-[2px] flex flex-col justify-between gap-3 ${
                         row.isOutcome
                           ? 'bg-[#F8F1F0] border-[#B67E78] text-[#7A3530]'
                           : 'bg-[#FBFBFB] border-[#D3DBD7] text-[#47615A]'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="mono-label text-[9.5px] text-[#7A3530]/80">{row.idx}</span>
+                        <span className="mono-label text-[10px] text-[#7A3530]/80">{row.idx}</span>
                         {row.isOutcome ? (
-                          <XCircle className="w-3.5 h-3.5 text-[#7A3530]" aria-hidden="true" />
+                          <XCircle className="w-4 h-4 text-[#7A3530]" aria-hidden="true" />
                         ) : (
                           <span className="w-1.5 h-1.5 rounded-full bg-[#B9C5C0]" aria-hidden="true" />
                         )}
                       </div>
                       <p
-                        className={`text-[14px] leading-[1.35] ${
+                        className={`text-[15.5px] leading-[1.4] ${
                           row.isOutcome
                             ? 'font-semibold line-through decoration-[#7A3530]/50'
                             : 'font-medium text-[#3E524C]'
@@ -352,9 +352,9 @@ export function ProtoHome() {
                     {i < gapRows.length - 1 && (
                       <div
                         aria-hidden="true"
-                        className="hidden lg:flex items-center justify-center w-6 flex-shrink-0 text-[#9B726D]"
+                        className="hidden lg:flex items-center justify-center w-7 flex-shrink-0 text-[#9B726D]"
                       >
-                        <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
+                        <ArrowRight className="w-4 h-4 rtl:rotate-180" />
                       </div>
                     )}
                   </motion.div>
@@ -363,7 +363,7 @@ export function ProtoHome() {
             </div>
 
             {/* Process Track 2: WITH OPTIMIQ (Left → Right) */}
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               <div className="flex items-center gap-3">
                 <span className="inline-flex items-center gap-2 text-[13.5px] font-semibold tracking-[-0.01em] text-[#0C2E2A]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#2E8C77]" aria-hidden="true" />
@@ -382,7 +382,7 @@ export function ProtoHome() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 lg:gap-0 items-stretch">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-0 items-stretch">
                 {gapRows.map((row, i) => (
                   <motion.div
                     key={`optimiq-${row.idx}`}
@@ -393,7 +393,7 @@ export function ProtoHome() {
                     className="relative flex items-center"
                   >
                     <div
-                      className={`w-full h-full px-4 py-3.5 border rounded-[2px] flex flex-col justify-between gap-2 transition-colors ${
+                      className={`w-full h-full px-5 py-5 border rounded-[2px] flex flex-col justify-between gap-3 transition-colors ${
                         row.isOutcome
                           ? 'bg-[#0C2E2A] border-[#0C2E2A] text-[#F4FBF9]'
                           : 'bg-[#E9F4F0] border-[#8CCBB9] text-[#0C2E2A]'
@@ -401,20 +401,20 @@ export function ProtoHome() {
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span
-                          className={`mono-label text-[9.5px] ${
+                          className={`mono-label text-[10px] ${
                             row.isOutcome ? 'text-[#7BD5C2]' : 'text-[#1E6C5D]'
                           }`}
                         >
                           {row.idx}
                         </span>
                         {row.isOutcome ? (
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#7BD5C2]" aria-hidden="true" />
+                          <CheckCircle2 className="w-4 h-4 text-[#7BD5C2]" aria-hidden="true" />
                         ) : (
                           <span className="w-2 h-2 rounded-full bg-[#2E8C77]" aria-hidden="true" />
                         )}
                       </div>
                       <p
-                        className={`text-[14px] leading-[1.35] ${
+                        className={`text-[15.5px] leading-[1.4] ${
                           row.isOutcome ? 'font-semibold text-[#F4FBF9]' : 'font-semibold text-[#0C2E2A]'
                         }`}
                       >
@@ -424,9 +424,9 @@ export function ProtoHome() {
                     {i < gapRows.length - 1 && (
                       <div
                         aria-hidden="true"
-                        className="hidden lg:flex items-center justify-center w-6 flex-shrink-0 text-[#2E8C77]"
+                        className="hidden lg:flex items-center justify-center w-7 flex-shrink-0 text-[#2E8C77]"
                       >
-                        <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
+                        <ArrowRight className="w-4 h-4 rtl:rotate-180" />
                       </div>
                     )}
                   </motion.div>
@@ -435,7 +435,7 @@ export function ProtoHome() {
             </div>
           </div>
 
-          <p className="bg-[#061A17] text-[#F4FBF9] px-5 py-3 text-[13.5px] font-medium max-w-3xl border-s-2 border-[#7BD5C2]">
+          <p className="bg-[#061A17] text-[#F4FBF9] px-6 py-4 text-[14.5px] font-medium max-w-3xl border-s-2 border-[#7BD5C2]">
             {isAr
               ? 'OptimIQ ليست منصة وظائف ولا وكالة توظيف ولا قاعدة بيانات للسير الذاتية.'
               : 'OptimIQ is not a job board, a staffing agency or a CV database.'}
@@ -443,18 +443,18 @@ export function ProtoHome() {
         </div>
       </section>
 
-      {/* 3. Four Foundations — Compact single-screen archival strip */}
-      <section id="verify" className="py-8 lg:py-10 bg-[#E6ECE9] border-b border-[#C6D4CE] scroll-mt-[104px]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 lg:space-y-7">
-          <div className="grid lg:grid-cols-12 gap-4 items-end">
-            <EditorialReveal className="lg:col-span-8 space-y-2.5">
+      {/* 3. Four Foundations — Archival strip layout */}
+      <section id="verify" className="py-20 lg:py-24 bg-[#E6ECE9] border-t border-b border-[#C6D4CE] scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="grid lg:grid-cols-12 gap-6 items-end">
+            <EditorialReveal className="lg:col-span-8 space-y-4">
               <div className="flex items-center gap-3">
                 <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+                <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                   {isAr ? 'الركائز الأربع' : 'Four Foundations'}
                 </span>
               </div>
-              <h2 className="serif-brand text-[2rem] sm:text-[2.7rem] leading-[1.06] font-normal text-[#061A17]">
+              <h2 className="serif-brand text-[2.2rem] sm:text-[3.1rem] leading-[1.06] font-normal text-[#061A17]">
                 {isAr
                   ? 'كل خبير يُثبَت على أربع ركائز.'
                   : 'Every Expert Is Proven on'}{' '}
@@ -464,7 +464,7 @@ export function ProtoHome() {
             <div className="lg:col-span-4 lg:text-end">
               <Link
                 href="/certified"
-                className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#061A17] border-b border-[#061A17] pb-1 hover:text-[#1E6C5D] hover:border-[#1E6C5D] transition"
+                className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#061A17] border-b border-[#061A17] pb-1.5 hover:text-[#1E6C5D] hover:border-[#1E6C5D] transition"
               >
                 <span>{isAr ? 'كيف يعمل الاعتماد' : 'How certification works'}</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -472,21 +472,21 @@ export function ProtoHome() {
             </div>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 border-t border-b border-[#B8C8C2] py-6 lg:py-7">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 border-t border-b border-[#B8C8C2] py-10">
             {foundations.map((item) => (
-              <EditorialReveal key={item.num} className="space-y-2">
-                <span className="serif-brand text-3xl sm:text-4xl text-[#2E8C77] leading-none block tabular-nums">
+              <EditorialReveal key={item.num} className="space-y-3">
+                <span className="serif-brand text-4xl text-[#2E8C77] leading-none block tabular-nums">
                   {item.num}
                 </span>
-                <h3 className="serif-brand text-xl sm:text-[1.6rem] text-[#061A17] font-normal">
+                <h3 className="serif-brand text-2xl sm:text-[1.75rem] text-[#061A17] font-normal">
                   {item.title}
                 </h3>
-                <p className="text-[13.5px] text-[#47615A] leading-[1.6]">{item.desc}</p>
+                <p className="text-[14px] text-[#47615A] leading-[1.65]">{item.desc}</p>
               </EditorialReveal>
             ))}
           </div>
 
-          <p className="bg-[#061A17] text-[#F4FBF9] px-5 py-3 text-[13.5px] font-medium max-w-3xl border-s-2 border-[#7BD5C2]">
+          <p className="bg-[#061A17] text-[#F4FBF9] px-6 py-4 text-[13.5px] font-medium max-w-3xl border-s-2 border-[#7BD5C2]">
             {isAr
               ? 'تقييم موضوعي وذاتي معاً: نظامنا ينظّم الأدلة، والخبراء المتمرسون يتخذون القرار النهائي.'
               : 'Assessed objectively and subjectively: our system organises the evidence, experienced people make the final call.'}
@@ -514,13 +514,13 @@ export function ProtoHome() {
       />
 
       {/* 5. Proof Strip */}
-      <section id="proof" className="py-12 lg:py-14 surface-paper border-b border-[#C6D4CE] scroll-mt-[104px]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-center">
-          <EditorialReveal className="lg:col-span-5 space-y-2.5">
-            <h2 className="serif-brand text-3xl sm:text-[2.45rem] font-normal text-[#061A17]">
+      <section id="proof" className="py-16 lg:py-20 surface-paper border-b border-[#C6D4CE] scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+          <EditorialReveal className="lg:col-span-5 space-y-3">
+            <h2 className="serif-brand text-3xl sm:text-[2.6rem] font-normal text-[#061A17]">
               {isAr ? 'مُثبَتٌ في الميدان.' : 'Proven in the Field.'}
             </h2>
-            <p className="text-[15px] text-[#47615A]">
+            <p className="text-[15.5px] text-[#47615A]">
               {isAr
                 ? 'الشبكة التأسيسية تتشكّل الآن عبر منطقة الخليج.'
                 : 'Founding network now forming across the GCC.'}
@@ -532,7 +532,7 @@ export function ProtoHome() {
               { target: 4, lbl: isAr ? 'ركائز تقييم' : 'Evaluation foundations' },
               { target: 3, lbl: isAr ? 'مكاتب إقليمية' : 'Core markets' },
             ].map(({ target, lbl }) => (
-              <div key={lbl} className="py-5 px-4 sm:px-7">
+              <div key={lbl} className="py-6 px-4 sm:px-7">
                 <div className="serif-brand text-4xl sm:text-5xl text-[#061A17] leading-none mb-2">
                   <CountUpStat target={target} padZero />
                 </div>
@@ -544,13 +544,13 @@ export function ProtoHome() {
       </section>
 
       {/* 6. Nine areas velocity marquee (moved directly below Proven in the Field) */}
-      <section className="py-4 surface-paper border-b border-[#C6D4CE] overflow-hidden">
+      <section className="py-5 surface-paper border-b border-[#C6D4CE] overflow-hidden">
         <VelocityMarquee baseVelocity={22} isAr={isAr}>
           {PRACTICE_DOMAINS.map((domain) => (
             <React.Fragment key={domain.en}>
               <span className="inline-flex items-baseline gap-2.5 px-7 py-1 whitespace-nowrap">
                 <span className="mono-label text-[10px] text-[#2E8C77]">{domain.idx}</span>
-                <span className="serif-brand text-[17px] sm:text-[19px] text-[#061A17] font-normal">
+                <span className="serif-brand text-[18px] sm:text-[20px] text-[#061A17] font-normal">
                   {isAr ? domain.ar : domain.en}
                 </span>
               </span>
@@ -560,26 +560,26 @@ export function ProtoHome() {
         </VelocityMarquee>
       </section>
 
-      {/* 7. Three Doors — Compact single-screen archival photography cards */}
-      <section id="doors" className="py-8 lg:py-10 bg-[#E6ECE9] scroll-mt-[104px]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <EditorialReveal className="space-y-2">
+      {/* 7. Three Doors — Archival photography cards */}
+      <section id="doors" className="py-20 lg:py-28 bg-[#E6ECE9] scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <EditorialReveal className="space-y-3">
             <div className="flex items-center gap-3">
               <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
               <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'اختر مسارك' : 'Three Doors'}
               </span>
             </div>
-            <h2 className="serif-brand text-[2rem] sm:text-[2.65rem] leading-[1.06] font-normal text-[#061A17]">
+            <h2 className="serif-brand text-[2.2rem] sm:text-[3.1rem] leading-[1.06] font-normal text-[#061A17]">
               {isAr ? 'أين مكانك؟' : 'Where Do You Fit?'}
             </h2>
           </EditorialReveal>
 
-          <div className="grid md:grid-cols-3 gap-7 lg:gap-9">
+          <div className="grid md:grid-cols-3 gap-10 lg:gap-12">
             {doors.map((door, idx) => (
               <EditorialReveal key={door.idx} delay={idx * 0.08} className="group flex flex-col justify-between">
-                <div className="space-y-3.5">
-                  <Link href={door.href} className="block relative h-[180px] sm:h-[195px] overflow-hidden bg-[#061A17]">
+                <div className="space-y-5">
+                  <Link href={door.href} className="block relative aspect-[4/3] overflow-hidden bg-[#061A17]">
                     {door.kind === 'photo' ? (
                       <img
                         src={door.img}
@@ -591,22 +591,22 @@ export function ProtoHome() {
                       <MeridianVectorPlate />
                     )}
                   </Link>
-                  <div className="space-y-1.5">
+                  <div className="space-y-2.5">
                     <div className="flex items-center gap-2.5 mono-label text-[10px] text-[#1E6C5D]">
                       <span>{door.idx}</span>
                       <span className="w-4 h-px bg-[#2E8C77]/60" aria-hidden="true" />
                       <span>{door.tag}</span>
                     </div>
-                    <h3 className="serif-brand text-2xl sm:text-[1.65rem] font-normal text-[#061A17]">
+                    <h3 className="serif-brand text-2xl sm:text-[1.9rem] font-normal text-[#061A17]">
                       {door.title}
                     </h3>
-                    <p className="text-[13.5px] text-[#47615A] leading-[1.6]">{door.desc}</p>
+                    <p className="text-[14px] text-[#47615A] leading-[1.7]">{door.desc}</p>
                   </div>
                 </div>
-                <div className="pt-4">
+                <div className="pt-6">
                   <Link
                     href={door.href}
-                    className="relative w-full py-2.5 border-t border-[#9FB5AD] flex items-center justify-between text-[13px] font-semibold text-[#061A17] group-hover:text-[#1E6C5D] transition-colors"
+                    className="relative w-full py-3.5 border-t border-[#9FB5AD] flex items-center justify-between text-[13px] font-semibold text-[#061A17] group-hover:text-[#1E6C5D] transition-colors"
                   >
                     <span>{door.cta}</span>
                     <span className="transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">

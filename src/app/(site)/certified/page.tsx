@@ -7,7 +7,7 @@ import { SITE_URL, buildPageMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildPageMetadata({
   title: 'OptimIQ Certified — Earned, Not Claimed',
   description:
-    'Discover the OptimIQ Certified four-stage standard and four practitioner levels: Associate, Professional, Senior Practitioner and Principal.',
+    'Explore the OptimIQ Certified four-stage evaluation and four levels: Associate, Professional, Senior Practitioner and Principal.',
   path: '/certified',
   keywords: ['OptimIQ Certified', 'verified consultant credential', 'executive vetting standard'],
 });
@@ -21,10 +21,20 @@ const breadcrumbSchema = {
   ],
 };
 
+const credentialSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOccupationalCredential',
+  name: 'OptimIQ Certified',
+  credentialCategory: 'Professional Certification',
+  description:
+    'Independent four-stage evaluation covering credentials, expertise, experience and client-confirmed delivered results across four practitioner levels.',
+  recognizedBy: { '@type': 'Organization', name: 'OptimIQ Consultus', url: SITE_URL },
+};
+
 export default function CertifiedPage() {
   return (
     <>
-      <JsonLd data={[buildFaqSchema('certified'), breadcrumbSchema]} />
+      <JsonLd data={[buildFaqSchema('certified'), breadcrumbSchema, credentialSchema]} />
       <ProtoCertified />
     </>
   );
