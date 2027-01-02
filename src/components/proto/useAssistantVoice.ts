@@ -56,6 +56,19 @@ function getAudioContextCtor(): AudioContextCtor | null {
   return window.AudioContext || window.webkitAudioContext || null;
 }
 
+function applyBrandPronunciation(text: string, hasArabic: boolean): string {
+  if (hasArabic) {
+    return text
+      .replace(/أوبتيم\s+آي\s+كيو/g, 'أُوبْتِيمِيك')
+      .replace(/أوبتيميك/g, 'أُوبْتِيمِيك')
+      .replace(/\bOptim\s+I[- ]?Q\b/gi, 'أُوبْتِيمِيك')
+      .replace(/\bOptimIQ\b/gi, 'أُوبْتِيمِيك');
+  }
+  return text
+    .replace(/\bOptim\s+I[- ]?Q\b/gi, 'Optimeek')
+    .replace(/\bOptimIQ\b/gi, 'Optimeek');
+}
+
 function stripForSpeech(raw: string): string {
   return raw
     .replace(/\*\*([^*]+)\*\*/g, '$1')
@@ -331,7 +344,8 @@ export function useAssistantVoice({
       }
 
       speakTimerRef.current = window.setTimeout(() => {
-        const utter = new SpeechSynthesisUtterance(cleaned);
+        const spokenText = applyBrandPronunciation(cleaned, hasArabic);
+        const utter = new SpeechSynthesisUtterance(spokenText);
         utter.lang = chosen?.lang || (hasArabic ? 'ar-SA' : 'en-GB');
         if (chosen) utter.voice = chosen;
         utter.volume = 1;

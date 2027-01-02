@@ -233,7 +233,7 @@ export function ProtoConsultants() {
           <div className="space-y-3">
             <div className="flex items-center gap-3">
               <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+              <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'اختر مسارك' : 'Choose Your Path'}
               </span>
             </div>
@@ -246,11 +246,11 @@ export function ProtoConsultants() {
             {ROLES.map(([name, desc, cta], i) => (
               <EditorialReveal key={name} delay={i * 0.08} className="group flex flex-col justify-between space-y-6">
                 <div className="space-y-3">
-                  <span className="mono-label text-[10px] text-[#2E8C77]">0{i + 1}</span>
+                  <span className="mono-label text-[14px] text-[#2E8C77]">0{i + 1}</span>
                   <h3 className="serif-brand text-2xl sm:text-[1.9rem] font-normal text-[#061A17]">
                     {name}
                   </h3>
-                  <p className="text-[14px] sm:text-[15px] text-[#47615A] leading-[1.7]">{desc}</p>
+                  <p className="text-[17.5px] sm:text-[16.5px] text-[#47615A] leading-[1.7]">{desc}</p>
                 </div>
                 <button
                   type="button"
@@ -258,7 +258,7 @@ export function ProtoConsultants() {
                     setRoleType(name);
                     document.getElementById('form')?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="text-start pt-3 border-t border-[#C6D4CE] group-hover:border-[#061A17] text-[13px] font-semibold text-[#061A17] group-hover:text-[#1E6C5D] transition-colors"
+                  className="text-start pt-3 border-t border-[#C6D4CE] group-hover:border-[#061A17] text-[16px] font-semibold text-[#061A17] group-hover:text-[#1E6C5D] transition-colors"
                 >
                   {cta} {isAr ? '←' : '→'}
                 </button>
@@ -274,7 +274,7 @@ export function ProtoConsultants() {
           <div className="space-y-3">
             <div className="flex items-center gap-3">
               <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+              <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'رحلة الانضمام' : 'Your Journey'}
               </span>
             </div>
@@ -303,14 +303,14 @@ export function ProtoConsultants() {
               ].map(([idx, h, p], i) => (
                 <div key={idx} className="space-y-3">
                   <span
-                    className={`inline-flex w-7 h-7 rounded-full items-center justify-center mono-label text-[10px] ${
+                    className={`inline-flex w-7 h-7 rounded-full items-center justify-center mono-label text-[14px] ${
                       i === 4 ? 'bg-[#7BD5C2] text-[#061A17] font-semibold' : 'bg-[#061A17] text-[#F5F7F5]'
                     }`}
                   >
                     {idx}
                   </span>
                   <div className="serif-brand text-xl text-[#061A17] font-normal">{h}</div>
-                  <div className="text-[12.5px] text-[#47615A]">{p}</div>
+                  <div className="text-[15.5px] text-[#47615A]">{p}</div>
                 </div>
               ))}
             </div>
@@ -319,7 +319,7 @@ export function ProtoConsultants() {
           <button
             type="button"
             onClick={() => openFilm('Corporate Film 3 · Your Results Speak First · 2 min')}
-            className="btn-outline-teal rounded-[2px] px-6 py-3 text-[13px] min-h-[44px]"
+            className="btn-outline-teal rounded-[2px] px-6 py-3 text-[16px] min-h-[44px]"
           >
             {isAr ? '▶ شاهد الشرح في دقيقتين' : '▶ Watch the 2-minute explainer'}
           </button>
@@ -332,14 +332,14 @@ export function ProtoConsultants() {
           <EditorialReveal className="max-w-2xl space-y-3">
             <div className="flex items-center gap-3">
               <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+              <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'مسار العوائد' : 'Earnings Pathway'}
               </span>
             </div>
             <h2 className="serif-brand text-3xl sm:text-[2.7rem] leading-[1.08] font-normal text-[#061A17]">
               {isAr ? 'إلى أين يمكن أن تأخذك OptimIQ؟' : 'Where Could OptimIQ Take You?'}
             </h2>
-            <p className="text-[15px] text-[#47615A]">
+            <p className="text-[16.5px] text-[#47615A]">
               {isAr
                 ? 'أربعة أسئلة. تعرّف على عائدك المحتمل ونقطة البداية.'
                 : 'Four questions. See your upside and where you could start.'}
@@ -359,14 +359,14 @@ export function ProtoConsultants() {
           <EditorialReveal className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
             <div className="flex items-center gap-3">
               <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+              <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'التقديم السريع' : 'Quick Application'}
               </span>
             </div>
             <h2 className="serif-brand text-3xl sm:text-[2.7rem] leading-[1.06] font-normal text-[#061A17]">
               {isAr ? 'قدّم طلبك في دقيقتين.' : 'Apply in 2 Minutes.'}
             </h2>
-            <p className="text-[15px] text-[#47615A] leading-[1.72]">
+            <p className="text-[16.5px] text-[#47615A] leading-[1.72]">
               {isAr
                 ? 'نؤكد بريدك الإلكتروني وهاتفك أولاً، ثم تكمل ملفك الكامل داخل البوابة بالسرعة التي تناسبك.'
                 : 'We verify your email and phone first. Then you finish your full profile in the portal, at your own pace.'}
@@ -387,7 +387,7 @@ export function ProtoConsultants() {
             </div>
 
             <fieldset className="space-y-2.5 border-0 p-0 m-0">
-              <legend className="block mono-label text-[10px] text-[#1E6C5D]">
+              <legend className="block mono-label text-[14px] text-[#1E6C5D]">
                 {isAr ? 'أتقدم بصفة *' : "I'm applying as *"}
               </legend>
               <div className="flex flex-wrap gap-x-7 gap-y-2 border-b border-[#B8C8C2]">
@@ -397,7 +397,7 @@ export function ProtoConsultants() {
                     type="button"
                     aria-pressed={roleType === name}
                     onClick={() => setRoleType(name)}
-                    className={`pb-3 text-[13px] sm:text-[14px] transition-colors border-b-2 -mb-px min-h-[40px] ${
+                    className={`pb-3 text-[16px] sm:text-[17.5px] transition-colors border-b-2 -mb-px min-h-[40px] ${
                       roleType === name
                         ? 'border-[#061A17] text-[#061A17] font-semibold'
                         : 'border-transparent text-[#47615A] hover:text-[#061A17]'
@@ -408,7 +408,7 @@ export function ProtoConsultants() {
                 ))}
               </div>
               {!roleType && (
-                <p className="text-[12px] text-[#5B7069]">
+                <p className="text-[15px] text-[#5B7069]">
                   {isAr ? 'اختر أحد المسارات أعلاه للمتابعة.' : 'Select one role above to continue.'}
                 </p>
               )}
@@ -416,7 +416,7 @@ export function ProtoConsultants() {
 
             <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
               <div>
-                <label htmlFor="e-fname" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+                <label htmlFor="e-fname" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'الاسم الكامل *' : 'Full name *'}
                 </label>
                 <input
@@ -430,7 +430,7 @@ export function ProtoConsultants() {
                 />
               </div>
               <div>
-                <label htmlFor="e-femail" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+                <label htmlFor="e-femail" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'البريد الإلكتروني للعمل *' : 'Work email *'}
                 </label>
                 <input
@@ -447,7 +447,7 @@ export function ProtoConsultants() {
 
             <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
               <div>
-                <label htmlFor="e-fphone" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+                <label htmlFor="e-fphone" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'الهاتف / واتساب *' : 'Phone / WhatsApp *'}
                 </label>
                 <input
@@ -461,7 +461,7 @@ export function ProtoConsultants() {
                 />
               </div>
               <div>
-                <label htmlFor="e-fyears" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+                <label htmlFor="e-fyears" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'سنوات الخبرة *' : 'Years of experience *'}
                 </label>
                 <select
@@ -481,7 +481,7 @@ export function ProtoConsultants() {
             </div>
 
             <div>
-              <label htmlFor="e-farea" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+              <label htmlFor="e-farea" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                 {isAr ? 'المجال الرئيسي *' : 'Main area *'}
               </label>
               <select
@@ -503,7 +503,7 @@ export function ProtoConsultants() {
             <div className="space-y-3">
               <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
                 <div>
-                  <label htmlFor="e-flink" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+                  <label htmlFor="e-flink" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                     {isAr ? 'رابط LinkedIn' : 'LinkedIn URL'}
                   </label>
                   <input
@@ -516,7 +516,7 @@ export function ProtoConsultants() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="e-fcv" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+                  <label htmlFor="e-fcv" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                     {isAr ? 'أو أرفق السيرة الذاتية (PDF أو Word، بحد أقصى 5 ميجابايت)' : 'Or attach your CV (PDF or Word, max 5 MB)'}
                   </label>
                   <input
@@ -540,16 +540,16 @@ export function ProtoConsultants() {
                       setCvFile(file);
                       setCvFileName(file?.name || '');
                     }}
-                    className="block w-full text-[13px] text-[#061A17] pt-2 file:me-3 file:rounded-[2px] file:border-0 file:bg-[#061A17] file:text-[#7BD5C2] file:px-3.5 file:py-2 file:text-[12px] file:font-semibold file:cursor-pointer"
+                    className="block w-full text-[16px] text-[#061A17] pt-2 file:me-3 file:rounded-[2px] file:border-0 file:bg-[#061A17] file:text-[#7BD5C2] file:px-3.5 file:py-2 file:text-[15px] file:font-semibold file:cursor-pointer"
                   />
                   {cvFileName && (
-                    <span className="block text-[12px] text-[#1E6C5D] mt-1">
+                    <span className="block text-[15px] text-[#1E6C5D] mt-1">
                       {isAr ? `الملف المختار: ${cvFileName}` : `Selected: ${cvFileName}`}
                     </span>
                   )}
                 </div>
               </div>
-              <p className="text-[12px] text-[#5B7069]">
+              <p className="text-[15px] text-[#5B7069]">
                 {isAr
                   ? '* أدخل رابط LinkedIn أو أرفق سيرتك الذاتية (أحدهما مطلوب).'
                   : '* Provide either your LinkedIn URL or attach your CV (at least one is required).'}
@@ -557,7 +557,7 @@ export function ProtoConsultants() {
             </div>
 
             <div className="space-y-2.5">
-              <label htmlFor="e-fest" className="flex items-start gap-3 cursor-pointer text-[14px] text-[#0C2E2A]">
+              <label htmlFor="e-fest" className="flex items-start gap-3 cursor-pointer text-[17.5px] text-[#0C2E2A]">
                 <input
                   id="e-fest"
                   type="checkbox"
@@ -572,14 +572,14 @@ export function ProtoConsultants() {
                 </span>
               </label>
               {includeEstimate && (
-                <div className="border-s-2 border-[#1E6C5D] ps-3 py-1 text-[13px] text-[#0C2E2A]" dir="ltr">
+                <div className="border-s-2 border-[#1E6C5D] ps-3 py-1 text-[16px] text-[#0C2E2A]" dir="ltr">
                   {calcState.role} · {calcState.years} years · {calcState.days} days · ${calcState.rate}/day · estimate: {calcState.range}, {calcState.startLevel}
                 </div>
               )}
             </div>
 
             {errorMsg && (
-              <div role="alert" className="py-3 border-b border-red-400 text-red-900 text-xs font-semibold">
+              <div role="alert" className="py-3 border-b border-red-400 text-red-900 text-[14.5px] font-semibold">
                 {errorMsg}
               </div>
             )}
@@ -590,7 +590,7 @@ export function ProtoConsultants() {
                   type="submit"
                   disabled={submitting}
                   aria-busy={submitting}
-                  className="btn-deep-teal rounded-[2px] px-8 py-4 text-[13px] disabled:opacity-60 inline-flex items-center gap-2 min-h-[48px]"
+                  className="btn-deep-teal rounded-[2px] px-8 py-4 text-[16px] disabled:opacity-60 inline-flex items-center gap-2 min-h-[48px]"
                 >
                   {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
                   <span>
@@ -601,7 +601,7 @@ export function ProtoConsultants() {
                         : isAr ? 'ابدأ طلبي' : 'Start My Application'}
                   </span>
                 </button>
-                <span className="text-[13px] text-[#47615A] flex flex-wrap items-center gap-2">
+                <span className="text-[16px] text-[#47615A] flex flex-wrap items-center gap-2">
                   <span>{isAr ? 'تفضل الحديث أولاً؟' : 'Prefer to talk first?'}</span>
                   <button
                     type="button"
@@ -625,7 +625,7 @@ export function ProtoConsultants() {
                   </a>
                 </span>
               </div>
-              <p className="text-[12px] text-[#47615A]">
+              <p className="text-[15px] text-[#47615A]">
                 {isAr
                   ? 'يبقى ملفك خاصاً حتى مطابقة مشروع.'
                   : 'Your profile stays private until a project matches.'}
@@ -667,7 +667,7 @@ export function ProtoConsultants() {
             <h2 className="serif-brand text-2xl sm:text-3xl font-normal text-[#061A17]">
               {isAr ? 'اعرف ما ينتظرك.' : 'Know What to Expect.'}
             </h2>
-            <p className="text-[14.5px] text-[#47615A]">
+            <p className="text-[16px] text-[#47615A]">
               {isAr
                 ? 'كل خطوة، وما يجب تجهيزه، ومستويات المسار المهني.'
                 : 'Each step, what to prepare, and the career levels.'}
@@ -676,7 +676,7 @@ export function ProtoConsultants() {
           <button
             type="button"
             onClick={() => openGuide('consultant')}
-            className="btn-deep-teal rounded-[2px] px-6 py-3 text-[13px] min-h-[48px]"
+            className="btn-deep-teal rounded-[2px] px-6 py-3 text-[16px] min-h-[48px]"
           >
             {isAr ? 'افتح الدليل' : 'Download the Guide'}
           </button>

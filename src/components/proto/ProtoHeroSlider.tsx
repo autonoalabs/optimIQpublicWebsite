@@ -203,7 +203,7 @@ export function ProtoHeroSlider({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setSlideIdx(idx)}
-                    className={`relative pb-2.5 text-[12px] sm:text-[13px] whitespace-nowrap transition-colors min-h-[42px] flex items-end ${
+                    className={`relative pb-2.5 text-[15px] sm:text-[16px] whitespace-nowrap transition-colors min-h-[42px] flex items-end ${
                       active
                         ? 'text-[#7BD5C2] font-semibold'
                         : 'text-[#B2CCC4] hover:text-[#F5F7F5]'
@@ -249,7 +249,7 @@ export function ProtoHeroSlider({
                     className="w-5 h-[2px] bg-[#7BD5C2] origin-left rtl:origin-right flex-shrink-0"
                     aria-hidden="true"
                   />
-                  <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#F4FBF9]">
+                  <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#F4FBF9]">
                     {activeSlide.eye}
                   </span>
                 </motion.div>
@@ -270,7 +270,7 @@ export function ProtoHeroSlider({
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2, ease: EASE_EDITORIAL }}
-                  className="text-[15.5px] sm:text-[17.5px] text-[#D2E4DE] max-w-xl leading-[1.68] font-normal drop-shadow-[0_1px_12px_rgba(4,18,16,0.5)]"
+                  className="text-[17.5px] sm:text-[19px] text-[#D2E4DE] max-w-xl leading-[1.68] font-normal drop-shadow-[0_1px_12px_rgba(4,18,16,0.5)]"
                 >
                   {activeSlide.p}
                 </motion.p>
@@ -285,21 +285,21 @@ export function ProtoHeroSlider({
                     <button
                       type="button"
                       onClick={activeSlide.onCtaClick}
-                      className="btn-mint rounded-[2px] px-7 py-3.5 text-[13.5px] inline-flex items-center gap-2 min-h-[48px]"
+                      className="btn-mint rounded-[2px] px-7 py-3.5 text-[16.5px] inline-flex items-center gap-2 min-h-[48px]"
                     >
                       {activeSlide.cta}
                     </button>
                   ) : activeSlide.href?.startsWith('#') ? (
                     <a
                       href={activeSlide.href}
-                      className="btn-mint rounded-[2px] px-7 py-3.5 text-[13.5px] inline-flex items-center gap-2 min-h-[48px]"
+                      className="btn-mint rounded-[2px] px-7 py-3.5 text-[16.5px] inline-flex items-center gap-2 min-h-[48px]"
                     >
                       {activeSlide.cta}
                     </a>
                   ) : (
                     <Link
                       href={activeSlide.href || '/'}
-                      className="btn-mint rounded-[2px] px-7 py-3.5 text-[13.5px] inline-flex items-center gap-2 min-h-[48px]"
+                      className="btn-mint rounded-[2px] px-7 py-3.5 text-[16.5px] inline-flex items-center gap-2 min-h-[48px]"
                     >
                       {activeSlide.cta}
                     </Link>
@@ -309,14 +309,14 @@ export function ProtoHeroSlider({
                     secondaryCta.href.startsWith('#') ? (
                       <a
                         href={secondaryCta.href}
-                        className="btn-outline-mint rounded-[2px] px-7 py-3.5 text-[13.5px] inline-flex items-center gap-2 min-h-[48px]"
+                        className="btn-outline-mint rounded-[2px] px-7 py-3.5 text-[16.5px] inline-flex items-center gap-2 min-h-[48px]"
                       >
                         {secondaryCta.label}
                       </a>
                     ) : (
                       <Link
                         href={secondaryCta.href}
-                        className="btn-outline-mint rounded-[2px] px-7 py-3.5 text-[13.5px] inline-flex items-center gap-2 min-h-[48px]"
+                        className="btn-outline-mint rounded-[2px] px-7 py-3.5 text-[16.5px] inline-flex items-center gap-2 min-h-[48px]"
                       >
                         {secondaryCta.label}
                       </Link>
@@ -327,7 +327,7 @@ export function ProtoHeroSlider({
                     <button
                       type="button"
                       onClick={() => openFilm(filmDialogTitle || 'OptimIQ Consultus · 60 sec', filmSrc)}
-                      className="btn-outline-mint rounded-[2px] px-7 py-3.5 text-[13.5px] inline-flex items-center gap-2 min-h-[48px]"
+                      className="btn-outline-mint rounded-[2px] px-7 py-3.5 text-[16.5px] inline-flex items-center gap-2 min-h-[48px]"
                     >
                       <Play className="w-3.5 h-3.5 fill-current flex-shrink-0" aria-hidden="true" />
                       <span>{isAr ? 'شاهد الفيلم' : 'Watch the Film'}</span>
@@ -366,7 +366,7 @@ export function ProtoHeroSlider({
 
           {hasSlider && (
             <div className="flex items-center gap-4 flex-1 min-w-0 max-w-[680px]">
-              <span className="mono-label text-[11px] text-[#7BD5C2] flex-shrink-0" dir="ltr">
+              <span className="mono-label text-[14.5px] text-[#7BD5C2] flex-shrink-0" dir="ltr">
                 {String(safeIdx + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
               </span>
 
@@ -403,7 +403,7 @@ export function ProtoHeroSlider({
               </div>
 
               {heroHovered && !prefersReducedMotion && (
-                <span className="hidden sm:inline mono-label text-[9.5px] text-[#9FE7D6]/85 flex-shrink-0">
+                <span className="hidden sm:inline mono-label text-[13.5px] text-[#9FE7D6]/85 flex-shrink-0">
                   {isAr ? 'موقوف مؤقتاً' : 'Paused'}
                 </span>
               )}

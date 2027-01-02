@@ -76,7 +76,7 @@ export function ProtoCalculators() {
           <div className="max-w-3xl space-y-5">
             <div className="flex items-center gap-3">
               <span className="w-5 h-[2px] bg-[#7BD5C2] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#F4FBF9]">
+              <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#F4FBF9]">
                 {isAr ? 'حاسبات القيمة' : 'Value Calculators'}
               </span>
             </div>
@@ -85,7 +85,7 @@ export function ProtoCalculators() {
               {!isAr && <em className="italic text-[#9FE7D6]">Could Mean for You.</em>}
               {isAr && ' OptimIQ لك.'}
             </h1>
-            <p className="text-[15px] sm:text-[16px] text-[#C6DCD5] max-w-xl leading-[1.72]">
+            <p className="text-[16.5px] sm:text-[18px] text-[#C6DCD5] max-w-xl leading-[1.72]">
               {isAr
                 ? 'ثلاث حاسبات سريعة: ما يمكن لمشروعك الاحتفاظ به، وما يمكن لخبرتك تحقيقه، وما يمكن لشركتك استعادته.'
                 : 'Three quick calculators: what your project could keep, what your experience could earn, and what your firm could win back.'}
@@ -106,14 +106,14 @@ export function ProtoCalculators() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => selectTab(t.key)}
-                  className={`relative pb-5 text-[14px] whitespace-nowrap transition-colors ${
+                  className={`relative pb-5 text-[17.5px] whitespace-nowrap transition-colors ${
                     active
                       ? 'text-[#F5F7F5] font-semibold'
                       : 'text-[#9EB9B0] hover:text-[#F5F7F5]'
                   }`}
                 >
                   <span className="inline-flex items-baseline gap-2.5">
-                    <span className="mono-label text-[10px] text-[#7BD5C2]">{t.idx}</span>
+                    <span className="mono-label text-[14px] text-[#7BD5C2]">{t.idx}</span>
                     <span>{isAr ? t.labelAr : t.labelEn}</span>
                   </span>
                   {active && (
@@ -149,7 +149,7 @@ export function ProtoCalculators() {
                         ? 'كم يكلّفك مشروعك القادم فعلياً؟'
                         : 'What Is Your Next Project Really Costing You?'}
                     </h2>
-                    <p className="text-[15px] text-[#47615A]">
+                    <p className="text-[16.5px] text-[#47615A]">
                       {isAr ? 'ثلاثة أسئلة. نطاق واحد واضح.' : 'Three questions. One clear range.'}
                     </p>
                   </div>
@@ -165,7 +165,7 @@ export function ProtoCalculators() {
                         ? 'ماذا يمكن أن تحقق لك خبرتك؟'
                         : 'What Could Your Experience Earn You?'}
                     </h2>
-                    <p className="text-[15px] text-[#47615A]">
+                    <p className="text-[16.5px] text-[#47615A]">
                       {isAr
                         ? 'أربعة أسئلة. اطّلع على فرصتك الإضافية ومستوى البداية.'
                         : 'Four questions. See your upside and where you could start.'}
@@ -183,7 +183,7 @@ export function ProtoCalculators() {
                         ? 'كم من الأعمال فاتت شركتك العام الماضي؟'
                         : 'How Much Work Did Your Firm Miss Last Year?'}
                     </h2>
-                    <p className="text-[15px] text-[#47615A]">
+                    <p className="text-[16.5px] text-[#47615A]">
                       {isAr
                         ? 'أربعة أسئلة. اكتشف ما يمكنك استعادته.'
                         : 'Four questions. See what you could win back.'}
@@ -209,13 +209,13 @@ export function ProtoCalculators() {
             {isAr ? 'غير متأكد أي مسار يناسبك؟' : 'Not Sure Which Fits You?'}
           </h2>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
-            <Link href="/for-clients#form" className="btn-mint rounded-[2px] px-7 py-3.5 text-[13px] min-h-[48px] inline-flex items-center">
+            <Link href="/for-clients#form" className="btn-mint rounded-[2px] px-7 py-3.5 text-[16px] min-h-[48px] inline-flex items-center">
               {isAr ? 'ابحث عن خبير' : 'Find an Expert'}
             </Link>
-            <Link href="/for-consultants#form" className="btn-outline-mint rounded-[2px] px-7 py-3.5 text-[13px] min-h-[48px] inline-flex items-center">
+            <Link href="/for-consultants#form" className="btn-outline-mint rounded-[2px] px-7 py-3.5 text-[16px] min-h-[48px] inline-flex items-center">
               {isAr ? 'قدّم كمستشار' : 'Apply as a Consultant'}
             </Link>
-            <Link href="/for-consulting-firms#form" className="btn-outline-mint rounded-[2px] px-7 py-3.5 text-[13px] min-h-[48px] inline-flex items-center">
+            <Link href="/for-consulting-firms#form" className="btn-outline-mint rounded-[2px] px-7 py-3.5 text-[16px] min-h-[48px] inline-flex items-center">
               {isAr ? 'سجّل شركتك' : 'Register Your Firm'}
             </Link>
           </div>

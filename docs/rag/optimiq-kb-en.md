@@ -578,3 +578,16 @@ Yes. Our team will provide the documents your procurement or vendor-registration
 
 ### Can I collect your contact details for later?
 Of course: solutions@optimiqconsultus.com for clients and firms, joinus@optimiqconsultus.com for professionals, meet@optimiqconsultus.com for meetings, and optimiqconsultus.com.
+
+## Brand Pronunciation Guide (English & Arabic Voice / TTS)
+
+### How do you pronounce OptimIQ?
+- **Standard pronunciation:** **"OP-tuh-meek"** (`/ˈɒptɪmiːk/`) — rhymes with **"optique"** or **"technique"**.
+- **Syllable stress:** Primary emphasis on **OP**, soft and quick **tuh**, crisp and clear **meek**.
+- **Do NOT spell out "I-Q":** Never say *"Op-tim-eye-cue"*. Blend the ending smoothly into *"-meek"*.
+- **Hidden English TTS workaround:** Replace `OptimIQ` with `Optimeek` (or `Optique`) only in hidden phonetic TTS scripts; keep all visible UI text as `OptimIQ`.
+- **Arabic transliteration & voiceover:**
+  - Standard Arabic written form (general text / UI): **أوبتيميك**
+  - With full diacritics (*tashkeel*) for TTS / voice bots: **أُوبْتِيمِيك**
+  - Syllable breakdown: **أُوبْ - تِي - مِيك** (*OP* stressed – *ti* soft – *meek* crisp)
+  - Avoid: **أوبتيم آي كيو** (*Optim I-Q*).

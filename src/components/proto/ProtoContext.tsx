@@ -4,7 +4,6 @@ import React, { useCallback, useContext, createContext, useEffect, useRef, useSt
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  AppWindow,
   ArrowUp,
   ArrowUpRight,
   Calendar,
@@ -371,7 +370,7 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
   const [film, setFilm] = useState<FilmState>({ open: false, title: '' });
   const [guideOpen, setGuideOpen] = useState<GuideKind | null>(null);
   const [assistantOpen, setAssistantOpen] = useState(false);
-  const [assistantSize, setAssistantSize] = useState<'compact' | 'medium' | 'full'>('compact');
+  const [assistantSize, setAssistantSize] = useState<'normal' | 'maximized'>('normal');
   const [bookingOpen, setBookingOpen] = useState(false);
   const [question, setQuestion] = useState('');
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -442,13 +441,20 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setGuideOpen(null);
-        setAssistantOpen(false);
         setBookingOpen(false);
+        setAssistantOpen((open) => {
+          if (!open) return false;
+          if (assistantSize === 'maximized') {
+            setAssistantSize('normal');
+            return true;
+          }
+          return false;
+        });
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [assistantSize]);
 
   useEffect(() => {
     if (assistantOpen) {
@@ -462,7 +468,7 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
     const el = promptInputRef.current;
     if (!el) return;
     el.style.height = 'auto';
-    el.style.height = `${Math.min(el.scrollHeight, assistantSize === 'full' ? 140 : 108)}px`;
+    el.style.height = `${Math.min(el.scrollHeight, assistantSize === 'maximized' ? 140 : 104)}px`;
   }, [question, assistantSize, assistantOpen]);
 
   useEffect(() => {
@@ -728,7 +734,7 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
                 <div className="serif-brand text-3xl sm:text-4xl font-normal text-[#F5F7F5]">
                   {film.title}
                 </div>
-                <span className="inline-block mono-label text-[11px] text-[#9FE7D6] border border-dashed border-[#7BD5C2]/40 px-4 py-2">
+                <span className="inline-block mono-label text-[14.5px] text-[#9FE7D6] border border-dashed border-[#7BD5C2]/40 px-4 py-2">
                   {isAr
                     ? 'قريباً: سيُعرض الفيلم النهائي هنا فور إنتاجه'
                     : 'Placeholder: the final film plays here once produced'}
@@ -767,7 +773,7 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
                   key={k}
                   type="button"
                   onClick={() => setGuideOpen(k)}
-                  className={`pb-3 mono-label text-[10px] border-b-2 -mb-px transition-colors ${
+                  className={`pb-3 mono-label text-[14px] border-b-2 -mb-px transition-colors ${
                     guideOpen === k
                       ? 'border-[#061A17] text-[#061A17] font-semibold'
                       : 'border-transparent text-[#47615A] hover:text-[#061A17]'
@@ -782,12 +788,12 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
               <h3 className="serif-brand text-3xl sm:text-4xl font-normal text-[#061A17]">
                 {isAr ? g.titleAr : g.titleEn}
               </h3>
-              <p className="text-[15px] text-[#47615A]">{isAr ? g.subAr : g.subEn}</p>
+              <p className="text-[16.5px] text-[#47615A]">{isAr ? g.subAr : g.subEn}</p>
             </div>
 
             <ul className="divide-y divide-[#C6D4CE] border-t border-b border-[#C6D4CE]">
               {(isAr ? g.pointsAr : g.pointsEn).map((pt) => (
-                <li key={pt} className="py-3 flex items-start gap-3 text-[14.5px] text-[#0C2E2A]">
+                <li key={pt} className="py-3 flex items-start gap-3 text-[16px] text-[#0C2E2A]">
                   <span className="text-[#2E8C77] font-bold">✓</span>
                   <span>{pt}</span>
                 </li>
@@ -796,14 +802,14 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
 
             <div className="flex flex-wrap gap-3">
               <Link
-                className="btn-deep-teal rounded-[2px] px-6 py-3 text-[13px] inline-flex items-center"
+                className="btn-deep-teal rounded-[2px] px-6 py-3 text-[16px] inline-flex items-center"
                 href={g.href}
                 onClick={() => setGuideOpen(null)}
               >
                 {isAr ? g.ctaAr : g.ctaEn}
               </Link>
               <Link
-                className="btn-outline-teal rounded-[2px] px-6 py-3 text-[13px] inline-flex items-center"
+                className="btn-outline-teal rounded-[2px] px-6 py-3 text-[16px] inline-flex items-center"
                 href="/contact"
                 onClick={() => setGuideOpen(null)}
               >
@@ -814,11 +820,11 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      {/* Ask OptimIQ — Executive Streaming Concierge (Top Prompt Bar + Response Stage Below) */}
-      {assistantOpen && assistantSize === 'full' && (
+      {/* Ask OptimIQ — Executive Streaming Concierge (Normal & Maximized, strictly viewport-bounded) */}
+      {assistantOpen && assistantSize === 'maximized' && (
         <div
           aria-hidden="true"
-          onClick={() => setAssistantSize('medium')}
+          onClick={() => setAssistantSize('normal')}
           className="fixed inset-0 z-[74] bg-[#041210]/74 backdrop-blur-[3px]"
         />
       )}
@@ -827,23 +833,22 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
           role="dialog"
           aria-modal="true"
           aria-label={isAr ? 'اسأل OptimIQ' : 'Ask OptimIQ'}
-          className={`fixed z-[75] bg-gradient-to-b from-[#08221E] via-[#061A17] to-[#051513] text-[#F5F7F5] border border-[#7BD5C2]/38 flex flex-col gap-3.5 shadow-[0_32px_88px_rgba(0,0,0,0.78)] transition-[width,height,max-height,inset,border-radius,padding] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            assistantSize === 'full'
-              ? 'inset-2 sm:inset-4 lg:inset-6 w-auto h-auto rounded-[8px] p-5 sm:p-7'
-              : assistantSize === 'medium'
-                ? 'bottom-16 end-4 sm:bottom-20 sm:end-5 w-[min(780px,calc(100vw-2rem))] h-[min(86vh,790px)] rounded-[7px] p-5 sm:p-6'
-                : 'bottom-24 end-4 sm:bottom-28 sm:end-5 w-[min(490px,calc(100vw-2rem))] h-[min(84vh,680px)] rounded-[6px] p-4 sm:p-5'
+          data-assistant-size={assistantSize}
+          className={`fixed z-[75] box-border overflow-hidden bg-gradient-to-b from-[#08221E] via-[#061A17] to-[#051513] text-[#F5F7F5] border border-[#7BD5C2]/38 flex flex-col gap-2.5 sm:gap-3 shadow-[0_32px_88px_rgba(0,0,0,0.78)] transition-[width,height,max-height,inset,border-radius,padding] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            assistantSize === 'maximized'
+              ? 'inset-2 sm:inset-4 lg:inset-6 rounded-[8px] p-3.5 sm:p-6'
+              : 'inset-x-2 bottom-2.5 h-[min(600px,calc(100dvh-1.25rem))] max-h-[calc(100dvh-1.25rem)] sm:inset-x-auto sm:end-5 sm:w-[min(460px,calc(100vw-2.5rem))] [@media(min-width:640px)_and_(min-height:520px)]:bottom-[7.5rem] [@media(min-width:640px)_and_(min-height:520px)]:h-[min(620px,calc(100dvh-8.5rem))] [@media(min-width:640px)_and_(min-height:520px)]:max-h-[calc(100dvh-8.5rem)] rounded-[6px] p-3 sm:p-5'
           }`}
         >
-          {/* Clean Header (Zero technical badges like RAG / AI) */}
-          <div className="flex items-center justify-between gap-2 border-b border-[#7BD5C2]/18 pb-3">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <span className="w-9 h-9 rounded-full bg-[#0C2E2A] border border-[#7BD5C2]/40 shadow-[0_0_20px_rgba(123,213,194,0.18)] flex items-center justify-center flex-shrink-0">
-                <Sparkles className="w-4 h-4 text-[#7BD5C2]" />
+          {/* Clean Header (Two sizes: Normal / Maximized + Restore/Close controls) */}
+          <div className="flex items-center justify-between gap-1.5 sm:gap-2 min-w-0 border-b border-[#7BD5C2]/18 pb-2.5 flex-shrink-0">
+            <div className="flex items-center gap-2 min-w-0 flex-1">
+              <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[#0C2E2A] border border-[#7BD5C2]/40 shadow-[0_0_20px_rgba(123,213,194,0.18)] flex items-center justify-center flex-shrink-0">
+                <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#7BD5C2]" />
               </span>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="text-[14px] font-semibold tracking-[-0.01em] text-[#F5F7F5] truncate">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <span className="text-[16.5px] sm:text-[17.5px] font-semibold tracking-[-0.01em] text-[#F5F7F5] truncate">
                     {isAr ? 'اسأل OptimIQ' : 'Ask OptimIQ'}
                   </span>
                   <span
@@ -851,45 +856,12 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
                     aria-hidden="true"
                   />
                 </div>
-                <p className="text-[11px] text-[#9EB9B0] leading-tight mt-0.5 truncate">
-                  {isAr ? 'إجابات فورية · العربية والإنجليزية' : 'Instant concierge · English & Arabic'}
+                <p className="hidden min-[380px]:block text-[14px] sm:text-[14.5px] text-[#9EB9B0] leading-tight mt-0.5 truncate">
+                  {isAr ? 'العربية والإنجليزية' : 'English & Arabic'}
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-1 flex-shrink-0">
-              {/* 3-option size switcher: Compact / Medium / Full screen */}
-              <div
-                role="group"
-                aria-label={isAr ? 'حجم نافذة المساعد' : 'Assistant window size'}
-                className="flex items-center rounded-[4px] border border-[#7BD5C2]/22 bg-[#061A17] p-0.5 me-0.5"
-              >
-                {(
-                  [
-                    ['compact', isAr ? 'الحجم المصغّر' : 'Compact view', Minimize2],
-                    ['medium', isAr ? 'الحجم المتوسط' : 'Medium view', AppWindow],
-                    ['full', isAr ? 'ملء الشاشة' : 'Full screen', Maximize2],
-                  ] as const
-                ).map(([sizeKey, label, Icon]) => {
-                  const active = assistantSize === sizeKey;
-                  return (
-                    <button
-                      key={sizeKey}
-                      type="button"
-                      onClick={() => setAssistantSize(sizeKey)}
-                      aria-pressed={active}
-                      aria-label={label}
-                      title={label}
-                      className={`w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-[3px] transition ${
-                        active
-                          ? 'bg-[#7BD5C2] text-[#061A17]'
-                          : 'text-[#9EB9B0] hover:text-[#F5F7F5] hover:bg-[#0C2E2A]'
-                      }`}
-                    >
-                      <Icon className="w-3.5 h-3.5" />
-                    </button>
-                  );
-                })}
-              </div>
+            <div className="flex items-center gap-0.5 sm:gap-1 flex-shrink-0">
               {voice.ttsSupported && (
                 <button
                   type="button"
@@ -909,13 +881,13 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
                       ? isAr ? 'القراءة التلقائية مفعّلة' : 'Auto-read ON'
                       : isAr ? 'قراءة الردود تلقائياً' : 'Auto-read replies'
                   }
-                  className={`w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-[3px] transition ${
+                  className={`w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-[3px] transition ${
                     voice.autoRead
                       ? 'text-[#061A17] bg-[#7BD5C2]'
                       : 'text-[#9EB9B0] hover:text-[#7BD5C2] hover:bg-[#0C2E2A]'
                   }`}
                 >
-                  {voice.autoRead ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+                  {voice.autoRead ? <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <VolumeX className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
                 </button>
               )}
               {messages.length > 0 && (
@@ -930,11 +902,44 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
                   }}
                   aria-label={isAr ? 'محادثة جديدة' : 'New conversation'}
                   title={isAr ? 'محادثة جديدة' : 'New chat'}
-                  className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-[3px] text-[#9EB9B0] hover:text-[#7BD5C2] hover:bg-[#0C2E2A] transition"
+                  className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-[3px] text-[#9EB9B0] hover:text-[#7BD5C2] hover:bg-[#0C2E2A] transition"
                 >
-                  <RotateCcw className="w-4 h-4" />
+                  <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </button>
               )}
+              {/* Toggle between Normal size and Maximized size */}
+              <button
+                type="button"
+                onClick={() => setAssistantSize((s) => (s === 'maximized' ? 'normal' : 'maximized'))}
+                aria-pressed={assistantSize === 'maximized'}
+                aria-label={
+                  assistantSize === 'maximized'
+                    ? isAr ? 'العودة للحجم الطبيعي' : 'Restore normal size'
+                    : isAr ? 'تكبير النافذة' : 'Maximize window'
+                }
+                title={
+                  assistantSize === 'maximized'
+                    ? isAr ? 'الحجم الطبيعي' : 'Restore normal size'
+                    : isAr ? 'تكبير' : 'Maximize'
+                }
+                className={`h-7 sm:h-8 px-1.5 sm:px-2 flex items-center justify-center gap-1 rounded-[3px] border text-[14.5px] font-medium transition ${
+                  assistantSize === 'maximized'
+                    ? 'border-[#7BD5C2]/45 bg-[#0C2E2A] text-[#7BD5C2] hover:bg-[#7BD5C2] hover:text-[#061A17]'
+                    : 'border-[#7BD5C2]/22 bg-[#061A17] text-[#C6DCD5] hover:border-[#7BD5C2] hover:text-[#F5F7F5]'
+                }`}
+              >
+                {assistantSize === 'maximized' ? (
+                  <Minimize2 className="w-3.5 h-3.5 flex-shrink-0" />
+                ) : (
+                  <Maximize2 className="w-3.5 h-3.5 flex-shrink-0" />
+                )}
+                <span className="hidden sm:inline whitespace-nowrap">
+                  {assistantSize === 'maximized'
+                    ? isAr ? 'مصغّر' : 'Normal'
+                    : isAr ? 'تكبير' : 'Expand'}
+                </span>
+              </button>
+              {/* Close AI bot */}
               <button
                 type="button"
                 onClick={() => {
@@ -942,9 +947,10 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
                   setAssistantOpen(false);
                 }}
                 aria-label={isAr ? 'إغلاق المساعد' : 'Close assistant'}
-                className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-[3px] text-[#C6DCD5] hover:text-[#F5F7F5] hover:bg-[#0C2E2A] transition"
+                title={isAr ? 'إغلاق' : 'Close'}
+                className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-[3px] text-[#C6DCD5] hover:text-[#F5F7F5] hover:bg-[#0C2E2A] transition"
               >
-                <X className="w-[18px] h-[18px]" />
+                <X className="w-[17px] h-[17px]" />
               </button>
             </div>
           </div>
@@ -955,23 +961,23 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
               e.preventDefault();
               sendAssistantMessage(question);
             }}
-            className={`w-full rounded-[6px] border bg-[#0A2621] transition-all ${
+            className={`w-full min-w-0 flex-shrink-0 rounded-[6px] border bg-[#0A2621] transition-all ${
               voice.listening
                 ? 'border-[#7BD5C2] shadow-[0_0_0_3px_rgba(123,213,194,0.2)]'
                 : 'border-[#7BD5C2]/30 focus-within:border-[#7BD5C2] focus-within:shadow-[0_0_0_3px_rgba(123,213,194,0.14)]'
-            } ${assistantSize === 'full' ? 'max-w-4xl mx-auto' : ''}`}
+            } ${assistantSize === 'maximized' ? 'max-w-4xl mx-auto' : ''}`}
           >
             {voice.listening && (
               <div
                 role="status"
                 aria-live="polite"
-                className="flex items-center justify-between gap-3 px-4 pt-2.5 pb-1 text-[11.5px] text-[#7BD5C2]"
+                className="flex items-center justify-between gap-2 px-3.5 pt-2 pb-1 text-[14.5px] text-[#7BD5C2]"
               >
-                <span className="inline-flex items-center gap-2 font-medium">
-                  <span className="w-2 h-2 rounded-full bg-[#7BD5C2] animate-pulse" aria-hidden="true" />
-                  <span>{isAr ? 'جارٍ الاستماع… تحدّث بوضوح وسينتقل النص فوراً بالأسفل' : 'Listening… speak clearly and your words appear live below'}</span>
+                <span className="inline-flex items-center gap-2 font-medium min-w-0 truncate">
+                  <span className="w-2 h-2 rounded-full bg-[#7BD5C2] animate-pulse flex-shrink-0" aria-hidden="true" />
+                  <span className="truncate">{isAr ? 'جارٍ الاستماع… تحدّث بوضوح' : 'Listening… speak clearly'}</span>
                 </span>
-                <span className="flex items-end gap-0.5 h-3.5" aria-hidden="true">
+                <span className="flex items-end gap-0.5 h-3.5 flex-shrink-0" aria-hidden="true">
                   <span className="w-0.5 bg-[#7BD5C2] h-2 animate-pulse" />
                   <span className="w-0.5 bg-[#7BD5C2] h-3.5 animate-pulse [animation-delay:120ms]" />
                   <span className="w-0.5 bg-[#7BD5C2] h-2.5 animate-pulse [animation-delay:240ms]" />
@@ -980,10 +986,10 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
               </div>
             )}
 
-            <div className="px-4 pt-3 pb-2">
+            <div className="px-3.5 pt-2.5 pb-1.5 min-w-0">
               <textarea
                 ref={promptInputRef}
-                rows={assistantSize === 'full' ? 2 : 1}
+                rows={assistantSize === 'maximized' ? 2 : 1}
                 value={question}
                 maxLength={600}
                 disabled={asking}
@@ -996,23 +1002,23 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
                 }}
                 placeholder={
                   voice.listening
-                    ? isAr ? 'تحدّث الآن… سيظهر كلامك هنا مباشرة' : 'Speak now… your words appear right here'
-                    : isAr ? 'اكتب سؤالك أو اضغط الميكروفون للتحدث…' : 'Type your question or tap the mic to speak…'
+                    ? isAr ? 'تحدّث الآن… سيظهر كلامك هنا' : 'Speak now… words appear here'
+                    : isAr ? 'اكتب أو تحدث بسؤالك…' : 'Ask or speak a question…'
                 }
                 aria-label={isAr ? 'سؤالك' : 'Your question'}
-                className={`w-full resize-none bg-transparent text-[#F5F7F5] placeholder-[#86A8A0] focus:outline-none leading-[1.55] disabled:opacity-60 ${
-                  assistantSize === 'full' ? 'text-[16px] sm:text-[17px]' : 'text-[14.5px] sm:text-[15px]'
+                className={`w-full resize-none bg-transparent text-[#F5F7F5] placeholder-[#86A8A0] focus:outline-none leading-[1.5] disabled:opacity-60 ${
+                  assistantSize === 'maximized' ? 'text-[18px] sm:text-[18.5px]' : 'text-[17.5px] sm:text-[16.5px]'
                 }`}
               />
             </div>
 
-            <div className="flex items-center justify-between gap-2 px-3 pb-2.5 pt-1 border-t border-[#7BD5C2]/12">
+            <div className="flex items-center justify-between gap-2 px-3 pb-2 pt-1.5 border-t border-[#7BD5C2]/12 min-w-0">
               <div className="flex items-center gap-2 min-w-0">
-                <span className="hidden sm:inline text-[11px] text-[#7FA099] truncate">
-                  {isAr ? 'Enter للإرسال · Shift+Enter لسطر جديد' : 'Enter to send · Shift+Enter for new line'}
+                <span className="hidden sm:inline text-[14.5px] text-[#7FA099] truncate">
+                  {isAr ? 'Enter للإرسال · Shift+Enter لسطر جديد' : 'Enter to send · Shift+Enter new line'}
                 </span>
                 {question.length > 480 && (
-                  <span className="text-[11px] text-[#9FE7D6] tabular-nums">{question.length}/600</span>
+                  <span className="text-[14.5px] text-[#9FE7D6] tabular-nums flex-shrink-0">{question.length}/600</span>
                 )}
               </div>
               <div className="flex items-center gap-1.5 flex-shrink-0">
@@ -1032,7 +1038,7 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
                         ? isAr ? 'إيقاف الميكروفون' : 'Stop listening'
                         : isAr ? 'إملاء صوتي' : 'Voice input'
                     }
-                    className={`h-9 px-3 rounded-[4px] border inline-flex items-center gap-1.5 text-[12px] font-medium transition disabled:opacity-50 ${
+                    className={`h-8 sm:h-9 px-2.5 sm:px-3 rounded-[4px] border inline-flex items-center gap-1.5 text-[15px] font-medium transition disabled:opacity-50 ${
                       voice.listening
                         ? 'border-[#7BD5C2] bg-[#7BD5C2] text-[#061A17]'
                         : 'border-[#7BD5C2]/30 bg-[#0C2E2A] text-[#9FE7D6] hover:border-[#7BD5C2] hover:text-[#F5F7F5]'
@@ -1050,7 +1056,7 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
                   type="submit"
                   disabled={asking || question.trim().length < 2}
                   aria-label={isAr ? 'إرسال السؤال' : 'Send question'}
-                  className="btn-mint rounded-[4px] h-9 px-4 text-[12.5px] font-semibold inline-flex items-center gap-1.5 disabled:opacity-40"
+                  className="btn-mint rounded-[4px] h-8 sm:h-9 px-3.5 sm:px-4 text-[15.5px] font-semibold inline-flex items-center gap-1.5 disabled:opacity-40"
                 >
                   {asking ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1066,8 +1072,8 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
           {chatError && (
             <div
               role="alert"
-              className={`border-s-2 border-[#E07A6B] bg-[#241312] px-3.5 py-2.5 text-[12.5px] text-[#F5CFC9] rounded-e-[3px] ${
-                assistantSize === 'full' ? 'w-full max-w-4xl mx-auto' : ''
+              className={`border-s-2 border-[#E07A6B] bg-[#241312] px-3.5 py-2 text-[15.5px] text-[#F5CFC9] rounded-e-[3px] break-words flex-shrink-0 ${
+                assistantSize === 'maximized' ? 'w-full max-w-4xl mx-auto' : ''
               }`}
             >
               {chatError}
@@ -1077,28 +1083,28 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
           {/* RESPONSE STAGE DIRECTLY BELOW THE TOP PROMPT BAR */}
           <div
             ref={responseStageRef}
-            className={`flex-1 min-h-0 overflow-y-auto pe-1.5 space-y-5 ${
-              assistantSize === 'full' ? 'w-full max-w-4xl mx-auto' : ''
+            className={`flex-1 min-h-0 min-w-0 w-full overflow-y-auto overflow-x-hidden pe-1.5 space-y-4 [scrollbar-width:thin] [scrollbar-color:rgba(123,213,194,0.35)_transparent] ${
+              assistantSize === 'maximized' ? 'max-w-4xl mx-auto' : ''
             }`}
             role="log"
             aria-live="polite"
           >
             {orderedTurns.length === 0 ? (
               !audience ? (
-                <div className={`space-y-4 pt-2 ${assistantSize === 'full' ? 'max-w-3xl mx-auto py-6' : ''}`}>
+                <div className={`space-y-3.5 pt-1 ${assistantSize === 'maximized' ? 'max-w-3xl mx-auto py-4' : ''}`}>
                   <div className="space-y-1">
-                    <p className={`text-[#F5F7F5] font-medium ${assistantSize === 'full' ? 'text-[17px]' : 'text-[14.5px]'}`}>
+                    <p className={`text-[#F5F7F5] font-medium ${assistantSize === 'maximized' ? 'text-[18.5px]' : 'text-[16px]'}`}>
                       {isAr
                         ? 'أهلاً بكم في OptimIQ Consultus.'
                         : 'Welcome to OptimIQ Consultus.'}
                     </p>
-                    <p className="text-[13.5px] text-[#9EB9B0] leading-[1.6]">
+                    <p className="text-[16px] sm:text-[16.5px] text-[#9EB9B0] leading-[1.55]">
                       {isAr
                         ? 'اختر ما يصفك لتخصيص الإجابات، أو اكتب سؤالك مباشرة بالأعلى:'
                         : 'Choose who you are for tailored guidance, or type straight above:'}
                     </p>
                   </div>
-                  <div className={assistantSize === 'full' ? 'grid sm:grid-cols-2 gap-3' : 'grid grid-cols-1 gap-2'}>
+                  <div className={assistantSize === 'maximized' ? 'grid sm:grid-cols-2 gap-3' : 'grid grid-cols-1 gap-2'}>
                     {(
                       [
                         ['client', isAr ? 'جهة أو مؤسسة تبحث عن خبير' : 'Organisation looking for an expert'],
@@ -1111,18 +1117,18 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
                         key={key}
                         type="button"
                         onClick={() => setAudience(key)}
-                        className="group bg-[#0C2E2A]/85 text-[#DFEFEA] border border-[#7BD5C2]/22 rounded-[5px] px-4 py-3 text-[13.5px] text-start hover:border-[#7BD5C2] hover:bg-[#113C36] hover:text-[#FFFFFF] transition flex items-center justify-between gap-2 min-h-[46px]"
+                        className="group w-full min-w-0 bg-[#0C2E2A]/85 text-[#DFEFEA] border border-[#7BD5C2]/22 rounded-[5px] px-3.5 py-2.5 sm:px-4 sm:py-3 text-[16px] sm:text-[16.5px] text-start hover:border-[#7BD5C2] hover:bg-[#113C36] hover:text-[#FFFFFF] transition flex items-center justify-between gap-2 min-h-[44px]"
                       >
-                        <span>{label}</span>
+                        <span className="min-w-0 break-words">{label}</span>
                         <ArrowUpRight className="w-4 h-4 text-[#7BD5C2]/70 group-hover:text-[#7BD5C2] flex-shrink-0 transition" />
                       </button>
                     ))}
                   </div>
                 </div>
               ) : (
-                <div className={`space-y-4 pt-2 ${assistantSize === 'full' ? 'max-w-3xl mx-auto py-6' : ''}`}>
-                  <div className="flex items-center justify-between gap-2 text-[12px] text-[#9FE7D6] bg-[#0C2E2A]/70 border border-[#7BD5C2]/20 rounded-[4px] px-3 py-2">
-                    <span>
+                <div className={`space-y-3.5 pt-1 ${assistantSize === 'maximized' ? 'max-w-3xl mx-auto py-4' : ''}`}>
+                  <div className="flex items-center justify-between gap-2 text-[15px] text-[#9FE7D6] bg-[#0C2E2A]/70 border border-[#7BD5C2]/20 rounded-[4px] px-3 py-2">
+                    <span className="min-w-0 truncate">
                       {audience === 'client'
                         ? isAr ? 'المسار: جهة / عميل' : 'Tailored for: Organisations'
                         : audience === 'professional'
@@ -1134,15 +1140,15 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
                     <button
                       type="button"
                       onClick={() => setAudience(null)}
-                      className="underline underline-offset-2 text-[#7BD5C2] hover:text-[#F5F7F5] font-medium"
+                      className="underline underline-offset-2 text-[#7BD5C2] hover:text-[#F5F7F5] font-medium flex-shrink-0"
                     >
                       {isAr ? 'تغيير' : 'Change'}
                     </button>
                   </div>
-                  <p className="text-[12.5px] text-[#9EB9B0]">
+                  <p className="text-[15.5px] text-[#9EB9B0]">
                     {isAr ? 'جرّب أحد الأسئلة السريعة:' : 'Try a quick question:'}
                   </p>
-                  <div className={assistantSize === 'full' ? 'grid sm:grid-cols-3 gap-2.5' : 'flex flex-col gap-2'}>
+                  <div className={assistantSize === 'maximized' ? 'grid sm:grid-cols-3 gap-2.5' : 'flex flex-col gap-2'}>
                     {[
                       audience === 'professional'
                         ? isAr ? 'كيف أتقدّم كمستشار؟' : 'How do I apply as a consultant?'
@@ -1157,9 +1163,9 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
                         type="button"
                         disabled={asking}
                         onClick={() => sendAssistantMessage(chip)}
-                        className="group bg-[#0C2E2A]/85 text-[#DFF3EC] border border-[#7BD5C2]/22 rounded-[5px] px-3.5 py-3 text-[13px] text-start hover:border-[#7BD5C2] hover:bg-[#113C36] hover:text-[#FFFFFF] disabled:opacity-50 transition flex items-center justify-between gap-2 min-h-[44px]"
+                        className="group w-full min-w-0 bg-[#0C2E2A]/85 text-[#DFF3EC] border border-[#7BD5C2]/22 rounded-[5px] px-3.5 py-2.5 text-[16px] text-start hover:border-[#7BD5C2] hover:bg-[#113C36] hover:text-[#FFFFFF] disabled:opacity-50 transition flex items-center justify-between gap-2 min-h-[42px]"
                       >
-                        <span>{chip}</span>
+                        <span className="min-w-0 break-words">{chip}</span>
                         <ArrowUpRight className="w-3.5 h-3.5 text-[#7BD5C2]/65 group-hover:text-[#7BD5C2] flex-shrink-0" />
                       </button>
                     ))}
@@ -1180,7 +1186,7 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
                   <React.Fragment key={turn.userIdx}>
                     {tIdx === 1 && (
                       <div className="flex items-center gap-3 pt-1">
-                        <span className="text-[10.5px] uppercase tracking-[0.14em] text-[#7FA099]">
+                        <span className="text-[14px] uppercase tracking-[0.14em] text-[#7FA099]">
                           {isAr ? 'أسئلتك السابقة' : 'Earlier in this chat'}
                         </span>
                         <span className="flex-1 h-px bg-[#7BD5C2]/15" aria-hidden="true" />
@@ -1188,28 +1194,28 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
                     )}
 
                     <article
-                      className={`rounded-[6px] border p-4 sm:p-5 space-y-3 ${
+                      className={`min-w-0 rounded-[6px] border p-3.5 sm:p-5 space-y-3 ${
                         isLatest
                           ? 'bg-[#09231F] border-[#7BD5C2]/32 shadow-[0_12px_32px_rgba(0,0,0,0.28)]'
                           : 'bg-[#071C19]/80 border-[#7BD5C2]/14 opacity-90 hover:opacity-100 transition-opacity'
                       }`}
                     >
                       {/* User's question displayed prominently right above the answer */}
-                      <div className="space-y-1 border-b border-[#7BD5C2]/14 pb-2.5">
-                        <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7BD5C2]">
+                      <div className="space-y-1 border-b border-[#7BD5C2]/14 pb-2.5 min-w-0">
+                        <span className="block text-[14px] font-semibold uppercase tracking-[0.14em] text-[#7BD5C2]">
                           {isAr ? 'سؤالك' : 'You asked'}
                         </span>
-                        <p className={`font-medium text-[#F5F7F5] leading-[1.45] ${isLatest ? 'text-[15px] sm:text-[16px]' : 'text-[14px]'}`}>
+                        <p className={`font-medium text-[#F5F7F5] leading-[1.45] break-words [overflow-wrap:anywhere] ${isLatest ? 'text-[16px] sm:text-[18px]' : 'text-[16.5px] sm:text-[17.5px]'}`}>
                           {turn.userMsg.text}
                         </p>
                       </div>
 
                       {/* Assistant answer directly beneath */}
                       {aMsg && (
-                        <div className="space-y-3">
+                        <div className="space-y-3 min-w-0">
                           {aMsg.streaming && !aMsg.text ? (
                             <div className="space-y-2 py-1" aria-label={isAr ? 'جارٍ تحضير الإجابة' : 'Generating answer'}>
-                              <div className="flex items-center gap-2 text-[12.5px] text-[#9FE7D6]">
+                              <div className="flex items-center gap-2 text-[15.5px] text-[#9FE7D6]">
                                 <Loader2 className="w-3.5 h-3.5 animate-spin text-[#7BD5C2]" />
                                 <span>{isAr ? 'جارٍ تحضير الإجابة…' : 'Finding the best answer…'}</span>
                               </div>
@@ -1218,8 +1224,8 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
                             </div>
                           ) : (
                             <div
-                              className={`whitespace-pre-line text-[#E3EFEA] leading-[1.7] ${
-                                isLatest ? 'text-[14px] sm:text-[15px]' : 'text-[13.5px]'
+                              className={`whitespace-pre-line text-[#E3EFEA] leading-[1.68] break-words [overflow-wrap:anywhere] ${
+                                isLatest ? 'text-[16.5px] sm:text-[16.5px]' : 'text-[16px] sm:text-[16.5px]'
                               }`}
                             >
                               {renderFormattedText(
@@ -1237,7 +1243,7 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
                           )}
 
                           {aMsg.notice && (
-                            <div className="text-[12px] text-[#9FE7D6]/85 italic">{aMsg.notice}</div>
+                            <div className="text-[15px] text-[#9FE7D6]/85 italic">{aMsg.notice}</div>
                           )}
 
                           {/* Smart clickable Action Pills for pages / forms / call booking */}
@@ -1249,7 +1255,7 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
                                     key={act.href}
                                     type="button"
                                     onClick={() => setBookingOpen(true)}
-                                    className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#7BD5C2]/45 bg-[#0C2E2A] px-3 py-1.5 text-[12px] font-semibold text-[#9FE7D6] hover:bg-[#7BD5C2] hover:text-[#061A17] transition"
+                                    className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#7BD5C2]/45 bg-[#0C2E2A] px-3 py-1.5 text-[15px] font-semibold text-[#9FE7D6] hover:bg-[#7BD5C2] hover:text-[#061A17] transition"
                                   >
                                     <Calendar className="w-3.5 h-3.5 flex-shrink-0" />
                                     <span>{act.label}</span>
@@ -1260,7 +1266,7 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
                                     href={act.href}
                                     target={act.href.startsWith('mailto:') ? undefined : '_blank'}
                                     rel={act.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-                                    className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#7BD5C2]/30 bg-[#0C2E2A] px-3 py-1.5 text-[12px] font-semibold text-[#DFF3EC] hover:border-[#7BD5C2] hover:text-[#FFFFFF] transition"
+                                    className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#7BD5C2]/30 bg-[#0C2E2A] px-3 py-1.5 text-[15px] font-semibold text-[#DFF3EC] hover:border-[#7BD5C2] hover:text-[#FFFFFF] transition"
                                   >
                                     <span>{act.label}</span>
                                     <ArrowUpRight className="w-3.5 h-3.5 flex-shrink-0 text-[#7BD5C2]" />
@@ -1270,7 +1276,7 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
                                     key={act.href}
                                     href={act.href}
                                     onClick={() => setAssistantOpen(false)}
-                                    className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#7BD5C2]/35 bg-[#0C2E2A] px-3 py-1.5 text-[12px] font-semibold text-[#DFF3EC] hover:border-[#7BD5C2] hover:bg-[#13423B] hover:text-[#FFFFFF] transition"
+                                    className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#7BD5C2]/35 bg-[#0C2E2A] px-3 py-1.5 text-[15px] font-semibold text-[#DFF3EC] hover:border-[#7BD5C2] hover:bg-[#13423B] hover:text-[#FFFFFF] transition"
                                   >
                                     <span>{act.label}</span>
                                     <ArrowUpRight className="w-3.5 h-3.5 flex-shrink-0 text-[#7BD5C2]" />
@@ -1295,7 +1301,7 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
                                         ? isAr ? 'جارٍ تحضير الصوت...' : 'Loading audio...'
                                         : isAr ? 'استماع إلى الرد' : 'Listen to reply'
                                   }
-                                  className="inline-flex items-center gap-1.5 min-h-[30px] px-2 -ms-1.5 rounded-[3px] mono-label text-[10px] text-[#9FE7D6]/90 hover:text-[#7BD5C2] hover:bg-[#0C2E2A] transition"
+                                  className="inline-flex items-center gap-1.5 min-h-[30px] px-2 -ms-1.5 rounded-[3px] mono-label text-[14px] text-[#9FE7D6]/90 hover:text-[#7BD5C2] hover:bg-[#0C2E2A] transition"
                                 >
                                   {voice.loadingAudioIndex === aIdx ? (
                                     <>
@@ -1322,7 +1328,7 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
                                 type="button"
                                 onClick={() => handleCopyReply(aIdx, aMsg.text)}
                                 aria-label={isAr ? 'نسخ الإجابة' : 'Copy answer'}
-                                className="inline-flex items-center gap-1.5 min-h-[30px] px-2 rounded-[3px] mono-label text-[10px] text-[#9EB9B0] hover:text-[#F5F7F5] hover:bg-[#0C2E2A] transition"
+                                className="inline-flex items-center gap-1.5 min-h-[30px] px-2 rounded-[3px] mono-label text-[14px] text-[#9EB9B0] hover:text-[#F5F7F5] hover:bg-[#0C2E2A] transition"
                               >
                                 {copiedIdx === aIdx ? (
                                   <>
@@ -1347,20 +1353,20 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
             )}
           </div>
 
-          <div className={`flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#7BD5C2]/14 mono-label text-[10.5px] text-[#9FE7D6] ${assistantSize === 'full' ? 'w-full max-w-4xl mx-auto' : ''}`}>
+          <div className={`flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-2 border-t border-[#7BD5C2]/14 mono-label text-[14px] sm:text-[14px] text-[#9FE7D6] flex-shrink-0 w-full min-w-0 ${assistantSize === 'maximized' ? 'max-w-4xl mx-auto' : ''}`}>
             <button
               type="button"
               onClick={() => setBookingOpen(true)}
-              className="inline-flex items-center gap-1.5 hover:text-[#F5F7F5] transition"
+              className="inline-flex items-center gap-1.5 hover:text-[#F5F7F5] transition whitespace-nowrap"
             >
-              <Calendar className="w-3.5 h-3.5" />
+              <Calendar className="w-3.5 h-3.5 flex-shrink-0" />
               <span>{isAr ? 'احجز مكالمة 20 دقيقة' : 'Book a 20-Min Call'}</span>
             </button>
-            <div className="flex items-center gap-4">
-              <a href={membersLoginUrl} className="hover:text-[#F5F7F5] transition">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+              <a href={membersLoginUrl} className="hover:text-[#F5F7F5] transition whitespace-nowrap">
                 {isAr ? 'دخول الأعضاء' : 'Members Login'}
               </a>
-              <Link href="/contact" onClick={() => setAssistantOpen(false)} className="hover:text-[#F5F7F5] transition">
+              <Link href="/contact" onClick={() => setAssistantOpen(false)} className="hover:text-[#F5F7F5] transition whitespace-nowrap">
                 {isAr ? 'تواصل معنا' : 'Contact Desk'}
               </Link>
             </div>
@@ -1373,7 +1379,9 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
 
       {/* Bottom-right Dock: compact vertical stack expanding leftward on hover/focus */}
       <div
-        className="fixed bottom-3 end-3 sm:bottom-5 sm:end-5 z-40 flex flex-col items-end gap-1.5 sm:gap-2"
+        className={`fixed bottom-3 end-3 sm:bottom-5 sm:end-5 z-40 flex-col items-end gap-1.5 sm:gap-2 ${
+          assistantOpen ? 'hidden [@media(min-width:640px)_and_(min-height:520px)]:flex' : 'flex'
+        }`}
         aria-label={isAr ? 'شريط التواصل السريع' : 'Quick contact dock'}
       >
         <button
@@ -1381,7 +1389,7 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
           onClick={() => setAssistantOpen((v) => !v)}
           aria-expanded={assistantOpen}
           aria-label={isAr ? 'اسأل OptimIQ' : 'Ask OptimIQ'}
-          className="group inline-flex items-center h-9 sm:h-10 rounded-[2px] border border-[#7BD5C2]/35 bg-[#061A17]/95 backdrop-blur-md text-[#F5F7F5] text-[12px] font-semibold shadow-[0_12px_28px_rgba(0,0,0,0.45)] hover:border-[#7BD5C2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7BD5C2] transition-colors overflow-hidden"
+          className="group inline-flex items-center h-9 sm:h-10 rounded-[2px] border border-[#7BD5C2]/35 bg-[#061A17]/95 backdrop-blur-md text-[#F5F7F5] text-[15px] font-semibold shadow-[0_12px_28px_rgba(0,0,0,0.45)] hover:border-[#7BD5C2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7BD5C2] transition-colors overflow-hidden"
         >
           <span className="max-w-0 opacity-0 whitespace-nowrap overflow-hidden ps-0 pe-0 group-hover:max-w-[140px] group-hover:opacity-100 group-hover:ps-3.5 group-hover:pe-0.5 group-focus-visible:max-w-[140px] group-focus-visible:opacity-100 group-focus-visible:ps-3.5 group-focus-visible:pe-0.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
             {isAr ? 'اسأل OptimIQ' : 'Ask OptimIQ'}
@@ -1397,7 +1405,7 @@ export function ProtoUiProvider({ children }: { children: React.ReactNode }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={isAr ? 'تواصل عبر واتساب' : 'Chat on WhatsApp'}
-          className="group inline-flex items-center h-9 sm:h-10 rounded-[2px] border border-[#36B37E] bg-[#1B7A57] text-white text-[12px] font-semibold shadow-[0_12px_28px_rgba(0,0,0,0.45)] hover:bg-[#17684a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7BD5C2] transition-colors overflow-hidden"
+          className="group inline-flex items-center h-9 sm:h-10 rounded-[2px] border border-[#36B37E] bg-[#1B7A57] text-white text-[15px] font-semibold shadow-[0_12px_28px_rgba(0,0,0,0.45)] hover:bg-[#17684a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7BD5C2] transition-colors overflow-hidden"
         >
           <span className="max-w-0 opacity-0 whitespace-nowrap overflow-hidden ps-0 pe-0 group-hover:max-w-[140px] group-hover:opacity-100 group-hover:ps-3.5 group-hover:pe-0.5 group-focus-visible:max-w-[140px] group-focus-visible:opacity-100 group-focus-visible:ps-3.5 group-focus-visible:pe-0.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
             {isAr ? 'واتساب' : 'WhatsApp'}

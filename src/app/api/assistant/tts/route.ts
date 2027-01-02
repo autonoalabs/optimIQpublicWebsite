@@ -40,8 +40,26 @@ const ttsSchema = z.object({
   language: z.enum(['en', 'ar']).optional().default('en'),
 });
 
+/**
+ * Replaces the brand name ONLY in the hidden phonetic script sent to TTS engines
+ * so "OptimIQ" is always spoken as "OP-tuh-meek" (/ˈɒptɪmiːk/), never "Op-tim-eye-cue".
+ * Visible UI text remains "OptimIQ" (Latin) or "أوبتيميك" (Arabic).
+ */
+function applyBrandPronunciation(text: string, hasArabic: boolean): string {
+  if (hasArabic) {
+    return text
+      .replace(/أوبتيم\s+آي\s+كيو/g, 'أُوبْتِيمِيك')
+      .replace(/أوبتيميك/g, 'أُوبْتِيمِيك')
+      .replace(/\bOptim\s+I[- ]?Q\b/gi, 'أُوبْتِيمِيك')
+      .replace(/\bOptimIQ\b/gi, 'أُوبْتِيمِيك');
+  }
+  return text
+    .replace(/\bOptim\s+I[- ]?Q\b/gi, 'Optimeek')
+    .replace(/\bOptimIQ\b/gi, 'Optimeek');
+}
+
 function cleanForSpeech(raw: string): string {
-  return raw
+  const stripped = raw
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/\*([^*]+)\*/g, '$1')
     .replace(/`([^`]+)`/g, '$1')
@@ -50,8 +68,9 @@ function cleanForSpeech(raw: string): string {
     .replace(/\/(?:for-clients|for-consultants|for-consulting-firms|certified|calculators|about|contact|privacy|terms)(?:#[a-z0-9-]+)?/gi, '')
     .replace(/^[-•*]\s+/gm, '')
     .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, MAX_TTS_CHARS);
+    .trim();
+  const hasArabic = /[\u0600-\u06FF]/.test(stripped);
+  return applyBrandPronunciation(stripped, hasArabic).slice(0, MAX_TTS_CHARS);
 }
 
 function getCachedAudio(key: string): CachedAudio | null {
@@ -149,8 +168,8 @@ export async function POST(req: NextRequest) {
 
     const hasArabic = /[\u0600-\u06FF]/.test(cleaned);
     const style = hasArabic
-      ? 'calm, clear, warm and professional Modern Standard Arabic'
-      : 'calm, clear, warm and professional British English';
+      ? 'calm, clear, warm and professional Modern Standard Arabic; pronounce أُوبْتِيمِيك as one smooth word ending with a crisp meek sound (أُوبْ-تِي-مِيك), never spelling out I-Q'
+      : 'calm, clear, warm and professional British English; pronounce Optimeek as OP-tuh-meek (rhyming with optique or technique), primary stress on OP, never spelling out I-Q';
 
     const ai = getTtsClient(apiKey);
     const interaction = await ai.interactions.create({

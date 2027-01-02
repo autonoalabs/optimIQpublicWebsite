@@ -83,7 +83,7 @@ function HomeChapterNav() {
                   setActive(ch.id);
                 }
               }}
-              className={`relative py-3 text-center text-[12px] whitespace-nowrap transition-colors ${
+              className={`relative py-3 text-center text-[15px] whitespace-nowrap transition-colors ${
                 isCurrent
                   ? 'text-[#061A17] font-semibold bg-[#E6ECE9]/55'
                   : 'text-[#5B7069] hover:text-[#061A17]'
@@ -286,7 +286,7 @@ export function ProtoHome() {
           <EditorialReveal className="max-w-3xl space-y-4">
             <div className="flex items-center gap-3">
               <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+              <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'المشكلة' : 'The Problem'}
               </span>
             </div>
@@ -304,12 +304,12 @@ export function ProtoHome() {
             {/* Process Track 1: TODAY (Left → Right) */}
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <span className="inline-flex items-center gap-2 text-[13.5px] font-semibold tracking-[-0.01em] text-[#7A3530]">
+                <span className="inline-flex items-center gap-2 text-[16.5px] font-semibold tracking-[-0.01em] text-[#7A3530]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#7A3530]/75" aria-hidden="true" />
                   <span>{isAr ? 'اليوم' : 'Today'}</span>
                 </span>
                 <span className="flex-1 h-px border-t border-dashed border-[#C7A9A6]" aria-hidden="true" />
-                <span className="mono-label text-[9px] text-[#7A3530]/75 hidden sm:inline">
+                <span className="mono-label text-[13.5px] text-[#7A3530]/75 hidden sm:inline">
                   {isAr ? 'مسار غير موثَّق' : 'UNVERIFIED PATH'}
                 </span>
               </div>
@@ -332,7 +332,7 @@ export function ProtoHome() {
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="mono-label text-[10px] text-[#7A3530]/80">{row.idx}</span>
+                        <span className="mono-label text-[14px] text-[#7A3530]/80">{row.idx}</span>
                         {row.isOutcome ? (
                           <XCircle className="w-4 h-4 text-[#7A3530]" aria-hidden="true" />
                         ) : (
@@ -340,7 +340,7 @@ export function ProtoHome() {
                         )}
                       </div>
                       <p
-                        className={`text-[15.5px] leading-[1.4] ${
+                        className={`text-[17.5px] leading-[1.4] ${
                           row.isOutcome
                             ? 'font-semibold line-through decoration-[#7A3530]/50'
                             : 'font-medium text-[#3E524C]'
@@ -365,7 +365,7 @@ export function ProtoHome() {
             {/* Process Track 2: WITH OPTIMIQ (Left → Right) */}
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <span className="inline-flex items-center gap-2 text-[13.5px] font-semibold tracking-[-0.01em] text-[#0C2E2A]">
+                <span className="inline-flex items-center gap-2 text-[16.5px] font-semibold tracking-[-0.01em] text-[#0C2E2A]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#2E8C77]" aria-hidden="true" />
                   <span>{isAr ? 'مع OptimIQ' : 'With OptimIQ'}</span>
                 </span>
@@ -377,7 +377,7 @@ export function ProtoHome() {
                   transition={{ duration: 0.85, ease: EASE_EDITORIAL }}
                   className="flex-1 h-[1.5px] bg-gradient-to-r from-[#2E8C77] via-[#7BD5C2] to-[#0C2E2A] origin-left rtl:origin-right"
                 />
-                <span className="mono-label text-[9px] text-[#1E6C5D] hidden sm:inline">
+                <span className="mono-label text-[13.5px] text-[#1E6C5D] hidden sm:inline">
                   {isAr ? 'مسار مُثبَت بالإنجاز' : 'EVIDENCE-BACKED PATH'}
                 </span>
               </div>
@@ -401,7 +401,7 @@ export function ProtoHome() {
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span
-                          className={`mono-label text-[10px] ${
+                          className={`mono-label text-[14px] ${
                             row.isOutcome ? 'text-[#7BD5C2]' : 'text-[#1E6C5D]'
                           }`}
                         >
@@ -414,7 +414,7 @@ export function ProtoHome() {
                         )}
                       </div>
                       <p
-                        className={`text-[15.5px] leading-[1.4] ${
+                        className={`text-[17.5px] leading-[1.4] ${
                           row.isOutcome ? 'font-semibold text-[#F4FBF9]' : 'font-semibold text-[#0C2E2A]'
                         }`}
                       >
@@ -435,7 +435,7 @@ export function ProtoHome() {
             </div>
           </div>
 
-          <p className="bg-[#061A17] text-[#F4FBF9] px-6 py-4 text-[14.5px] font-medium max-w-3xl border-s-2 border-[#7BD5C2]">
+          <p className="bg-[#061A17] text-[#F4FBF9] px-6 py-4 text-[16px] font-medium max-w-3xl border-s-2 border-[#7BD5C2]">
             {isAr
               ? 'OptimIQ ليست منصة وظائف ولا وكالة توظيف ولا قاعدة بيانات للسير الذاتية.'
               : 'OptimIQ is not a job board, a staffing agency or a CV database.'}
@@ -450,7 +450,7 @@ export function ProtoHome() {
             <EditorialReveal className="lg:col-span-8 space-y-4">
               <div className="flex items-center gap-3">
                 <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
-                <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+                <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                   {isAr ? 'الركائز الأربع' : 'Four Foundations'}
                 </span>
               </div>
@@ -464,7 +464,7 @@ export function ProtoHome() {
             <div className="lg:col-span-4 lg:text-end">
               <Link
                 href="/certified"
-                className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#061A17] border-b border-[#061A17] pb-1.5 hover:text-[#1E6C5D] hover:border-[#1E6C5D] transition"
+                className="inline-flex items-center gap-2 text-[16px] font-semibold text-[#061A17] border-b border-[#061A17] pb-1.5 hover:text-[#1E6C5D] hover:border-[#1E6C5D] transition"
               >
                 <span>{isAr ? 'كيف يعمل الاعتماد' : 'How certification works'}</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -481,12 +481,12 @@ export function ProtoHome() {
                 <h3 className="serif-brand text-2xl sm:text-[1.75rem] text-[#061A17] font-normal">
                   {item.title}
                 </h3>
-                <p className="text-[14px] text-[#47615A] leading-[1.65]">{item.desc}</p>
+                <p className="text-[17.5px] text-[#47615A] leading-[1.65]">{item.desc}</p>
               </EditorialReveal>
             ))}
           </div>
 
-          <p className="bg-[#061A17] text-[#F4FBF9] px-6 py-4 text-[13.5px] font-medium max-w-3xl border-s-2 border-[#7BD5C2]">
+          <p className="bg-[#061A17] text-[#F4FBF9] px-6 py-4 text-[16.5px] font-medium max-w-3xl border-s-2 border-[#7BD5C2]">
             {isAr
               ? 'تقييم موضوعي وذاتي معاً: نظامنا ينظّم الأدلة، والخبراء المتمرسون يتخذون القرار النهائي.'
               : 'Assessed objectively and subjectively: our system organises the evidence, experienced people make the final call.'}
@@ -520,7 +520,7 @@ export function ProtoHome() {
             <h2 className="serif-brand text-3xl sm:text-[2.6rem] font-normal text-[#061A17]">
               {isAr ? 'مُثبَتٌ في الميدان.' : 'Proven in the Field.'}
             </h2>
-            <p className="text-[15.5px] text-[#47615A]">
+            <p className="text-[17.5px] text-[#47615A]">
               {isAr
                 ? 'الشبكة التأسيسية تتشكّل الآن عبر منطقة الخليج.'
                 : 'Founding network now forming across the GCC.'}
@@ -536,7 +536,7 @@ export function ProtoHome() {
                 <div className="serif-brand text-4xl sm:text-5xl text-[#061A17] leading-none mb-2">
                   <CountUpStat target={target} padZero />
                 </div>
-                <div className="mono-label text-[9.5px] text-[#47615A]">{lbl}</div>
+                <div className="mono-label text-[13.5px] text-[#47615A]">{lbl}</div>
               </div>
             ))}
           </div>
@@ -549,7 +549,7 @@ export function ProtoHome() {
           {PRACTICE_DOMAINS.map((domain) => (
             <React.Fragment key={domain.en}>
               <span className="inline-flex items-baseline gap-2.5 px-7 py-1 whitespace-nowrap">
-                <span className="mono-label text-[10px] text-[#2E8C77]">{domain.idx}</span>
+                <span className="mono-label text-[14px] text-[#2E8C77]">{domain.idx}</span>
                 <span className="serif-brand text-[18px] sm:text-[20px] text-[#061A17] font-normal">
                   {isAr ? domain.ar : domain.en}
                 </span>
@@ -566,7 +566,7 @@ export function ProtoHome() {
           <EditorialReveal className="space-y-3">
             <div className="flex items-center gap-3">
               <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+              <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'اختر مسارك' : 'Three Doors'}
               </span>
             </div>
@@ -592,7 +592,7 @@ export function ProtoHome() {
                     )}
                   </Link>
                   <div className="space-y-2.5">
-                    <div className="flex items-center gap-2.5 mono-label text-[10px] text-[#1E6C5D]">
+                    <div className="flex items-center gap-2.5 mono-label text-[14px] text-[#1E6C5D]">
                       <span>{door.idx}</span>
                       <span className="w-4 h-px bg-[#2E8C77]/60" aria-hidden="true" />
                       <span>{door.tag}</span>
@@ -600,13 +600,13 @@ export function ProtoHome() {
                     <h3 className="serif-brand text-2xl sm:text-[1.9rem] font-normal text-[#061A17]">
                       {door.title}
                     </h3>
-                    <p className="text-[14px] text-[#47615A] leading-[1.7]">{door.desc}</p>
+                    <p className="text-[17.5px] text-[#47615A] leading-[1.7]">{door.desc}</p>
                   </div>
                 </div>
                 <div className="pt-6">
                   <Link
                     href={door.href}
-                    className="relative w-full py-3.5 border-t border-[#9FB5AD] flex items-center justify-between text-[13px] font-semibold text-[#061A17] group-hover:text-[#1E6C5D] transition-colors"
+                    className="relative w-full py-3.5 border-t border-[#9FB5AD] flex items-center justify-between text-[16px] font-semibold text-[#061A17] group-hover:text-[#1E6C5D] transition-colors"
                   >
                     <span>{door.cta}</span>
                     <span className="transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
@@ -632,18 +632,18 @@ export function ProtoHome() {
               </em>
             </h2>
             <div className="flex flex-wrap items-center gap-3">
-              <Link href="/for-clients#form" className="btn-mint rounded-[2px] px-6 py-3.5 text-[13px] min-h-[48px] inline-flex items-center">
+              <Link href="/for-clients#form" className="btn-mint rounded-[2px] px-6 py-3.5 text-[16px] min-h-[48px] inline-flex items-center">
                 {isAr ? 'ابحث عن خبير' : 'Find an Expert'}
               </Link>
               <Link
                 href="/for-consultants#form"
-                className="btn-outline-mint rounded-[2px] px-6 py-3.5 text-[13px] min-h-[48px] inline-flex items-center"
+                className="btn-outline-mint rounded-[2px] px-6 py-3.5 text-[16px] min-h-[48px] inline-flex items-center"
               >
                 {isAr ? 'تقدّم كمستشار' : 'Apply as a Consultant'}
               </Link>
               <Link
                 href="/for-consulting-firms#form"
-                className="btn-outline-mint rounded-[2px] px-6 py-3.5 text-[13px] min-h-[48px] inline-flex items-center"
+                className="btn-outline-mint rounded-[2px] px-6 py-3.5 text-[16px] min-h-[48px] inline-flex items-center"
               >
                 {isAr ? 'سجّل شركتك' : 'Register Your Firm'}
               </Link>

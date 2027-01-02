@@ -86,11 +86,11 @@ export function ProtoFilmBand({
         >
           <span className="inline-flex items-center gap-2.5 min-w-0">
             <span className="w-2 h-2 rounded-full bg-[#7BD5C2] flex-shrink-0" />
-            <span className="mono-label text-[10px] sm:text-[11px] text-[#F5F7F5]/95 truncate">
+            <span className="mono-label text-[14px] sm:text-[14.5px] text-[#F5F7F5]/95 truncate">
               {cardTitle}
             </span>
           </span>
-          <span className="mono-label text-[10px] text-[#9FE7D6] flex-shrink-0" dir="ltr">
+          <span className="mono-label text-[14px] text-[#9FE7D6] flex-shrink-0" dir="ltr">
             HD · 16:9
           </span>
         </div>
@@ -120,16 +120,16 @@ export function ProtoFilmBand({
           className="absolute bottom-0 inset-x-0 px-4 sm:px-6 pb-3.5 sm:pb-4 pt-6 flex items-center gap-3 sm:gap-4"
         >
           <Play className="w-3.5 h-3.5 text-[#F5F7F5] fill-current flex-shrink-0 transition-colors group-hover:text-[#7BD5C2]" />
-          <span className="mono-label text-[10px] text-[#DCEAE5] flex-shrink-0" dir="ltr">
+          <span className="mono-label text-[14px] text-[#DCEAE5] flex-shrink-0" dir="ltr">
             0:00
           </span>
           <div className="relative flex-1 h-[3px] bg-[#F5F7F5]/22 overflow-hidden rounded-full">
             <div className="absolute inset-y-0 start-0 w-[18%] bg-[#7BD5C2]/70 transition-all duration-300 group-hover:w-[28%] group-hover:bg-[#7BD5C2]" />
           </div>
-          <span className="mono-label text-[10px] text-[#DCEAE5] flex-shrink-0" dir="ltr">
+          <span className="mono-label text-[14px] text-[#DCEAE5] flex-shrink-0" dir="ltr">
             {duration}
           </span>
-          <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 border border-[#F5F7F5]/35 rounded-[2px] mono-label text-[9px] text-[#F5F7F5]/90 flex-shrink-0">
+          <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 border border-[#F5F7F5]/35 rounded-[2px] mono-label text-[13.5px] text-[#F5F7F5]/90 flex-shrink-0">
             CC
           </span>
           <Volume2 className="hidden sm:block w-3.5 h-3.5 text-[#DCEAE5] flex-shrink-0" />
@@ -151,7 +151,7 @@ export function ProtoFilmBand({
                   aria-hidden="true"
                 />
                 <span
-                  className={`text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] ${isDark ? 'text-[#F4FBF9]' : 'text-[#061A17]'}`}
+                  className={`text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] ${isDark ? 'text-[#F4FBF9]' : 'text-[#061A17]'}`}
                 >
                   {eyebrow}
                 </span>
@@ -177,7 +177,7 @@ export function ProtoFilmBand({
               )}
             </h2>
             {subtitle && (
-              <p className={`text-[15.5px] sm:text-[16px] ${isDark ? 'text-[#C6DCD5]' : 'text-[#47615A]'}`}>
+              <p className={`text-[17.5px] sm:text-[18px] ${isDark ? 'text-[#C6DCD5]' : 'text-[#47615A]'}`}>
                 {subtitle}
               </p>
             )}
@@ -201,7 +201,7 @@ export function ProtoFilmBand({
                 aria-hidden="true"
               />
               <span
-                className={`text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] ${isDark ? 'text-[#F4FBF9]' : 'text-[#061A17]'}`}
+                className={`text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] ${isDark ? 'text-[#F4FBF9]' : 'text-[#061A17]'}`}
               >
                 {eyebrow}
               </span>
@@ -231,7 +231,7 @@ export function ProtoFilmBand({
               }`}
             >
               {takeaways.map((pt) => (
-                <li key={pt} className="py-3.5 flex items-start gap-3 text-[15px] font-medium">
+                <li key={pt} className="py-3.5 flex items-start gap-3 text-[16.5px] font-medium">
                   <Check
                     className={`w-4 h-4 mt-1 flex-shrink-0 ${
                       isDark ? 'text-[#7BD5C2]' : 'text-[#2E8C77]'
@@ -247,7 +247,7 @@ export function ProtoFilmBand({
               href={ctaHref}
               className={`${
                 isDark ? 'btn-mint' : 'btn-deep-teal'
-              } rounded-[2px] px-7 py-3.5 text-[13px] inline-flex items-center min-h-[48px]`}
+              } rounded-[2px] px-7 py-3.5 text-[16px] inline-flex items-center min-h-[48px]`}
             >
               {ctaLabel}
             </a>

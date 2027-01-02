@@ -538,3 +538,22 @@ No untested or unfinished code should ever reach `main`.
    npm run build
    ```
 5. Smoke-check `GET https://<domain>/api/health` → `200 {"status":"ok","database":"connected"}`.
+
+---
+
+## 13. Brand Pronunciation Guide (Voice, TTS & AI Assistant)
+
+- **Standard Pronunciation:** **`"OP-tuh-meek"`** (`/ˈɒptɪmiːk/`) — rhymes with `"optique"` or `"technique"`.
+- **Syllable Stress:** Primary emphasis on **OP**, soft and quick **tuh**, crisp clear **meek**.
+- **Do NOT spell out `"I-Q"`:** Never pronounce as `"Op-tim-eye-cue"` or separate into letters.
+- **Hidden English TTS Script:** `src/app/api/assistant/tts/route.ts` and the browser fallback in `src/components/proto/useAssistantVoice.ts` rewrite `OptimIQ` → `Optimeek` **only** inside the hidden speech payload while keeping all visible UI text as `OptimIQ`.
+- **Arabic Voiceover / TTS Script:**
+
+| Format | Arabic Text | Notes |
+|---|---|---|
+| Standard Arabic Script | أوبتيميك | General written text and UI |
+| With Diacritics (TTS / VO) | أُوبْتِيمِيك | Forces accurate *-meek* ending in voice bots |
+| Syllable Breakdown | أُوبْ - تِي - مِيك | *OP* (stressed) – *ti* (soft) – *meek* (crisp) |
+| Avoid | أوبتيم آي كيو | Never separate as *Optim I-Q* |
+
+- **System Prompt & RAG Docs:** Pronunciation rules are enforced in `src/app/api/assistant/route.ts` and documented in `docs/rag/optimiq-kb-en.md` and `docs/rag/optimiq-kb-ar.md` (re-upload to the Gemini File Search store via `scripts/upload-rag-doc.mjs` when refreshing RAG docs).

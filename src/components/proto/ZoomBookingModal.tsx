@@ -294,7 +294,7 @@ export function ZoomBookingModal({
                   ? isAr ? 'احجز مكالمة عبر Calendly' : 'Book a Call via Calendly'
                   : isAr ? `احجز مكالمة ${providerLabel}` : `Book a ${providerLabel} Call`}
               </h2>
-              <p className="mono-label text-[9.5px] text-[#9FE7D6] leading-snug">
+              <p className="mono-label text-[13.5px] text-[#9FE7D6] leading-snug">
                 {provider === 'calendly'
                   ? isAr ? 'اختر الموعد المناسب مباشرة من الجدول' : 'Choose a live time slot directly below'
                   : isAr
@@ -326,7 +326,7 @@ export function ZoomBookingModal({
                     ? 'تم تأكيد حجز مكالمتك.'
                     : `Your ${confirmation.providerLabel || providerLabel} Call Is Confirmed.`}
                 </h3>
-                <p className="text-[14.5px] text-[#C6DCD5]">
+                <p className="text-[16px] text-[#C6DCD5]">
                   {formatDateReadable(confirmation.slotDate, isAr)} ·{' '}
                   <span dir="ltr">
                     {confirmation.startTime} – {confirmation.endTime} ({confirmation.timezone})
@@ -334,14 +334,14 @@ export function ZoomBookingModal({
                 </p>
               </div>
 
-              <div className="border-t border-b border-[#7BD5C2]/20 py-4 space-y-3 text-[13.5px] text-[#DCEAE5]">
+              <div className="border-t border-b border-[#7BD5C2]/20 py-4 space-y-3 text-[16.5px] text-[#DCEAE5]">
                 {confirmation.joinUrl ? (
                   <div className="space-y-2">
                     <a
                       href={confirmation.joinUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-mint rounded-[2px] px-6 py-3 text-[13px] inline-flex items-center gap-2"
+                      className="btn-mint rounded-[2px] px-6 py-3 text-[16px] inline-flex items-center gap-2"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       <span>
@@ -351,7 +351,7 @@ export function ZoomBookingModal({
                       </span>
                     </a>
                     {confirmation.password && (
-                      <div className="mono-label text-[10.5px] text-[#9FE7D6]" dir="ltr">
+                      <div className="mono-label text-[14px] text-[#9FE7D6]" dir="ltr">
                         Passcode: {confirmation.password}
                       </div>
                     )}
@@ -363,7 +363,7 @@ export function ZoomBookingModal({
                       : `Your slot is reserved. Your ${confirmation.providerLabel || providerLabel} meeting link will be emailed to you ahead of the call.`}
                   </p>
                 )}
-                <p className="text-[12px] text-[#9EB9B0]">
+                <p className="text-[15px] text-[#9EB9B0]">
                   {confirmation.emailSent
                     ? isAr
                       ? 'أرسلنا رسالة تأكيد مع ملف دعوة التقويم (.ics) إلى بريدك الإلكتروني.'
@@ -380,7 +380,7 @@ export function ZoomBookingModal({
                       onClick={() =>
                         downloadIcsFile(confirmation.icsContent!, confirmation.slotDate)
                       }
-                      className="btn-outline-mint rounded-[2px] px-4 py-2.5 text-[12px] inline-flex items-center gap-2 min-h-[42px]"
+                      className="btn-outline-mint rounded-[2px] px-4 py-2.5 text-[15px] inline-flex items-center gap-2 min-h-[42px]"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>
@@ -395,7 +395,7 @@ export function ZoomBookingModal({
                       href={confirmation.googleCalendarUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-outline-mint rounded-[2px] px-4 py-2.5 text-[12px] inline-flex items-center gap-2 min-h-[42px]"
+                      className="btn-outline-mint rounded-[2px] px-4 py-2.5 text-[15px] inline-flex items-center gap-2 min-h-[42px]"
                     >
                       <CalendarPlus className="w-3.5 h-3.5" />
                       <span>
@@ -409,7 +409,7 @@ export function ZoomBookingModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="btn-outline-mint rounded-[2px] px-6 py-2.5 text-[12.5px]"
+                className="btn-outline-mint rounded-[2px] px-6 py-2.5 text-[15.5px]"
               >
                 {isAr ? 'إغلاق' : 'Done'}
               </button>
@@ -427,7 +427,7 @@ export function ZoomBookingModal({
                   href={calendlyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-outline-mint rounded-[2px] px-4 py-2 text-[12px] inline-flex items-center gap-2"
+                  className="btn-outline-mint rounded-[2px] px-4 py-2 text-[15px] inline-flex items-center gap-2"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>{isAr ? 'فتح Calendly في نافذة جديدة' : 'Open Calendly in a new tab'}</span>
@@ -437,17 +437,17 @@ export function ZoomBookingModal({
           ) : loading && slots.length === 0 ? (
             <div className="py-16 flex flex-col items-center gap-3 text-[#9FE7D6]">
               <Loader2 className="w-6 h-6 animate-spin" />
-              <span className="mono-label text-[10px]">
+              <span className="mono-label text-[14px]">
                 {isAr ? 'جارٍ تحميل المواعيد المتاحة...' : 'Loading available slots...'}
               </span>
             </div>
           ) : loadError ? (
             <div className="py-10 text-center space-y-4">
-              <p className="text-[14px] text-[#F5CFC9]">{loadError}</p>
+              <p className="text-[17.5px] text-[#F5CFC9]">{loadError}</p>
               <button
                 type="button"
                 onClick={fetchSlots}
-                className="btn-outline-mint rounded-[2px] px-5 py-2.5 text-[12.5px]"
+                className="btn-outline-mint rounded-[2px] px-5 py-2.5 text-[15.5px]"
               >
                 {isAr ? 'إعادة المحاولة' : 'Retry'}
               </button>
@@ -480,7 +480,7 @@ export function ZoomBookingModal({
 
                 <div className="grid grid-cols-7 gap-1 text-center">
                   {(isAr ? WEEKDAYS_AR : WEEKDAYS_EN).map((wd) => (
-                    <div key={wd} className="mono-label text-[9.5px] text-[#8FB0A6] py-1.5">
+                    <div key={wd} className="mono-label text-[13.5px] text-[#8FB0A6] py-1.5">
                       {wd}
                     </div>
                   ))}
@@ -512,7 +512,7 @@ export function ZoomBookingModal({
                               ? isAr ? ' — مكتمل' : ' — full'
                               : isAr ? ` — ${openCount} مواعيد متاحة` : ` — ${openCount} available`
                         }`}
-                        className={`relative h-10 rounded-[2px] text-[12.5px] tabular-nums flex flex-col items-center justify-center transition border ${
+                        className={`relative h-10 rounded-[2px] text-[15.5px] tabular-nums flex flex-col items-center justify-center transition border ${
                           isSelected
                             ? 'bg-[#7BD5C2] text-[#061A17] border-[#7BD5C2] font-bold'
                             : !hasAny
@@ -537,7 +537,7 @@ export function ZoomBookingModal({
                 </div>
 
                 {/* Legend + Next available shortcut */}
-                <div className="pt-3 border-t border-[#7BD5C2]/15 flex flex-wrap items-center justify-between gap-3 text-[11px] text-[#9EB9B0]">
+                <div className="pt-3 border-t border-[#7BD5C2]/15 flex flex-wrap items-center justify-between gap-3 text-[14.5px] text-[#9EB9B0]">
                   <div className="flex items-center gap-3">
                     <span className="inline-flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-[#7BD5C2]" />
@@ -564,7 +564,7 @@ export function ZoomBookingModal({
               <div className="md:col-span-6 md:border-s md:border-[#7BD5C2]/18 md:ps-7 space-y-5">
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="mono-label text-[10px] text-[#7BD5C2] inline-flex items-center gap-1.5">
+                    <span className="mono-label text-[14px] text-[#7BD5C2] inline-flex items-center gap-1.5">
                       <Calendar className="w-3 h-3" />
                       <span>
                         {selectedDate
@@ -573,14 +573,14 @@ export function ZoomBookingModal({
                       </span>
                     </span>
                     {!providerConfigured && (
-                      <span className="mono-label text-[9px] text-[#9EB9B0]">
+                      <span className="mono-label text-[13.5px] text-[#9EB9B0]">
                         {isAr ? 'الرابط عبر البريد' : 'Link via email'}
                       </span>
                     )}
                   </div>
 
                   {daySlots.length === 0 ? (
-                    <p className="text-[13px] text-[#9EB9B0] py-2">
+                    <p className="text-[16px] text-[#9EB9B0] py-2">
                       {isAr
                         ? 'لا توجد مواعيد في هذا اليوم. اختر يوم سبت أو أحد متاح.'
                         : 'No slots on this date. Select a highlighted Saturday or Sunday.'}
@@ -609,7 +609,7 @@ export function ZoomBookingModal({
                           >
                             <div
                               dir="ltr"
-                              className={`flex items-center gap-1.5 text-[13px] font-semibold tabular-nums ${
+                              className={`flex items-center gap-1.5 text-[16px] font-semibold tabular-nums ${
                                 slot.isFull ? 'line-through' : ''
                               }`}
                             >
@@ -618,7 +618,7 @@ export function ZoomBookingModal({
                                 {slot.startTime} – {slot.endTime}
                               </span>
                             </div>
-                            <div className={`mono-label text-[9px] ${selected ? 'text-[#061A17]/80' : slot.isFull ? 'text-[#D07A70]' : 'text-[#9FE7D6]'}`}>
+                            <div className={`mono-label text-[13.5px] ${selected ? 'text-[#061A17]/80' : slot.isFull ? 'text-[#D07A70]' : 'text-[#9FE7D6]'}`}>
                               {slot.isFull ? (isAr ? 'مكتمل' : 'Full') : slot.label}
                             </div>
                           </button>
@@ -631,7 +631,7 @@ export function ZoomBookingModal({
                     <button
                       type="button"
                       onClick={() => jumpToSlot(nextAvailableSlot)}
-                      className="text-[12px] text-[#7BD5C2] underline underline-offset-4 hover:text-[#F5F7F5]"
+                      className="text-[15px] text-[#7BD5C2] underline underline-offset-4 hover:text-[#F5F7F5]"
                     >
                       {isAr
                         ? `هذا اليوم مكتمل. الانتقال إلى ${nextAvailableSlot.slotDate} الساعة ${nextAvailableSlot.startTime}`
@@ -656,7 +656,7 @@ export function ZoomBookingModal({
 
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="zb-name" className="block mono-label text-[9.5px] text-[#9FE7D6] mb-1">
+                      <label htmlFor="zb-name" className="block mono-label text-[13.5px] text-[#9FE7D6] mb-1">
                         {isAr ? 'الاسم الكامل *' : 'Full name *'}
                       </label>
                       <input
@@ -666,11 +666,11 @@ export function ZoomBookingModal({
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder={isAr ? 'اسمك الكامل' : 'Your full name'}
-                        className="w-full h-10 bg-transparent border-0 border-b border-[#7BD5C2]/30 text-[13px] text-[#F5F7F5] placeholder-[#6E8A84] focus:outline-none focus:border-[#7BD5C2]"
+                        className="w-full h-10 bg-transparent border-0 border-b border-[#7BD5C2]/30 text-[16px] text-[#F5F7F5] placeholder-[#6E8A84] focus:outline-none focus:border-[#7BD5C2]"
                       />
                     </div>
                     <div>
-                      <label htmlFor="zb-email" className="block mono-label text-[9.5px] text-[#9FE7D6] mb-1">
+                      <label htmlFor="zb-email" className="block mono-label text-[13.5px] text-[#9FE7D6] mb-1">
                         {isAr ? 'البريد الإلكتروني *' : 'Email *'}
                       </label>
                       <input
@@ -680,14 +680,14 @@ export function ZoomBookingModal({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="name@organization.com"
-                        className="w-full h-10 bg-transparent border-0 border-b border-[#7BD5C2]/30 text-[13px] text-[#F5F7F5] placeholder-[#6E8A84] focus:outline-none focus:border-[#7BD5C2]"
+                        className="w-full h-10 bg-transparent border-0 border-b border-[#7BD5C2]/30 text-[16px] text-[#F5F7F5] placeholder-[#6E8A84] focus:outline-none focus:border-[#7BD5C2]"
                       />
                     </div>
                   </div>
 
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="zb-phone" className="block mono-label text-[9.5px] text-[#9FE7D6] mb-1">
+                      <label htmlFor="zb-phone" className="block mono-label text-[13.5px] text-[#9FE7D6] mb-1">
                         {isAr ? 'الهاتف / واتساب' : 'Phone / WhatsApp'}
                       </label>
                       <input
@@ -696,11 +696,11 @@ export function ZoomBookingModal({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+966 / +971 …"
-                        className="w-full h-10 bg-transparent border-0 border-b border-[#7BD5C2]/30 text-[13px] text-[#F5F7F5] placeholder-[#6E8A84] focus:outline-none focus:border-[#7BD5C2]"
+                        className="w-full h-10 bg-transparent border-0 border-b border-[#7BD5C2]/30 text-[16px] text-[#F5F7F5] placeholder-[#6E8A84] focus:outline-none focus:border-[#7BD5C2]"
                       />
                     </div>
                     <div>
-                      <label htmlFor="zb-aud" className="block mono-label text-[9.5px] text-[#9FE7D6] mb-1">
+                      <label htmlFor="zb-aud" className="block mono-label text-[13.5px] text-[#9FE7D6] mb-1">
                         {isAr ? 'أنا' : 'I am a'}
                       </label>
                       <select
@@ -709,7 +709,7 @@ export function ZoomBookingModal({
                         onChange={(e) =>
                           setAudience(e.target.value as 'Client' | 'Consultant' | 'Firm' | 'Other')
                         }
-                        className="w-full h-10 bg-[#061A17] border-0 border-b border-[#7BD5C2]/30 text-[13px] text-[#F5F7F5] focus:outline-none focus:border-[#7BD5C2]"
+                        className="w-full h-10 bg-[#061A17] border-0 border-b border-[#7BD5C2]/30 text-[16px] text-[#F5F7F5] focus:outline-none focus:border-[#7BD5C2]"
                       >
                         <option value="Client">Client</option>
                         <option value="Consultant">Consultant</option>
@@ -721,7 +721,7 @@ export function ZoomBookingModal({
 
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="zb-org" className="block mono-label text-[9.5px] text-[#9FE7D6] mb-1">
+                      <label htmlFor="zb-org" className="block mono-label text-[13.5px] text-[#9FE7D6] mb-1">
                         {isAr ? 'المؤسسة (اختياري)' : 'Organization (optional)'}
                       </label>
                       <input
@@ -730,11 +730,11 @@ export function ZoomBookingModal({
                         value={organization}
                         onChange={(e) => setOrganization(e.target.value)}
                         placeholder={isAr ? 'اسم الشركة' : 'Company name'}
-                        className="w-full h-10 bg-transparent border-0 border-b border-[#7BD5C2]/30 text-[13px] text-[#F5F7F5] placeholder-[#6E8A84] focus:outline-none focus:border-[#7BD5C2]"
+                        className="w-full h-10 bg-transparent border-0 border-b border-[#7BD5C2]/30 text-[16px] text-[#F5F7F5] placeholder-[#6E8A84] focus:outline-none focus:border-[#7BD5C2]"
                       />
                     </div>
                     <div>
-                      <label htmlFor="zb-topic" className="block mono-label text-[9.5px] text-[#9FE7D6] mb-1">
+                      <label htmlFor="zb-topic" className="block mono-label text-[13.5px] text-[#9FE7D6] mb-1">
                         {isAr ? 'موضوع المكالمة' : 'Topic (optional)'}
                       </label>
                       <input
@@ -743,7 +743,7 @@ export function ZoomBookingModal({
                         value={topic}
                         onChange={(e) => setTopic(e.target.value)}
                         placeholder={isAr ? 'وصف مختصر' : 'Brief note'}
-                        className="w-full h-10 bg-transparent border-0 border-b border-[#7BD5C2]/30 text-[13px] text-[#F5F7F5] placeholder-[#6E8A84] focus:outline-none focus:border-[#7BD5C2]"
+                        className="w-full h-10 bg-transparent border-0 border-b border-[#7BD5C2]/30 text-[16px] text-[#F5F7F5] placeholder-[#6E8A84] focus:outline-none focus:border-[#7BD5C2]"
                       />
                     </div>
                   </div>
@@ -751,7 +751,7 @@ export function ZoomBookingModal({
                   {submitError && (
                     <div
                       role="alert"
-                      className="border-s-2 border-[#E07A6B] bg-[#241312] px-3 py-2 text-[12px] text-[#F5CFC9]"
+                      className="border-s-2 border-[#E07A6B] bg-[#241312] px-3 py-2 text-[15px] text-[#F5CFC9]"
                     >
                       {submitError}
                     </div>
@@ -760,7 +760,7 @@ export function ZoomBookingModal({
                   <button
                     type="submit"
                     disabled={submitting || !activeSlot || activeSlot.isFull}
-                    className="btn-mint rounded-[2px] w-full py-3.5 text-[13px] min-h-[46px] inline-flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="btn-mint rounded-[2px] w-full py-3.5 text-[16px] min-h-[46px] inline-flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
                     <span>

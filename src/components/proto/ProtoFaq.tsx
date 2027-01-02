@@ -33,7 +33,7 @@ export function ProtoFaq({
           <EditorialReveal className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
             <div className="flex items-center gap-3">
               <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+              <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'الأسئلة الشائعة' : 'Frequently Asked'}
               </span>
             </div>
@@ -43,10 +43,10 @@ export function ProtoFaq({
             </h2>
 
             <div className="pt-6 border-t border-[#C6D4CE] space-y-3.5 max-w-xs">
-              <div className="mono-label text-[10px] text-[#1E6C5D]">
+              <div className="mono-label text-[14px] text-[#1E6C5D]">
                 {isAr ? 'مساعد OptimIQ' : 'Quick Help'}
               </div>
-              <p className="text-[13px] text-[#47615A] leading-[1.68]">
+              <p className="text-[16px] text-[#47615A] leading-[1.68]">
                 {isAr
                   ? 'هل لديك سؤال محدد؟ افتح نافذة المساعد السريع لتوجيهك فوراً.'
                   : 'Have a specific question? Open Ask OptimIQ for instant routing to the right path.'}
@@ -54,7 +54,7 @@ export function ProtoFaq({
               <button
                 type="button"
                 onClick={openAssistant}
-                className="btn-deep-teal rounded-[2px] px-4 py-2.5 text-[12px] inline-flex items-center gap-2 whitespace-nowrap min-h-[44px]"
+                className="btn-deep-teal rounded-[2px] px-4 py-2.5 text-[15px] inline-flex items-center gap-2 whitespace-nowrap min-h-[44px]"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#7BD5C2]" />
                 <span>{isAr ? 'اسأل OptimIQ' : 'Ask OptimIQ'}</span>
@@ -76,7 +76,7 @@ export function ProtoFaq({
                       className="w-full py-6 sm:py-7 flex items-start justify-between gap-6 text-start group focus:outline-none"
                     >
                       <div className="flex items-start gap-5 sm:gap-7 min-w-0">
-                        <span className="mono-label text-[11px] text-[#2E8C77] pt-1.5 flex-shrink-0">
+                        <span className="mono-label text-[14.5px] text-[#2E8C77] pt-1.5 flex-shrink-0">
                           {String(idx + 1).padStart(2, '0')}
                         </span>
                         <span
@@ -108,7 +108,7 @@ export function ProtoFaq({
                           transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
                           className="overflow-hidden"
                         >
-                          <p className="ps-9 sm:ps-12 pe-8 pb-7 text-[15px] text-[#47615A] leading-[1.78] max-w-2xl">
+                          <p className="ps-9 sm:ps-12 pe-8 pb-7 text-[16.5px] text-[#47615A] leading-[1.78] max-w-2xl">
                             {item.a}
                           </p>
                         </motion.div>

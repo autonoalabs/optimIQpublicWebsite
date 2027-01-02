@@ -90,7 +90,7 @@ export function ProtoThankYou({ kind }: { kind: ThankYouKind }) {
             <span className="w-7 h-7 flex items-center justify-center bg-[#061A17] text-[#7BD5C2]">
               <Check className="w-4 h-4" aria-label={isAr ? 'نجاح' : 'Success'} />
             </span>
-            <span className="mono-label text-[10px] text-[#1E6C5D]">{c.idx}</span>
+            <span className="mono-label text-[14px] text-[#1E6C5D]">{c.idx}</span>
           </div>
           <NineArcRiseMark className="w-8 h-8 opacity-85" />
         </div>
@@ -99,7 +99,7 @@ export function ProtoThankYou({ kind }: { kind: ThankYouKind }) {
           {isAr ? c.titleAr : c.titleEn}
         </h1>
 
-        <p className="text-[16px] sm:text-[17px] text-[#47615A] leading-[1.72] max-w-2xl">
+        <p className="text-[18px] sm:text-[18.5px] text-[#47615A] leading-[1.72] max-w-2xl">
           {isAr ? c.bodyAr : c.bodyEn}
         </p>
 
@@ -108,7 +108,7 @@ export function ProtoThankYou({ kind }: { kind: ThankYouKind }) {
             <button
               type="button"
               onClick={() => openGuide(c.guide!)}
-              className="btn-deep-teal rounded-[2px] px-5 py-3 text-[12.5px] min-h-[44px]"
+              className="btn-deep-teal rounded-[2px] px-5 py-3 text-[15.5px] min-h-[44px]"
             >
               {isAr ? c.guideLabelAr : c.guideLabelEn}
             </button>
@@ -116,7 +116,7 @@ export function ProtoThankYou({ kind }: { kind: ThankYouKind }) {
           {c.showPortalLogin && (
             <a
               href={membersLoginUrl}
-              className="btn-mint rounded-[2px] px-5 py-3 text-[12.5px] inline-flex items-center gap-2 min-h-[44px]"
+              className="btn-mint rounded-[2px] px-5 py-3 text-[15.5px] inline-flex items-center gap-2 min-h-[44px]"
             >
               <LogIn className="w-3.5 h-3.5" />
               <span>{isAr ? 'دخول بوابة الأعضاء' : 'Members Portal Login'}</span>
@@ -124,13 +124,13 @@ export function ProtoThankYou({ kind }: { kind: ThankYouKind }) {
           )}
           {kind === 'message' && (
             <>
-              <Link className="btn-deep-teal rounded-[2px] px-5 py-3 text-[12.5px] min-h-[44px] inline-flex items-center" href="/for-clients">
+              <Link className="btn-deep-teal rounded-[2px] px-5 py-3 text-[15.5px] min-h-[44px] inline-flex items-center" href="/for-clients">
                 {isAr ? 'للعملاء' : 'For Clients'}
               </Link>
-              <Link className="btn-outline-teal rounded-[2px] px-5 py-3 text-[12.5px] min-h-[44px] inline-flex items-center" href="/for-consultants">
+              <Link className="btn-outline-teal rounded-[2px] px-5 py-3 text-[15.5px] min-h-[44px] inline-flex items-center" href="/for-consultants">
                 {isAr ? 'للمستشارين' : 'For Consultants'}
               </Link>
-              <Link className="btn-outline-teal rounded-[2px] px-5 py-3 text-[12.5px] min-h-[44px] inline-flex items-center" href="/for-consulting-firms">
+              <Link className="btn-outline-teal rounded-[2px] px-5 py-3 text-[15.5px] min-h-[44px] inline-flex items-center" href="/for-consulting-firms">
                 {isAr ? 'لشركات الاستشارات' : 'For Consulting Firms'}
               </Link>
             </>
@@ -138,7 +138,7 @@ export function ProtoThankYou({ kind }: { kind: ThankYouKind }) {
         </div>
 
         {c.showPortalLogin && (
-          <p className="text-[13.5px] text-[#1E6C5D] font-medium">
+          <p className="text-[16.5px] text-[#1E6C5D] font-medium">
             {isAr
               ? 'تحقق من بريدك الإلكتروني للحصول على كلمة المرور المؤقتة لتسجيل الدخول إلى بوابة الأعضاء.'
               : 'Check your email for your temporary Members Portal password to sign in.'}
@@ -150,7 +150,7 @@ export function ProtoThankYou({ kind }: { kind: ThankYouKind }) {
           <button
             type="button"
             onClick={openBooking}
-            className="btn-outline-teal rounded-[2px] px-4 py-2.5 text-[12.5px] inline-flex items-center gap-2 min-h-[44px]"
+            className="btn-outline-teal rounded-[2px] px-4 py-2.5 text-[15.5px] inline-flex items-center gap-2 min-h-[44px]"
           >
             <Calendar className="w-3.5 h-3.5" />
             <span>{isAr ? 'احجز مكالمة Zoom' : 'Book a Zoom call'}</span>
@@ -159,7 +159,7 @@ export function ProtoThankYou({ kind }: { kind: ThankYouKind }) {
             href={SITE_CONFIG.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-outline-teal rounded-[2px] px-4 py-2.5 text-[12.5px] inline-flex items-center gap-2 min-h-[44px]"
+            className="btn-outline-teal rounded-[2px] px-4 py-2.5 text-[15.5px] inline-flex items-center gap-2 min-h-[44px]"
           >
             <MessageCircle className="w-3.5 h-3.5" />
             <span>{isAr ? 'تواصل عبر واتساب' : 'WhatsApp us'}</span>
@@ -167,7 +167,7 @@ export function ProtoThankYou({ kind }: { kind: ThankYouKind }) {
           <button
             type="button"
             onClick={openAssistant}
-            className="btn-outline-teal rounded-[2px] px-4 py-2.5 text-[12.5px] inline-flex items-center gap-2 min-h-[44px]"
+            className="btn-outline-teal rounded-[2px] px-4 py-2.5 text-[15.5px] inline-flex items-center gap-2 min-h-[44px]"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>{isAr ? 'اسأل OptimIQ AI' : 'Ask OptimIQ AI'}</span>

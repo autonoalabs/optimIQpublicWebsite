@@ -65,11 +65,11 @@ export function ProtoHeader() {
 
   return (
     <>
-      <div className="bg-[#041210] text-[#B8D0C8] border-b border-[#7BD5C2]/15 text-[11px]">
+      <div className="bg-[#041210] text-[#B8D0C8] border-b border-[#7BD5C2]/15 text-[14.5px]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-3">
           <div className="hidden sm:flex items-center gap-3 min-w-0">
             <span className="w-1.5 h-1.5 bg-[#7BD5C2] flex-shrink-0" aria-hidden="true" />
-            <span className="mono-label text-[10px] text-[#8FB0A6] truncate">
+            <span className="mono-label text-[14px] text-[#8FB0A6] truncate">
               {isAr ? 'الهند · الإمارات · السعودية' : 'India · UAE · Saudi Arabia'}
             </span>
           </div>
@@ -129,7 +129,7 @@ export function ProtoHeader() {
               <AnimatedNineArcMark className="w-full h-full" />
             </div>
             <div className="min-w-0 flex flex-col">
-              <BrandWordmark className="text-[16px] min-[420px]:text-[19px] sm:text-[22px] leading-none whitespace-nowrap" />
+              <BrandWordmark className="text-[18px] min-[420px]:text-[19px] sm:text-[22px] leading-none whitespace-nowrap" />
             </div>
           </Link>
 
@@ -143,7 +143,7 @@ export function ProtoHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative h-full px-3 flex items-center text-[13px] tracking-[-0.005em] whitespace-nowrap transition-colors duration-150 ${
+                  className={`relative h-full px-2.5 flex items-center text-[14.5px] tracking-[-0.005em] whitespace-nowrap transition-colors duration-150 ${
                     active
                       ? 'text-[#F5F7F5] font-semibold'
                       : 'text-[#B2CCC4] hover:text-[#F5F7F5] font-normal'
@@ -171,7 +171,7 @@ export function ProtoHeader() {
                   setDropdownOpen((v) => !v);
                 }}
                 aria-expanded={dropdownOpen}
-                className="btn-mint rounded-[2px] text-[11.5px] min-[420px]:text-[12px] sm:text-[13px] px-2.5 min-[420px]:px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center gap-1 min-[420px]:gap-1.5 whitespace-nowrap min-h-[40px] sm:min-h-[44px]"
+                className="btn-mint rounded-[2px] text-[14px] min-[420px]:text-[14.5px] sm:text-[15px] px-2.5 min-[420px]:px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center gap-1 min-[420px]:gap-1.5 whitespace-nowrap min-h-[40px] sm:min-h-[44px]"
               >
                 <span>{isAr ? 'ابدأ الآن' : 'Get Started'}</span>
                 <ChevronDown
@@ -194,7 +194,7 @@ export function ProtoHeader() {
                     className="absolute end-0 mt-3 w-80 max-w-[calc(100vw-2rem)] bg-[#061A17] text-[#F5F7F5] rounded-[2px] border border-[#7BD5C2]/30 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.65)] z-50 overflow-hidden"
                   >
                     <div className="px-5 py-2.5 border-b border-[#7BD5C2]/15 flex items-center justify-between gap-2">
-                      <span className="mono-label text-[10px] text-[#7BD5C2]">
+                      <span className="mono-label text-[14px] text-[#7BD5C2]">
                         {isAr ? 'اختر مسارك.' : 'Choose Your Path.'}
                       </span>
                       <button
@@ -213,14 +213,14 @@ export function ProtoHeader() {
                         className="group w-full text-start px-5 py-4 hover:bg-[#0C2E2A] flex items-center justify-between transition"
                       >
                         <div>
-                          <div className="text-[13px] font-semibold text-[#F5F7F5]">
+                          <div className="text-[15px] font-semibold text-[#F5F7F5]">
                             {isAr ? 'أحتاج إلى خبير' : 'I need an expert'}
                           </div>
-                          <div className="text-[11px] text-[#9EB9B0] mt-0.5">
+                          <div className="text-[14.5px] text-[#9EB9B0] mt-0.5">
                             {isAr ? 'للمؤسسات ومجالس الإدارة' : 'Organizations & Executive Boards'}
                           </div>
                         </div>
-                        <span className="text-[#7BD5C2] text-sm transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">
+                        <span className="text-[#7BD5C2] text-[16px] transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">
                           {arrowChar}
                         </span>
                       </Link>
@@ -230,14 +230,14 @@ export function ProtoHeader() {
                         className="group w-full text-start px-5 py-4 hover:bg-[#0C2E2A] flex items-center justify-between transition"
                       >
                         <div>
-                          <div className="text-[13px] font-semibold text-[#F5F7F5]">
+                          <div className="text-[15px] font-semibold text-[#F5F7F5]">
                             {isAr ? 'أنا مستشار' : "I'm a consultant"}
                           </div>
-                          <div className="text-[11px] text-[#9EB9B0] mt-0.5">
+                          <div className="text-[14.5px] text-[#9EB9B0] mt-0.5">
                             {isAr ? 'المستشارون والخبراء ومديرو المشاريع' : 'Consultants, Advisors & PMs'}
                           </div>
                         </div>
-                        <span className="text-[#7BD5C2] text-sm transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">
+                        <span className="text-[#7BD5C2] text-[16px] transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">
                           {arrowChar}
                         </span>
                       </Link>
@@ -247,14 +247,14 @@ export function ProtoHeader() {
                         className="group w-full text-start px-5 py-4 hover:bg-[#0C2E2A] flex items-center justify-between transition"
                       >
                         <div>
-                          <div className="text-[13px] font-semibold text-[#F5F7F5]">
+                          <div className="text-[15px] font-semibold text-[#F5F7F5]">
                             {isAr ? 'أدير شركة استشارات' : 'I run a consulting firm'}
                           </div>
-                          <div className="text-[11px] text-[#9EB9B0] mt-0.5">
+                          <div className="text-[14.5px] text-[#9EB9B0] mt-0.5">
                             {isAr ? 'الشركات المتخصصة والمتوسطة' : 'Boutique & Mid-Size Practices'}
                           </div>
                         </div>
-                        <span className="text-[#7BD5C2] text-sm transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">
+                        <span className="text-[#7BD5C2] text-[16px] transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">
                           {arrowChar}
                         </span>
                       </Link>
@@ -263,7 +263,7 @@ export function ProtoHeader() {
                     <div className="bg-[#09211D] border-t border-[#7BD5C2]/20 divide-y divide-[#7BD5C2]/12">
                       <Link
                         href="/calculators"
-                        className="w-full text-start px-5 py-3 hover:bg-[#0C2E2A] flex items-center justify-between text-[12px] text-[#7BD5C2] font-medium transition"
+                        className="w-full text-start px-5 py-3 hover:bg-[#0C2E2A] flex items-center justify-between text-[15px] text-[#7BD5C2] font-medium transition"
                       >
                         <span>{isAr ? 'حاسبات القيمة' : 'Value Calculators'}</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -274,14 +274,14 @@ export function ProtoHeader() {
                           setDropdownOpen(false);
                           openBooking();
                         }}
-                        className="w-full text-start px-5 py-3 hover:bg-[#0C2E2A] flex items-center justify-between text-[12px] text-[#E3EFEA] font-medium transition"
+                        className="w-full text-start px-5 py-3 hover:bg-[#0C2E2A] flex items-center justify-between text-[15px] text-[#E3EFEA] font-medium transition"
                       >
                         <span>{isAr ? 'احجز مكالمة Zoom' : 'Book a Zoom Call'}</span>
                         <Calendar className="w-3.5 h-3.5 text-[#7BD5C2]" />
                       </button>
                       <a
                         href={membersLoginUrl}
-                        className="w-full text-start px-5 py-3 hover:bg-[#0C2E2A] flex items-center justify-between text-[12px] text-[#F5F7F5] transition"
+                        className="w-full text-start px-5 py-3 hover:bg-[#0C2E2A] flex items-center justify-between text-[15px] text-[#F5F7F5] transition"
                       >
                         <span>{isAr ? 'دخول الأعضاء' : 'Members Login'}</span>
                         <LogIn className="w-3.5 h-3.5 text-[#7BD5C2]" />
@@ -320,12 +320,12 @@ export function ProtoHeader() {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`flex items-center justify-between w-full text-start py-3.5 text-[14px] transition ${
+                      className={`flex items-center justify-between w-full text-start py-3.5 text-[17.5px] transition ${
                         active ? 'text-[#7BD5C2] font-semibold' : 'text-[#E3EFEA] hover:text-[#7BD5C2]'
                       }`}
                     >
                       <span>{isAr ? item.ar : item.en}</span>
-                      <span className="mono-label text-[10px] text-[#7BD5C2]/60">
+                      <span className="mono-label text-[14px] text-[#7BD5C2]/60">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                     </Link>
@@ -334,7 +334,7 @@ export function ProtoHeader() {
                 <div className="pt-4">
                   <a
                     href={membersLoginUrl}
-                    className="flex items-center justify-between w-full text-start px-4 py-3 rounded-[2px] text-[13px] font-semibold text-[#F5F7F5] border border-[#7BD5C2]/40 bg-[#0C2E2A] hover:border-[#7BD5C2] transition"
+                    className="flex items-center justify-between w-full text-start px-4 py-3 rounded-[2px] text-[15px] font-semibold text-[#F5F7F5] border border-[#7BD5C2]/40 bg-[#0C2E2A] hover:border-[#7BD5C2] transition"
                   >
                     <span>{isAr ? 'بوابة الأعضاء — تسجيل الدخول' : 'Members Portal Login'}</span>
                     <LogIn className="w-4 h-4 text-[#7BD5C2]" />

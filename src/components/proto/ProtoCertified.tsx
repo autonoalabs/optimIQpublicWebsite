@@ -266,14 +266,14 @@ export function ProtoCertified() {
           <div className="space-y-3 max-w-3xl">
             <div className="flex items-center gap-3">
               <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+              <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'الركائز الأربع' : 'Four Foundations'}
               </span>
             </div>
             <h2 className="serif-brand text-3xl sm:text-[2.6rem] font-normal text-[#061A17]">
               {isAr ? 'أربع ركائز نفحصها بدقة.' : 'Four Foundations We Examine.'}
             </h2>
-            <p className="text-[15px] text-[#47615A]">
+            <p className="text-[16.5px] text-[#47615A]">
               {isAr
                 ? 'يُقيّم كل محور بصورة موضوعية وتقديرية: نظامنا ينظّم الأدلة، ومراجعون متمرّسون يتخذون القرار النهائي.'
                 : 'Each foundation is assessed objectively and subjectively: our system organises the evidence, and experienced reviewers make the final call.'}
@@ -289,7 +289,7 @@ export function ProtoCertified() {
                 <h3 className="serif-brand text-xl text-[#061A17] font-normal">
                   {isAr ? q.ar : q.en}
                 </h3>
-                <p className="text-[13.5px] text-[#47615A] leading-relaxed">
+                <p className="text-[16.5px] text-[#47615A] leading-relaxed">
                   {isAr ? q.subAr : q.subEn}
                 </p>
               </EditorialReveal>
@@ -303,7 +303,7 @@ export function ProtoCertified() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex items-center gap-3">
             <span className="w-5 h-[2px] bg-[#7BD5C2] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#F4FBF9]">
+              <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#F4FBF9]">
               {isAr ? 'أربع مراحل. دون اختصارات.' : 'Four Stages. No Shortcuts.'}
             </span>
           </div>
@@ -328,7 +328,7 @@ export function ProtoCertified() {
                   className="space-y-3"
                 >
                   <span
-                    className={`inline-flex w-7 h-7 items-center justify-center rounded-full mono-label text-[10px] ${
+                    className={`inline-flex w-7 h-7 items-center justify-center rounded-full mono-label text-[14px] ${
                       i === 3
                         ? 'bg-[#7BD5C2] text-[#061A17] font-semibold'
                         : 'bg-[#061A17] border border-[#7BD5C2]/60 text-[#7BD5C2]'
@@ -339,7 +339,7 @@ export function ProtoCertified() {
                   <div className="serif-brand text-xl text-[#F5F7F5] font-normal">
                     {isAr ? step.ar : step.en}
                   </div>
-                  <div className="text-[12.5px] text-[#9EB9B0]">
+                  <div className="text-[15.5px] text-[#9EB9B0]">
                     {isAr ? step.subAr : step.subEn}
                   </div>
                 </motion.div>
@@ -355,7 +355,7 @@ export function ProtoCertified() {
           <EditorialReveal className="max-w-2xl space-y-3">
             <div className="flex items-center gap-3">
               <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+              <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'أربعة مستويات' : 'Four Levels'}
               </span>
             </div>
@@ -363,7 +363,7 @@ export function ProtoCertified() {
               {isAr ? 'أربعة مستويات.' : 'Four Levels.'}{' '}
               {!isAr && <em className="italic text-[#1E6C5D]">Earned in Order.</em>}
             </h2>
-            <p className="text-[15px] text-[#47615A]">
+            <p className="text-[16.5px] text-[#47615A]">
               {isAr
                 ? 'اختر أي مستوى لاستعراض طبيعة المسؤولية والأعمال المرتبطة به.'
                 : 'Select any level to view the scope of responsibility and delivered work it reflects.'}
@@ -393,7 +393,7 @@ export function ProtoCertified() {
                     )}
                     <div className="flex items-baseline gap-4">
                       <span
-                        className={`mono-label text-[10px] ${
+                        className={`mono-label text-[14px] ${
                           isSelected ? 'text-[#1E6C5D] font-semibold' : 'text-[#2E8C77]'
                         }`}
                       >
@@ -403,7 +403,7 @@ export function ProtoCertified() {
                         {isAr ? lv.nameAr : lv.nameEn}
                       </span>
                     </div>
-                    <span className="text-[12px] opacity-80">{isAr ? lv.shortAr : lv.shortEn}</span>
+                    <span className="text-[15px] opacity-80">{isAr ? lv.shortAr : lv.shortEn}</span>
                   </button>
                 );
               })}
@@ -421,24 +421,24 @@ export function ProtoCertified() {
                     className="space-y-6"
                   >
                     <div className="space-y-3">
-                      <div className="mono-label text-[10px] text-[#1E6C5D]">
+                      <div className="mono-label text-[14px] text-[#1E6C5D]">
                         {active.numeral} · {isAr ? active.shortAr : active.shortEn}
                       </div>
                       <h3 className="serif-brand text-4xl sm:text-5xl font-normal text-[#061A17]">
                         {isAr ? active.nameAr : active.nameEn}
                       </h3>
-                      <p className="text-[17px] text-[#061A17] font-medium">
+                      <p className="text-[18.5px] text-[#061A17] font-medium">
                         {isAr ? active.descAr : active.descEn}
                       </p>
                     </div>
 
                     <div className="border-t border-b border-[#B8C8C2] py-5 space-y-3">
-                      <div className="mono-label text-[10px] text-[#1E6C5D]">
+                      <div className="mono-label text-[14px] text-[#1E6C5D]">
                         {isAr
                           ? 'ملخص مستوى المسؤولية'
                           : 'Level scope & profile'}
                       </div>
-                      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-[13.5px]">
+                      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-[16.5px]">
                         {[
                           [isAr ? 'الخبرة الإجمالية' : 'Experience', isAr ? active.experienceAr : active.experienceEn],
                           [isAr ? 'الخبرة الاستشارية' : 'Consulting', isAr ? active.consultingAr : active.consultingEn],
@@ -447,7 +447,7 @@ export function ProtoCertified() {
                           [isAr ? 'الدور المعتاد' : 'Role', isAr ? active.roleAr : active.roleEn],
                         ].map(([label, val]) => (
                           <div key={label}>
-                            <div className="mono-label text-[9px] text-[#47615A] mb-0.5">{label}</div>
+                            <div className="mono-label text-[13.5px] text-[#47615A] mb-0.5">{label}</div>
                             <div className="font-semibold text-[#061A17]">{val}</div>
                           </div>
                         ))}
@@ -456,7 +456,7 @@ export function ProtoCertified() {
 
                     <Link
                       href="/for-consultants#form"
-                      className="btn-deep-teal rounded-[2px] px-7 py-3.5 text-[13px] inline-flex items-center min-h-[48px]"
+                      className="btn-deep-teal rounded-[2px] px-7 py-3.5 text-[16px] inline-flex items-center min-h-[48px]"
                     >
                       {isAr ? 'ابدأ رحلة الاعتماد ←' : 'Begin Your Certification →'}
                     </Link>
@@ -493,7 +493,7 @@ export function ProtoCertified() {
               {isAr ? 'لماذا تبقى المنهجية سرية؟' : 'Why the Method Stays'}{' '}
               {!isAr && <em className="italic text-[#9FE7D6]">Confidential.</em>}
             </h2>
-            <p className="text-[15.5px] sm:text-[16px] text-[#C6DCD5] leading-[1.72]">
+            <p className="text-[17.5px] sm:text-[18px] text-[#C6DCD5] leading-[1.72]">
               {isAr
                 ? 'المعيار صارم وليس مصمماً ليكون سهلاً. نحتفظ بتفاصيل المنهجية سرية لضمان عدالتها ومصداقيتها للجميع.'
                 : 'The OptimIQ standard is rigorous and not designed to be easy. We keep the exact method confidential so it stays fair and trusted.'}
@@ -512,8 +512,8 @@ export function ProtoCertified() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 border-t border-[#C6D4CE] pt-10">
             {elig.map(([h, p]) => (
               <div key={h} className="space-y-2">
-                <h3 className="inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.015em] text-[#061A17]"><span className="w-4 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" /><span>{h}</span></h3>
-                <p className="text-[14.5px] text-[#061A17] leading-relaxed">{p}</p>
+                <h3 className="inline-flex items-center gap-2.5 text-[16.5px] font-semibold tracking-[-0.015em] text-[#061A17]"><span className="w-4 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" /><span>{h}</span></h3>
+                <p className="text-[16px] text-[#061A17] leading-relaxed">{p}</p>
               </div>
             ))}
           </div>
@@ -535,13 +535,13 @@ export function ProtoCertified() {
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Link
               href="/for-consultants#form"
-              className="btn-mint rounded-[2px] px-7 py-3.5 text-[13px] min-h-[48px] inline-flex items-center"
+              className="btn-mint rounded-[2px] px-7 py-3.5 text-[16px] min-h-[48px] inline-flex items-center"
             >
               {isAr ? 'ابدأ رحلة الاعتماد' : 'Begin Your Certification'}
             </Link>
             <Link
               href="/contact"
-              className="btn-outline-mint rounded-[2px] px-7 py-3.5 text-[13px] min-h-[48px] inline-flex items-center"
+              className="btn-outline-mint rounded-[2px] px-7 py-3.5 text-[16px] min-h-[48px] inline-flex items-center"
             >
               {isAr ? 'تحدث إلى فريقنا' : 'Talk to Our Team'}
             </Link>

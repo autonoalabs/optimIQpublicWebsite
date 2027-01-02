@@ -213,7 +213,7 @@ export function ProtoClients() {
           <EditorialReveal className="max-w-2xl space-y-3">
             <div className="flex items-center gap-3">
               <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+              <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'لماذا التكلفة أقل' : 'Why It Costs Less'}
               </span>
             </div>
@@ -223,7 +223,7 @@ export function ProtoClients() {
                 {isAr ? 'لا مقابل النفقات الإدارية.' : 'Not Overhead.'}
               </em>
             </h2>
-            <p className="text-[15px] text-[#47615A]">
+            <p className="text-[16.5px] text-[#47615A]">
               {isAr
                 ? 'قارن طبقات الشركات التقليدية مع فريق تصمّمه بنفسك حسب احتياج مشروعك.'
                 : 'Compare traditional multi-layer firm billing with a team built strictly around your work.'}
@@ -237,7 +237,7 @@ export function ProtoClients() {
                 <h3 className="serif-brand text-2xl font-normal text-[#061A17] mb-1">
                   {isAr ? 'الشركات العالمية والكبيرة والمتخصصة' : 'Big Four, large and boutique firms'}
                 </h3>
-                <p className="text-[14px] text-[#47615A]">
+                <p className="text-[17.5px] text-[#47615A]">
                   {isAr ? 'تدفع مقابل كل طبقة فوق العمل الفعلي.' : 'You pay for every layer above the work.'}
                 </p>
               </div>
@@ -247,21 +247,21 @@ export function ProtoClients() {
                   <div
                     key={title}
                     style={{ width }}
-                    className={`px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[13.5px] border ${
+                    className={`px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[16.5px] border ${
                       idx === 4
                         ? 'bg-[#061A17] text-[#F5F7F5] border-[#061A17]'
                         : 'bg-white text-[#061A17] border-[#C6D4CE]'
                     }`}
                   >
                     <strong>{title}</strong>
-                    <span className={`mono-label text-[9.5px] ${idx === 4 ? 'text-[#7BD5C2]' : 'text-[#5B7069]'}`}>
+                    <span className={`mono-label text-[13.5px] ${idx === 4 ? 'text-[#7BD5C2]' : 'text-[#5B7069]'}`}>
                       {adds}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="border-s-2 border-[#B4443C] bg-[#F7EFEA] px-3.5 py-3 text-[13px] text-[#6E3E2E]">
+              <div className="border-s-2 border-[#B4443C] bg-[#F7EFEA] px-3.5 py-3 text-[16px] text-[#6E3E2E]">
                 <strong>{isAr ? 'النفقات الإدارية الإضافية: ' : 'Business overheads underneath: '}</strong>
                 {isAr
                   ? 'المكاتب، العلامة والتسويق، فرق الدعم، الطيران والفنادق.'
@@ -269,7 +269,7 @@ export function ProtoClients() {
               </div>
 
               <div className="mt-auto pt-3 space-y-2">
-                <div className="flex justify-between mono-label text-[10px] text-[#47615A]">
+                <div className="flex justify-between mono-label text-[14px] text-[#47615A]">
                   <span>{isAr ? 'الفاتورة التقديرية التقليدية' : 'Illustrative bill'}</span>
                   <span className="text-[#B4443C] font-semibold">{isAr ? 'مرتفعة' : 'Layers + Overheads'}</span>
                 </div>
@@ -285,7 +285,7 @@ export function ProtoClients() {
                 <h3 className="serif-brand text-2xl font-normal text-[#F5F7F5] mb-1">
                   {isAr ? 'OptimIQ: ادفع مقابل الفريق الذي تحتاجه' : 'OptimIQ: You pay for the team you need'}
                 </h3>
-                <p className="text-[14px] text-[#9FE7D6]">
+                <p className="text-[17.5px] text-[#9FE7D6]">
                   {totalExperts === 0
                     ? isAr
                       ? 'ابدأ من الصفر. أضف فقط من تحتاج إليه.'
@@ -302,10 +302,10 @@ export function ProtoClients() {
                   return (
                     <div key={row.key} className="py-3.5 flex items-center justify-between gap-4">
                       <div>
-                        <div className="text-[14.5px] font-semibold text-[#F5F7F5]">
+                        <div className="text-[16px] font-semibold text-[#F5F7F5]">
                           {isAr ? row.labelAr : row.labelEn}
                         </div>
-                        <div className="text-[12.5px] text-[#9EB9B0]">
+                        <div className="text-[15.5px] text-[#9EB9B0]">
                           {isAr ? row.noteAr : row.noteEn}
                         </div>
                       </div>
@@ -321,7 +321,7 @@ export function ProtoClients() {
                         >
                           −
                         </button>
-                        <span className="min-w-[24px] text-center font-semibold text-[16px] tabular-nums">
+                        <span className="min-w-[24px] text-center font-semibold text-[18px] tabular-nums">
                           {val}
                         </span>
                         <button
@@ -343,7 +343,7 @@ export function ProtoClients() {
 
               <div className="min-h-[26px] flex flex-wrap gap-1.5 items-center">
                 {totalExperts === 0 ? (
-                  <span className="text-[13px] text-[#9FE7D6]">
+                  <span className="text-[16px] text-[#9FE7D6]">
                     {isAr ? 'ابدأ من الصفر. أضف فقط من تحتاج إليه.' : 'Start with zero. Add only who you need.'}
                   </span>
                 ) : (
@@ -351,7 +351,7 @@ export function ProtoClients() {
                     <span
                       key={idx}
                       aria-hidden="true"
-                      className="w-5 h-5 rounded-[2px] bg-[#7BD5C2] text-[#061A17] inline-grid place-items-center text-[9px] font-bold"
+                      className="w-5 h-5 rounded-[2px] bg-[#7BD5C2] text-[#061A17] inline-grid place-items-center text-[13.5px] font-bold"
                     >
                       ■
                     </span>
@@ -367,13 +367,13 @@ export function ProtoClients() {
                 ].map((label) => (
                   <div key={label} className="p-3 text-center">
                     <div className="serif-brand text-2xl text-[#7BD5C2] leading-none">0</div>
-                    <div className="text-[11px] text-[#9EB9B0] mt-1">{label}</div>
+                    <div className="text-[14.5px] text-[#9EB9B0] mt-1">{label}</div>
                   </div>
                 ))}
               </div>
 
               <div className="space-y-2">
-                <div className="flex justify-between mono-label text-[10px] text-[#9EB9B0]">
+                <div className="flex justify-between mono-label text-[14px] text-[#9EB9B0]">
                   <span>{isAr ? 'تنمو الفاتورة فقط مع الخبراء الذين تضيفهم' : 'Bill grows only with the experts you add'}</span>
                   <span className="text-[#7BD5C2]">{totalExperts} / 18</span>
                 </div>
@@ -390,7 +390,7 @@ export function ProtoClients() {
                     style={{ width: `${Math.min(100, Math.round((totalExperts / 18) * 100))}%` }}
                   />
                 </div>
-                <p className="text-[12.5px] text-[#C6DCD5] pt-1">
+                <p className="text-[15.5px] text-[#C6DCD5] pt-1">
                   {isAr
                     ? 'في الشركة الكبرى يأتي نفس الفريق مع 4 طبقات قيادة إضافة إلى المكاتب والعلامة والسفر.'
                     : 'At a big firm, the same team would come with 4 leadership layers plus offices, brand and travel.'}
@@ -400,7 +400,7 @@ export function ProtoClients() {
           </div>
 
           <div className="space-y-4">
-            <div className="inline-flex items-center gap-2.5 text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+            <div className="inline-flex items-center gap-2.5 text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
               <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
               <span>{isAr ? 'ميزة OptimIQ' : 'The OptimIQ advantage'}</span>
             </div>
@@ -411,9 +411,9 @@ export function ProtoClients() {
                 ['03', isAr ? 'في الموقع أو عن بُعد' : 'On-site or remote', isAr ? 'اتفاق مرن ومسبق يناسب طبيعة العمل.' : 'Local presence on-site, global specialists where needed.'],
               ].map(([n, h, p]) => (
                 <div key={n} className="space-y-2">
-                  <span className="mono-label text-[10px] text-[#2E8C77]">{n}</span>
+                  <span className="mono-label text-[14px] text-[#2E8C77]">{n}</span>
                   <h3 className="serif-brand text-2xl font-normal text-[#061A17]">{h}</h3>
-                  <p className="text-[14px] text-[#47615A]">{p}</p>
+                  <p className="text-[17.5px] text-[#47615A]">{p}</p>
                 </div>
               ))}
             </div>
@@ -430,14 +430,14 @@ export function ProtoClients() {
           <EditorialReveal className="max-w-2xl space-y-3">
             <div className="flex items-center gap-3">
               <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+              <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'حاسبة القيمة' : 'Value Calculator'}
               </span>
             </div>
             <h2 className="serif-brand text-3xl sm:text-[2.7rem] leading-[1.08] font-normal text-[#061A17]">
               {isAr ? 'كم يكلّفك مشروعك القادم فعلياً؟' : 'What Is Your Next Project Really Costing You?'}
             </h2>
-            <p className="text-[15px] text-[#47615A]">
+            <p className="text-[16.5px] text-[#47615A]">
               {isAr ? 'ثلاثة أسئلة. رقم واضح واحد.' : 'Three questions. One clear number.'}
             </p>
           </EditorialReveal>
@@ -469,14 +469,14 @@ export function ProtoClients() {
               ].map(([idx, h, p], i) => (
                 <div key={idx} className="space-y-3">
                   <span
-                    className={`inline-flex w-7 h-7 rounded-full items-center justify-center mono-label text-[10px] ${
+                    className={`inline-flex w-7 h-7 rounded-full items-center justify-center mono-label text-[14px] ${
                       i === 3 ? 'bg-[#7BD5C2] text-[#061A17] font-semibold' : 'bg-[#061A17] text-[#F5F7F5]'
                     }`}
                   >
                     {idx}
                   </span>
                   <div className="serif-brand text-xl text-[#061A17] font-normal">{h}</div>
-                  <p className="text-[13px] text-[#47615A]">{p}</p>
+                  <p className="text-[16px] text-[#47615A]">{p}</p>
                 </div>
               ))}
             </div>
@@ -484,7 +484,7 @@ export function ProtoClients() {
           <button
             type="button"
             onClick={() => openFilm('Corporate Film 2 · The Right Expert, Without the Big-Firm Bill · 2 min')}
-            className="btn-outline-teal rounded-[2px] px-6 py-3 text-[13px] min-h-[44px]"
+            className="btn-outline-teal rounded-[2px] px-6 py-3 text-[16px] min-h-[44px]"
           >
             {isAr ? '▶ شاهد الشرح في دقيقتين' : '▶ Watch the 2-minute explainer'}
           </button>
@@ -498,7 +498,7 @@ export function ProtoClients() {
             <div className="space-y-3">
               <div className="flex items-center gap-3">
                 <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+              <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                   {isAr ? 'تسعة مجالات' : 'Nine Areas'}
                 </span>
               </div>
@@ -508,7 +508,7 @@ export function ProtoClients() {
                 {isAr && ' نتيجة واضحة واحدة.'}
               </h2>
             </div>
-            <span className="mono-label text-[10px] text-[#47615A]">
+            <span className="mono-label text-[14px] text-[#47615A]">
               {isAr ? 'اختر مجالك وسنضيفه للنموذج' : "Pick your area and we'll add it to your requirement"}
             </span>
           </div>
@@ -530,14 +530,14 @@ export function ProtoClients() {
                   }`}
                 >
                   <div className="flex items-baseline gap-3">
-                    <span className="mono-label text-[10px] text-[#2E8C77]">
+                    <span className="mono-label text-[14px] text-[#2E8C77]">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                     <span className={`serif-brand text-[20px] ${active ? 'font-medium' : 'font-normal'}`}>
                       {h} {active && '✓'}
                     </span>
                   </div>
-                  <p className="ps-7 text-[12px] text-[#5B7069] leading-relaxed">{p}</p>
+                  <p className="ps-7 text-[15px] text-[#5B7069] leading-relaxed">{p}</p>
                 </button>
               );
             })}
@@ -551,7 +551,7 @@ export function ProtoClients() {
           <EditorialReveal className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
             <div className="flex items-center gap-3">
               <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+              <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'نموذج المتطلبات' : 'Requirement Form'}
               </span>
             </div>
@@ -560,7 +560,7 @@ export function ProtoClients() {
                 ? 'اختصر رحلة البحث من أسابيع إلى أيام.'
                 : 'Reduce Your Search From Weeks to Days.'}
             </h2>
-            <p className="text-[15px] text-[#47615A] leading-[1.72]">
+            <p className="text-[16.5px] text-[#47615A] leading-[1.72]">
               {isAr
                 ? 'دقيقتان تقريباً. يرد أحد أعضاء فريقنا خلال يوم عمل واحد.'
                 : 'About 2 minutes. A member of our team replies within 1 business day.'}
@@ -582,7 +582,7 @@ export function ProtoClients() {
 
             <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
               <div>
-                <label htmlFor="c-fname" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+                <label htmlFor="c-fname" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'الاسم الكامل *' : 'Full name *'}
                 </label>
                 <input
@@ -596,7 +596,7 @@ export function ProtoClients() {
                 />
               </div>
               <div>
-                <label htmlFor="c-femail" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+                <label htmlFor="c-femail" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'البريد الإلكتروني للعمل *' : 'Work email *'}
                 </label>
                 <input
@@ -613,7 +613,7 @@ export function ProtoClients() {
 
             <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
               <div>
-                <label htmlFor="c-fphone" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+                <label htmlFor="c-fphone" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'رقم الهاتف / واتساب *' : 'Phone / WhatsApp *'}
                 </label>
                 <input
@@ -627,7 +627,7 @@ export function ProtoClients() {
                 />
               </div>
               <div>
-                <label htmlFor="c-forg" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+                <label htmlFor="c-forg" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'المؤسسة *' : 'Organization *'}
                 </label>
                 <input
@@ -643,7 +643,7 @@ export function ProtoClients() {
             </div>
 
             <fieldset className="space-y-2.5 border-0 p-0 m-0">
-              <legend className="block mono-label text-[10px] text-[#1E6C5D]">
+              <legend className="block mono-label text-[14px] text-[#1E6C5D]">
                 {isAr ? 'أحتاج إلى *' : 'I need *'}
               </legend>
               <div className="flex flex-wrap gap-x-6 gap-y-2 border-b border-[#B8C8C2]">
@@ -652,7 +652,7 @@ export function ProtoClients() {
                     key={n}
                     type="button"
                     onClick={() => setNeedType(n)}
-                    className={`pb-3 text-[13px] transition-colors border-b-2 -mb-px ${
+                    className={`pb-3 text-[16px] transition-colors border-b-2 -mb-px ${
                       needType === n
                         ? 'border-[#061A17] text-[#061A17] font-semibold'
                         : 'border-transparent text-[#47615A] hover:text-[#061A17]'
@@ -665,7 +665,7 @@ export function ProtoClients() {
             </fieldset>
 
             <div>
-              <label htmlFor="c-farea" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+              <label htmlFor="c-farea" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                 {isAr ? 'المجال' : 'Area'}
               </label>
               <select
@@ -684,7 +684,7 @@ export function ProtoClients() {
             </div>
 
             <div>
-              <label htmlFor="c-fsolve" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+              <label htmlFor="c-fsolve" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                 {isAr ? 'ما الذي تريد حله؟' : 'What do you want to solve?'}
               </label>
               <textarea
@@ -698,7 +698,7 @@ export function ProtoClients() {
             </div>
 
             <div className="space-y-2.5">
-              <label htmlFor="c-fest" className="flex items-start gap-3 cursor-pointer text-[14px] text-[#0C2E2A]">
+              <label htmlFor="c-fest" className="flex items-start gap-3 cursor-pointer text-[17.5px] text-[#0C2E2A]">
                 <input
                   id="c-fest"
                   type="checkbox"
@@ -713,14 +713,14 @@ export function ProtoClients() {
                 </span>
               </label>
               {includeEstimate && (
-                <div className="border-s-2 border-[#1E6C5D] ps-3 py-1 text-[13px] text-[#0C2E2A]" dir="ltr">
+                <div className="border-s-2 border-[#1E6C5D] ps-3 py-1 text-[16px] text-[#0C2E2A]" dir="ltr">
                   Budget {calcState.budgetLabel} · usual choice: {calcState.who} · {calcState.projectKind} · estimate: {calcState.range}
                 </div>
               )}
             </div>
 
             {errorMsg && (
-              <div role="alert" className="py-3 border-b border-red-400 text-red-900 text-xs font-semibold">
+              <div role="alert" className="py-3 border-b border-red-400 text-red-900 text-[14.5px] font-semibold">
                 {errorMsg}
               </div>
             )}
@@ -730,7 +730,7 @@ export function ProtoClients() {
                 type="submit"
                 disabled={submitting}
                 aria-busy={submitting}
-                className="btn-deep-teal rounded-[2px] px-8 py-4 text-[13px] disabled:opacity-60 inline-flex items-center gap-2 min-h-[48px]"
+                className="btn-deep-teal rounded-[2px] px-8 py-4 text-[16px] disabled:opacity-60 inline-flex items-center gap-2 min-h-[48px]"
               >
                 {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
                 <span>
@@ -739,7 +739,7 @@ export function ProtoClients() {
                     : isAr ? 'شاركنا متطلبات مشروعك' : 'Share Your Requirement'}
                 </span>
               </button>
-              <span className="text-[13px] text-[#47615A] flex flex-wrap items-center gap-2">
+              <span className="text-[16px] text-[#47615A] flex flex-wrap items-center gap-2">
                 <span>{isAr ? 'تفضل الحديث أولاً؟' : 'Prefer to talk first?'}</span>
                 <button
                   type="button"
@@ -793,7 +793,7 @@ export function ProtoClients() {
             <h2 className="serif-brand text-2xl sm:text-3xl font-normal text-[#061A17]">
               {isAr ? 'تريد الصورة الكاملة؟' : 'Want the Full Picture?'}
             </h2>
-            <p className="text-[14.5px] text-[#47615A]">
+            <p className="text-[16px] text-[#47615A]">
               {isAr
                 ? 'نماذج التسعير، وكيفية عمل المشاريع، ومثال توضيحي للتكلفة.'
                 : 'Pricing models, how engagements work and a worked cost example.'}
@@ -802,7 +802,7 @@ export function ProtoClients() {
           <button
             type="button"
             onClick={() => openGuide('client')}
-            className="btn-deep-teal rounded-[2px] px-6 py-3 text-[13px] min-h-[48px]"
+            className="btn-deep-teal rounded-[2px] px-6 py-3 text-[16px] min-h-[48px]"
           >
             {isAr ? 'افتح دليل العملاء' : 'Download the Client Guide'}
           </button>

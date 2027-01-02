@@ -26,11 +26,11 @@ export function ProtoFooter() {
                 </div>
                 <div className="flex flex-col">
                   <BrandWordmark className="text-[24px] leading-[1.08]" />
-                  <BrandTagline isAr={isAr} className="text-[10.5px] leading-[1.35] mt-1" />
+                  <BrandTagline isAr={isAr} className="text-[14px] leading-[1.35] mt-1" />
                 </div>
               </div>
             </div>
-            <p className="text-[13px] text-[#B8D0C8] max-w-sm leading-[1.7]">
+            <p className="text-[16px] text-[#B8D0C8] max-w-sm leading-[1.7]">
               {isAr
                 ? 'شبكة استشارية تربط المؤسسات في الخليج والعالم بمستشارين وخبراء استراتيجيين ومديري مشاريع وشركات استشارية موثّقين بالنتائج الفعلية.'
                 : 'A global advisory network connecting GCC and international organisations with pre-evaluated consultants, strategic advisors, project managers and boutique firms.'}
@@ -39,10 +39,10 @@ export function ProtoFooter() {
           </div>
 
           <div className="md:col-span-2 md:col-start-6 space-y-3">
-            <div className="inline-flex items-center gap-2 text-[14px] font-semibold tracking-[-0.01em] text-[#F4FBF9] pb-2 border-b border-[#7BD5C2]/20 w-full">
+            <div className="inline-flex items-center gap-2 text-[17.5px] font-semibold tracking-[-0.01em] text-[#F4FBF9] pb-2 border-b border-[#7BD5C2]/20 w-full">
               {isAr ? 'المسارات' : 'Pathways'}
             </div>
-            <ul className="space-y-2.5 text-[13px] text-[#C6DCD5]">
+            <ul className="space-y-2.5 text-[16px] text-[#C6DCD5]">
               <li>
                 <Link href="/for-clients" className="hover:text-[#7BD5C2] transition">
                   {isAr ? 'للعملاء' : 'For Clients'}
@@ -72,10 +72,10 @@ export function ProtoFooter() {
           </div>
 
           <div className="md:col-span-2 space-y-3">
-            <div className="inline-flex items-center gap-2 text-[14px] font-semibold tracking-[-0.01em] text-[#F4FBF9] pb-2 border-b border-[#7BD5C2]/20 w-full">
+            <div className="inline-flex items-center gap-2 text-[17.5px] font-semibold tracking-[-0.01em] text-[#F4FBF9] pb-2 border-b border-[#7BD5C2]/20 w-full">
               {isAr ? 'المؤسسة' : 'Institution'}
             </div>
-            <ul className="space-y-2.5 text-[13px] text-[#C6DCD5]">
+            <ul className="space-y-2.5 text-[16px] text-[#C6DCD5]">
               <li>
                 <Link href="/about" className="hover:text-[#7BD5C2] transition">
                   {isAr ? 'عن OptimIQ' : 'About OptimIQ'}
@@ -118,10 +118,10 @@ export function ProtoFooter() {
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <div className="inline-flex items-center gap-2 text-[14px] font-semibold tracking-[-0.01em] text-[#F4FBF9] pb-2 border-b border-[#7BD5C2]/20 w-full">
+            <div className="inline-flex items-center gap-2 text-[17.5px] font-semibold tracking-[-0.01em] text-[#F4FBF9] pb-2 border-b border-[#7BD5C2]/20 w-full">
               {isAr ? 'قنوات التواصل' : 'Direct Desks'}
             </div>
-            <div className="space-y-2 text-[12px] text-[#B8D0C8]">
+            <div className="space-y-2 text-[15px] text-[#B8D0C8]">
               <a
                 href={`mailto:${SITE_CONFIG.clientsEmail}`}
                 className="block hover:text-[#7BD5C2] transition break-all"
@@ -136,7 +136,7 @@ export function ProtoFooter() {
               >
                 {SITE_CONFIG.professionalsEmail}
               </a>
-              <div className="pt-2 text-[12px] font-medium text-[#F5F7F5]">
+              <div className="pt-2 text-[15px] font-medium text-[#F5F7F5]">
                 {isAr ? 'الهند · الإمارات · السعودية' : 'India · UAE · Saudi Arabia'}
               </div>
             </div>
@@ -152,12 +152,12 @@ export function ProtoFooter() {
           OptimIQ Consultus
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-4 pe-12 sm:pe-16 border-t border-[#7BD5C2]/15 text-[11px] text-[#8FB0A6]">
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-4 pe-12 sm:pe-16 border-t border-[#7BD5C2]/15 text-[14.5px] text-[#8FB0A6]">
           <div className="tabular-nums">
             © {new Date().getFullYear()} OptimIQ Consultus.{' '}
             {isAr ? 'جميع الحقوق محفوظة.' : 'All rights reserved.'}
           </div>
-          <div className="serif-brand italic text-[16px] text-[#7BD5C2]">
+          <div className="serif-brand italic text-[18px] text-[#7BD5C2]">
             {isAr ? 'مُثبَتٌ بالإنجاز، لا بالمظهر.' : 'Proven, Not Polished.'}
           </div>
         </div>

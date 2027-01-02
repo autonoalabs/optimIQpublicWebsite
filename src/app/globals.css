@@ -26,11 +26,14 @@
 
 html {
   background-color: var(--obsidian);
+  font-size: 16px;
 }
 
 body {
   margin: 0;
   font-family: var(--font-manrope), var(--font-ibm-arabic), system-ui, -apple-system, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
   background-color: var(--paper);
   color: var(--deep-teal);
   overflow-x: clip;
@@ -48,7 +51,8 @@ body {
 
 .mono-label {
   font-family: var(--font-plex-mono), var(--font-ibm-arabic), ui-monospace, monospace;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
+  font-weight: 500;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }

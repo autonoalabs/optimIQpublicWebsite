@@ -71,11 +71,11 @@ function CalcStepLabel({
     <>
       <span
         aria-hidden="true"
-        className="inline-flex items-center justify-center w-6 h-6 rounded-[2px] bg-[#061A17] text-[#7BD5C2] font-mono text-[10.5px] font-semibold tabular-nums flex-shrink-0"
+        className="inline-flex items-center justify-center w-6 h-6 rounded-[2px] bg-[#061A17] text-[#7BD5C2] font-mono text-[14px] font-semibold tabular-nums flex-shrink-0"
       >
         {num}
       </span>
-      <span className="text-[15px] sm:text-[16px] font-semibold tracking-[-0.015em] text-[#061A17] leading-snug">
+      <span className="text-[16.5px] sm:text-[18px] font-semibold tracking-[-0.015em] text-[#061A17] leading-snug">
         {text}
       </span>
     </>
@@ -111,7 +111,7 @@ function UnderlineControl<T extends string>({
             key={opt}
             type="button"
             onClick={() => onChange(opt)}
-            className={`relative pb-3 text-[13px] sm:text-[14px] whitespace-nowrap transition-colors ${
+            className={`relative pb-3 text-[16px] sm:text-[17.5px] whitespace-nowrap transition-colors ${
               active
                 ? 'text-[#061A17] font-semibold'
                 : 'text-[#47615A] hover:text-[#061A17]'
@@ -190,7 +190,7 @@ export function ConceptNoteGate({ kind }: { kind: 'Clients' | 'Consultants' | 'F
       <div className="flex-1 min-w-[240px] space-y-2">
         <label
           htmlFor={`cn-${kind}`}
-          className="inline-flex items-center gap-2.5 text-[15px] sm:text-[16px] font-semibold tracking-[-0.015em] text-[#061A17] cursor-pointer"
+          className="inline-flex items-center gap-2.5 text-[16.5px] sm:text-[18px] font-semibold tracking-[-0.015em] text-[#061A17] cursor-pointer"
         >
           <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
           <span>
@@ -213,21 +213,21 @@ export function ConceptNoteGate({ kind }: { kind: 'Clients' | 'Consultants' | 'F
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="btn-deep-teal rounded-[2px] px-7 py-3.5 text-[13px] min-h-[48px] disabled:opacity-60"
+        className="btn-deep-teal rounded-[2px] px-7 py-3.5 text-[16px] min-h-[48px] disabled:opacity-60"
       >
         {status === 'sending'
           ? isAr ? 'جارٍ الإرسال...' : 'Sending...'
           : isAr ? 'أرسل لي المذكرة' : 'Send Me the Note'}
       </button>
       {status === 'ok' && (
-        <p role="status" className="w-full text-[13.5px] text-[#1E6C5D] font-semibold">
+        <p role="status" className="w-full text-[16.5px] text-[#1E6C5D] font-semibold">
           {isAr
             ? 'شكراً لك. تم تسجيل طلبك وسيصلك التواصل خلال يوم عمل واحد.'
             : 'Thank you. Your request has been recorded and our team will follow up within 1 business day.'}
         </p>
       )}
       {status === 'err' && (
-        <p role="alert" className="w-full text-[13.5px] text-[#7A3530] font-semibold">
+        <p role="alert" className="w-full text-[16.5px] text-[#7A3530] font-semibold">
           {isAr ? 'يرجى إدخال بريد إلكتروني صحيح.' : 'Please enter a valid work email address.'}
         </p>
       )}
@@ -326,7 +326,7 @@ export function ProtoClientCalculator({
               onChange={(e) => setBudgetSlider(Number(e.target.value))}
               style={sliderFillStyle(budgetSlider, 0, 100, isAr)}
             />
-            <div className="flex justify-between mono-label text-[10px] text-[#47615A]" dir="ltr">
+            <div className="flex justify-between mono-label text-[14px] text-[#47615A]" dir="ltr">
               <span>$50K</span>
               <span>$5M</span>
             </div>
@@ -364,7 +364,7 @@ export function ProtoClientCalculator({
         <div className="lg:col-span-5 surface-dark p-8 sm:p-11 flex flex-col justify-between space-y-8" aria-live="polite">
           <div className="space-y-6">
             <div className="pb-4 border-b border-[#7BD5C2]/20">
-              <span className="mono-label text-[10px] text-[#7BD5C2]">
+              <span className="mono-label text-[14px] text-[#7BD5C2]">
                 {isAr
                   ? `في مشروع ${projectKind} بميزانية ${budgetLabel} مع ${who}:`
                   : `On a ${budgetLabel} ${projectKind.toLowerCase()} project with a ${who.toLowerCase()}:`}
@@ -378,7 +378,7 @@ export function ProtoClientCalculator({
                   className="serif-brand text-4xl sm:text-[3.3rem] leading-[1.02] font-normal text-[#F5F7F5]"
                 />
               </div>
-              <p className="text-[14.5px] text-[#C6DCD5]">
+              <p className="text-[16px] text-[#C6DCD5]">
                 {isAr ? 'قيمة يمكنك الاحتفاظ بها في هذا المشروع' : 'value you could keep on this project'}
               </p>
             </div>
@@ -387,7 +387,7 @@ export function ProtoClientCalculator({
           <div className="space-y-3 pt-4 border-t border-[#7BD5C2]/15">
             <Link
               href={ctaHref}
-              className="btn-mint rounded-[2px] w-full py-3.5 text-[13px] text-center block min-h-[48px]"
+              className="btn-mint rounded-[2px] w-full py-3.5 text-[16px] text-center block min-h-[48px]"
             >
               {isAr ? 'شاركنا متطلبات مشروعك' : 'Share Your Requirement'}
             </Link>
@@ -395,12 +395,12 @@ export function ProtoClientCalculator({
               <button
                 type="button"
                 onClick={() => openGuide('client')}
-                className="btn-outline-mint rounded-[2px] w-full py-3 text-[12.5px] min-h-[44px]"
+                className="btn-outline-mint rounded-[2px] w-full py-3 text-[15.5px] min-h-[44px]"
               >
                 {isAr ? 'احصل على المذكرة المفاهيمية' : 'Get the Concept Note'}
               </button>
             )}
-            <p className="text-[11px] text-[#8FB0A6] text-center">
+            <p className="text-[14.5px] text-[#8FB0A6] text-center">
               {isAr
                 ? 'نطاق استرشادي من نموذج المقارنة المرجعية لـ OptimIQ. ليس عرض سعر أو ضماناً.'
                 : "Illustrative range from OptimIQ's benchmark model. Not a quote or guarantee."}
@@ -530,7 +530,7 @@ export function ProtoConsultantCalculator({
               onChange={(e) => setYears(Number(e.target.value))}
               style={sliderFillStyle(years, 3, 35, isAr)}
             />
-            <div className="flex justify-between mono-label text-[10px] text-[#47615A]" dir="ltr">
+            <div className="flex justify-between mono-label text-[14px] text-[#47615A]" dir="ltr">
               <span>3</span>
               <span>35</span>
             </div>
@@ -557,7 +557,7 @@ export function ProtoConsultantCalculator({
               onChange={(e) => setDays(Number(e.target.value))}
               style={sliderFillStyle(days, 0, 220, isAr)}
             />
-            <div className="flex justify-between mono-label text-[10px] text-[#47615A]" dir="ltr">
+            <div className="flex justify-between mono-label text-[14px] text-[#47615A]" dir="ltr">
               <span>0</span>
               <span>220</span>
             </div>
@@ -584,7 +584,7 @@ export function ProtoConsultantCalculator({
               onChange={(e) => setRate(Number(e.target.value))}
               style={sliderFillStyle(rate, 200, 3000, isAr)}
             />
-            <div className="flex justify-between mono-label text-[10px] text-[#47615A]" dir="ltr">
+            <div className="flex justify-between mono-label text-[14px] text-[#47615A]" dir="ltr">
               <span>$200</span>
               <span>$3,000</span>
             </div>
@@ -594,7 +594,7 @@ export function ProtoConsultantCalculator({
         <div className="lg:col-span-5 surface-dark p-8 sm:p-11 flex flex-col justify-between space-y-8" aria-live="polite">
           <div className="space-y-6">
             <div className="pb-4 border-b border-[#7BD5C2]/20">
-              <span className="mono-label text-[10px] text-[#7BD5C2]">
+              <span className="mono-label text-[14px] text-[#7BD5C2]">
                 {isAr ? `بناءً على ${days} يوماً مفوتراً العام الماضي` : `With ${days} billed days last year`}
               </span>
             </div>
@@ -606,12 +606,12 @@ export function ProtoConsultantCalculator({
                   className="serif-brand text-4xl sm:text-[3.3rem] leading-[1.02] font-normal text-[#F5F7F5]"
                 />
               </div>
-              <p className="text-[14.5px] text-[#C6DCD5]">
+              <p className="text-[16px] text-[#C6DCD5]">
                 {isAr ? 'سنوياً كعائد إضافي محتمل' : 'a year you could add'}
               </p>
             </div>
 
-            <div className="border-t border-[#7BD5C2]/15 pt-4 flex justify-between text-[13px]">
+            <div className="border-t border-[#7BD5C2]/15 pt-4 flex justify-between text-[16px]">
               <span className="text-[#B8D0C8]">{isAr ? 'مستوى البداية' : 'Start level'}</span>
               <span className="font-semibold text-[#7BD5C2]">{startLevel}</span>
             </div>
@@ -620,7 +620,7 @@ export function ProtoConsultantCalculator({
           <div className="space-y-3">
             <Link
               href={ctaHref}
-              className="btn-mint rounded-[2px] w-full py-3.5 text-[13px] text-center block min-h-[48px]"
+              className="btn-mint rounded-[2px] w-full py-3.5 text-[16px] text-center block min-h-[48px]"
             >
               {isAr ? 'قدّم طلبك في دقيقتين' : 'Apply in 2 Minutes'}
             </Link>
@@ -628,12 +628,12 @@ export function ProtoConsultantCalculator({
               <button
                 type="button"
                 onClick={() => openGuide('consultant')}
-                className="btn-outline-mint rounded-[2px] w-full py-3 text-[12.5px] min-h-[44px]"
+                className="btn-outline-mint rounded-[2px] w-full py-3 text-[15.5px] min-h-[44px]"
               >
                 {isAr ? 'احصل على المذكرة المفاهيمية' : 'Get the Concept Note'}
               </button>
             )}
-            <p className="text-[11px] text-[#8FB0A6] text-center">
+            <p className="text-[14.5px] text-[#8FB0A6] text-center">
               {isAr
                 ? 'نطاق استرشادي من نموذج المقارنة المرجعية لـ OptimIQ. ليس عرض سعر أو ضماناً.'
                 : "Illustrative range from OptimIQ's benchmark model. Not a quote or guarantee."}
@@ -652,15 +652,15 @@ export function ProtoConsultantCalculator({
                     levelIndex === i ? 'bg-[#061A17]' : levelIndex > i ? 'bg-[#2E8C77]' : 'bg-[#B8C8C2]'
                   }`}
                 />
-                <div className="mono-label text-[10px] text-[#1E6C5D]">0{i + 1}</div>
+                <div className="mono-label text-[14px] text-[#1E6C5D]">0{i + 1}</div>
                 <div className={`serif-brand text-2xl font-normal ${levelIndex === i ? 'text-[#061A17] font-medium' : 'text-[#47615A]'}`}>
                   {name}
                 </div>
-                <p className="text-[13px] text-[#47615A]">{desc}</p>
+                <p className="text-[16px] text-[#47615A]">{desc}</p>
               </div>
             ))}
           </div>
-          <p className="mt-5 mono-label text-[10px] text-[#47615A]">
+          <p className="mt-5 mono-label text-[14px] text-[#47615A]">
             {isAr
               ? 'مستويات المسار المهني · النتائج المسلَّمة ترتقي بمستواك'
               : 'Career levels · Delivered results move you up'}
@@ -771,7 +771,7 @@ export function ProtoFirmCalculator({
               onChange={(e) => setPractitioners(Number(e.target.value))}
               style={sliderFillStyle(practitioners, 2, 200, isAr)}
             />
-            <div className="flex justify-between mono-label text-[10px] text-[#47615A]" dir="ltr">
+            <div className="flex justify-between mono-label text-[14px] text-[#47615A]" dir="ltr">
               <span>2</span>
               <span>200</span>
             </div>
@@ -797,7 +797,7 @@ export function ProtoFirmCalculator({
               onChange={(e) => setLost(Number(e.target.value))}
               style={sliderFillStyle(lost, 0, 40, isAr)}
             />
-            <div className="flex justify-between mono-label text-[10px] text-[#47615A]" dir="ltr">
+            <div className="flex justify-between mono-label text-[14px] text-[#47615A]" dir="ltr">
               <span>0</span>
               <span>40</span>
             </div>
@@ -823,7 +823,7 @@ export function ProtoFirmCalculator({
               onChange={(e) => setValueSlider(Number(e.target.value))}
               style={sliderFillStyle(valueSlider, 0, 100, isAr)}
             />
-            <div className="flex justify-between mono-label text-[10px] text-[#47615A]" dir="ltr">
+            <div className="flex justify-between mono-label text-[14px] text-[#47615A]" dir="ltr">
               <span>$25K</span>
               <span>$2.5M</span>
             </div>
@@ -847,7 +847,7 @@ export function ProtoFirmCalculator({
         <div className="lg:col-span-5 surface-dark p-8 sm:p-11 flex flex-col justify-between space-y-8" aria-live="polite">
           <div className="space-y-6">
             <div className="pb-4 border-b border-[#7BD5C2]/20">
-              <span className="mono-label text-[10px] text-[#7BD5C2]">
+              <span className="mono-label text-[14px] text-[#7BD5C2]">
                 {isAr
                   ? `فات شركتك العام الماضي نحو ${missedLabel} من الأعمال.`
                   : `Last year your firm missed about ${missedLabel} of work.`}
@@ -861,12 +861,12 @@ export function ProtoFirmCalculator({
                   className="serif-brand text-4xl sm:text-[3.3rem] leading-[1.02] font-normal text-[#F5F7F5]"
                 />
               </div>
-              <p className="text-[14.5px] text-[#C6DCD5]">
+              <p className="text-[16px] text-[#C6DCD5]">
                 {isAr ? 'سنوياً يمكن استعادتها · $0 تكلفة رواتب إضافية' : 'a year you could win back · $0 extra salary cost'}
               </p>
             </div>
 
-            <div className="border-t border-[#7BD5C2]/15 pt-4 flex justify-between text-[13px]">
+            <div className="border-t border-[#7BD5C2]/15 pt-4 flex justify-between text-[16px]">
               <span className="text-[#B8D0C8]">{isAr ? 'مشاريع إضافية' : 'Extra projects'}</span>
               <span className="font-semibold text-[#7BD5C2] tabular-nums" dir="ltr">
                 {extraProjects}
@@ -877,7 +877,7 @@ export function ProtoFirmCalculator({
           <div className="space-y-3">
             <Link
               href={ctaHref}
-              className="btn-mint rounded-[2px] w-full py-3.5 text-[13px] text-center block min-h-[48px]"
+              className="btn-mint rounded-[2px] w-full py-3.5 text-[16px] text-center block min-h-[48px]"
             >
               {isAr ? 'سجّل شركتك' : 'Register Your Firm'}
             </Link>
@@ -885,12 +885,12 @@ export function ProtoFirmCalculator({
               <button
                 type="button"
                 onClick={() => openGuide('firm')}
-                className="btn-outline-mint rounded-[2px] w-full py-3 text-[12.5px] min-h-[44px]"
+                className="btn-outline-mint rounded-[2px] w-full py-3 text-[15.5px] min-h-[44px]"
               >
                 {isAr ? 'احصل على المذكرة المفاهيمية' : 'Get the Concept Note'}
               </button>
             )}
-            <p className="text-[11px] text-[#8FB0A6] text-center">
+            <p className="text-[14.5px] text-[#8FB0A6] text-center">
               {isAr
                 ? 'نطاق استرشادي من نموذج المقارنة المرجعية لـ OptimIQ. ليس عرض سعر أو ضماناً.'
                 : "Illustrative range from OptimIQ's benchmark model. Not a quote or guarantee."}

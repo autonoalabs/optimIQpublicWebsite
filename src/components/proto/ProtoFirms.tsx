@@ -210,7 +210,7 @@ export function ProtoFirms() {
           <div className="space-y-3">
             <div className="flex items-center gap-3">
               <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+              <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'التحدي ← الحل' : 'Challenge → Resolution'}
               </span>
             </div>
@@ -230,14 +230,14 @@ export function ProtoFirms() {
                 transition={{ duration: 0.4, delay: i * 0.06, ease: EASE_EDITORIAL }}
                 className="py-6 grid md:grid-cols-12 gap-4 items-center"
               >
-                <div className="md:col-span-2 mono-label text-[10px] text-[#1E6C5D] font-semibold">
+                <div className="md:col-span-2 mono-label text-[14px] text-[#1E6C5D] font-semibold">
                   {tag}
                 </div>
-                <div className="md:col-span-4 text-[15px] text-[#64736E]">{stuck}</div>
+                <div className="md:col-span-4 text-[16.5px] text-[#64736E]">{stuck}</div>
                 <div className="hidden md:flex md:col-span-1 justify-center text-[#2E8C77]">
                   {isAr ? '←' : '→'}
                 </div>
-                <div className="md:col-span-5 text-[15px] font-semibold text-[#061A17]">{clear}</div>
+                <div className="md:col-span-5 text-[16.5px] font-semibold text-[#061A17]">{clear}</div>
               </motion.div>
             ))}
           </div>
@@ -250,14 +250,14 @@ export function ProtoFirms() {
           <EditorialReveal className="max-w-3xl space-y-3">
             <div className="flex items-center gap-3">
               <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+              <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'حاسبة الفرص الفائتة' : 'Missed Work Calculator'}
               </span>
             </div>
             <h2 className="serif-brand text-3xl sm:text-[2.7rem] leading-[1.08] font-normal text-[#061A17]">
               {isAr ? 'كم من العمل فات شركتك العام الماضي؟' : 'How Much Work Did Your Firm Miss Last Year?'}
             </h2>
-            <p className="text-[15px] text-[#47615A]">
+            <p className="text-[16.5px] text-[#47615A]">
               {isAr
                 ? 'أربعة أسئلة. تعرّف على ما يمكنك استعادته مع بقاء علامتك وعملائك لك.'
                 : 'Four questions. See what you could win back. Your brand, clients and way of working stay yours.'}
@@ -291,14 +291,14 @@ export function ProtoFirms() {
               ].map(([idx, h, p], i) => (
                 <div key={idx} className="space-y-3">
                   <span
-                    className={`inline-flex w-7 h-7 rounded-full items-center justify-center mono-label text-[10px] ${
+                    className={`inline-flex w-7 h-7 rounded-full items-center justify-center mono-label text-[14px] ${
                       i === 3 ? 'bg-[#7BD5C2] text-[#061A17] font-semibold' : 'bg-[#061A17] text-[#F5F7F5]'
                     }`}
                   >
                     {idx}
                   </span>
                   <div className="serif-brand text-xl text-[#061A17] font-normal">{h}</div>
-                  <p className="text-[13px] text-[#47615A]">{p}</p>
+                  <p className="text-[16px] text-[#47615A]">{p}</p>
                 </div>
               ))}
             </div>
@@ -306,7 +306,7 @@ export function ProtoFirms() {
           <button
             type="button"
             onClick={() => openFilm('Corporate Film 1 · Proven, Not Polished · 90 sec', '/prototype/film.mp4')}
-            className="btn-outline-teal rounded-[2px] px-6 py-3 text-[13px] min-h-[44px]"
+            className="btn-outline-teal rounded-[2px] px-6 py-3 text-[16px] min-h-[44px]"
           >
             {isAr ? '▶ شاهد النظرة العامة (90 ثانية)' : '▶ Watch the 90-second overview'}
           </button>
@@ -319,7 +319,7 @@ export function ProtoFirms() {
           <div className="lg:col-span-5 space-y-5">
             <div className="flex items-center gap-3">
               <span className="w-5 h-[2px] bg-[#7BD5C2] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#F4FBF9]">
+              <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#F4FBF9]">
                 {isAr ? 'حلقة النمو' : 'The Growth Loop'}
               </span>
             </div>
@@ -329,7 +329,7 @@ export function ProtoFirms() {
                 {isAr ? 'نمو متصاعد.' : 'More Growth.'}
               </em>
             </h2>
-            <p className="text-[15px] text-[#C6DCD5] leading-[1.72]">
+            <p className="text-[16.5px] text-[#C6DCD5] leading-[1.72]">
               {isAr
                 ? 'إيرادات أكبر. تنفيذ أدق. مكانة أقوى.'
                 : 'More revenue. Sharper delivery. A stronger position.'}
@@ -358,10 +358,10 @@ export function ProtoFirms() {
 
                 <div className="absolute top-1 inset-x-0 flex justify-center">
                   <div className="bg-[#0C2E2A] border border-[#7BD5C2]/40 px-4 py-2.5 text-center shadow-lg">
-                    <div className="text-[13px] font-semibold text-[#F5F7F5]">
+                    <div className="text-[16px] font-semibold text-[#F5F7F5]">
                       {isAr ? 'طلب أكبر' : 'More demand'}
                     </div>
-                    <div className="mono-label text-[9px] text-[#9EB9B0]">
+                    <div className="mono-label text-[13.5px] text-[#9EB9B0]">
                       {isAr ? 'مشاريع عملاء منتقاة' : 'Selected client mandates'}
                     </div>
                   </div>
@@ -374,18 +374,18 @@ export function ProtoFirms() {
 
               <div className="relative z-10 -mt-10 sm:-mt-12 w-full grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-10">
                 <div className="bg-[#0C2E2A] border border-[#7BD5C2]/40 px-4 py-3 text-center shadow-lg">
-                  <div className="text-[13px] font-semibold text-[#F5F7F5]">
+                  <div className="text-[16px] font-semibold text-[#F5F7F5]">
                     {isAr ? 'برامج أكبر' : 'Bigger programmes'}
                   </div>
-                  <div className="mono-label text-[9px] text-[#9EB9B0]">
+                  <div className="mono-label text-[13.5px] text-[#9EB9B0]">
                     {isAr ? 'مشاريع أكبر ومتعددة السنوات' : 'Larger, multi-year mandates'}
                   </div>
                 </div>
                 <div className="bg-[#0C2E2A] border border-[#7BD5C2]/40 px-4 py-3 text-center shadow-lg">
-                  <div className="text-[13px] font-semibold text-[#F5F7F5]">
+                  <div className="text-[16px] font-semibold text-[#F5F7F5]">
                     {isAr ? 'طاقة معتمدة' : 'Certified capacity'}
                   </div>
-                  <div className="mono-label text-[9px] text-[#9EB9B0]">
+                  <div className="mono-label text-[13.5px] text-[#9EB9B0]">
                     {isAr ? 'فريقك + خبراء OptimIQ' : "Your team + OptimIQ's bench"}
                   </div>
                 </div>
@@ -401,14 +401,14 @@ export function ProtoFirms() {
           <EditorialReveal className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
             <div className="flex items-center gap-3">
               <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+              <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'تسجيل الشركاء' : 'Firm Enquiry Form'}
               </span>
             </div>
             <h2 className="serif-brand text-3xl sm:text-[2.7rem] leading-[1.06] font-normal text-[#061A17]">
               {isAr ? 'سجّل شركتك.' : 'Register Your Firm.'}
             </h2>
-            <p className="text-[15px] text-[#47615A] leading-[1.72]">
+            <p className="text-[16.5px] text-[#47615A] leading-[1.72]">
               {isAr
                 ? 'دقيقة واحدة تقريباً. عملاء جدد، فريق إضافي، أو كلاهما.'
                 : 'About a minute. New clients, extra bench, or both.'}
@@ -430,7 +430,7 @@ export function ProtoFirms() {
 
             <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
               <div>
-                <label htmlFor="f-ffirm" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+                <label htmlFor="f-ffirm" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'اسم الشركة *' : 'Firm name *'}
                 </label>
                 <input
@@ -444,7 +444,7 @@ export function ProtoFirms() {
                 />
               </div>
               <div>
-                <label htmlFor="f-fname" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+                <label htmlFor="f-fname" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'اسمك والمسمى الوظيفي *' : 'Your name & title *'}
                 </label>
                 <input
@@ -461,7 +461,7 @@ export function ProtoFirms() {
 
             <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
               <div>
-                <label htmlFor="f-femail" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+                <label htmlFor="f-femail" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'البريد الإلكتروني *' : 'Email *'}
                 </label>
                 <input
@@ -475,7 +475,7 @@ export function ProtoFirms() {
                 />
               </div>
               <div>
-                <label htmlFor="f-fphone" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+                <label htmlFor="f-fphone" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'الهاتف / واتساب *' : 'Phone / WhatsApp *'}
                 </label>
                 <input
@@ -491,7 +491,7 @@ export function ProtoFirms() {
             </div>
 
             <fieldset className="space-y-2.5 border-0 p-0 m-0">
-              <legend className="block mono-label text-[10px] text-[#1E6C5D]">
+              <legend className="block mono-label text-[14px] text-[#1E6C5D]">
                 {isAr ? 'ما الذي تحتاجه؟ *' : 'What do you need? *'}
               </legend>
               <div className="flex flex-wrap gap-x-7 gap-y-2 border-b border-[#B8C8C2]">
@@ -500,7 +500,7 @@ export function ProtoFirms() {
                     key={n}
                     type="button"
                     onClick={() => setNeedType(n)}
-                    className={`pb-3 text-[13px] transition-colors border-b-2 -mb-px ${
+                    className={`pb-3 text-[16px] transition-colors border-b-2 -mb-px ${
                       needType === n
                         ? 'border-[#061A17] text-[#061A17] font-semibold'
                         : 'border-transparent text-[#47615A] hover:text-[#061A17]'
@@ -514,7 +514,7 @@ export function ProtoFirms() {
 
             <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
               <div>
-                <label htmlFor="f-farea" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+                <label htmlFor="f-farea" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'المجال الرئيسي' : 'Main area'}
                 </label>
                 <select
@@ -532,7 +532,7 @@ export function ProtoFirms() {
                 </select>
               </div>
               <div>
-                <label htmlFor="f-fsize" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+                <label htmlFor="f-fsize" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'حجم الشركة' : 'Firm size'}
                 </label>
                 <select
@@ -552,7 +552,7 @@ export function ProtoFirms() {
             </div>
 
             <div>
-              <label htmlFor="f-fmore" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+              <label htmlFor="f-fmore" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                 {isAr ? 'أي تفاصيل أخرى؟' : 'Anything else?'}
               </label>
               <textarea
@@ -566,7 +566,7 @@ export function ProtoFirms() {
             </div>
 
             <div className="space-y-2.5">
-              <label htmlFor="f-fest" className="flex items-start gap-3 cursor-pointer text-[14px] text-[#0C2E2A]">
+              <label htmlFor="f-fest" className="flex items-start gap-3 cursor-pointer text-[17.5px] text-[#0C2E2A]">
                 <input
                   id="f-fest"
                   type="checkbox"
@@ -581,14 +581,14 @@ export function ProtoFirms() {
                 </span>
               </label>
               {includeEstimate && (
-                <div className="border-s-2 border-[#1E6C5D] ps-3 py-1 text-[13px] text-[#0C2E2A]" dir="ltr">
+                <div className="border-s-2 border-[#1E6C5D] ps-3 py-1 text-[16px] text-[#0C2E2A]" dir="ltr">
                   {calcState.practitioners} practitioners · {calcState.lost} projects missed · {calcState.why} · typical {calcState.typicalLabel} · win-back: {calcState.range}
                 </div>
               )}
             </div>
 
             {errorMsg && (
-              <div role="alert" className="py-3 border-b border-red-400 text-red-900 text-xs font-semibold">
+              <div role="alert" className="py-3 border-b border-red-400 text-red-900 text-[14.5px] font-semibold">
                 {errorMsg}
               </div>
             )}
@@ -598,7 +598,7 @@ export function ProtoFirms() {
                 type="submit"
                 disabled={submitting}
                 aria-busy={submitting}
-                className="btn-deep-teal rounded-[2px] px-8 py-4 text-[13px] disabled:opacity-60 inline-flex items-center gap-2 min-h-[48px]"
+                className="btn-deep-teal rounded-[2px] px-8 py-4 text-[16px] disabled:opacity-60 inline-flex items-center gap-2 min-h-[48px]"
               >
                 {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
                 <span>
@@ -607,7 +607,7 @@ export function ProtoFirms() {
                     : isAr ? 'سجّل شركتك' : 'Register Your Firm'}
                 </span>
               </button>
-              <span className="text-[13px] text-[#47615A] flex flex-wrap items-center gap-2">
+              <span className="text-[16px] text-[#47615A] flex flex-wrap items-center gap-2">
                 <span>{isAr ? 'تفضل الحديث أولاً؟' : 'Prefer to talk first?'}</span>
                 <button
                   type="button"
@@ -667,7 +667,7 @@ export function ProtoFirms() {
             <h2 className="serif-brand text-2xl sm:text-3xl font-normal text-[#061A17]">
               {isAr ? 'اطّلع على نموذج الشراكة الكامل.' : 'See the Full Partnership Model.'}
             </h2>
-            <p className="text-[14.5px] text-[#47615A]">
+            <p className="text-[16px] text-[#47615A]">
               {isAr
                 ? 'المستويات، وآلية مشاركة الخبراء، وكيف نعمل معاً.'
                 : 'Levels, shared experts and how we work together.'}
@@ -676,7 +676,7 @@ export function ProtoFirms() {
           <button
             type="button"
             onClick={() => openGuide('firm')}
-            className="btn-deep-teal rounded-[2px] px-6 py-3 text-[13px] min-h-[48px]"
+            className="btn-deep-teal rounded-[2px] px-6 py-3 text-[16px] min-h-[48px]"
           >
             {isAr ? 'افتح دليل الشركات' : 'Download the Firm Guide'}
           </button>

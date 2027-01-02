@@ -133,7 +133,7 @@ export function ProtoContact() {
           <div className="space-y-5 max-w-3xl">
             <div className="flex items-center gap-3">
               <span className="w-5 h-[2px] bg-[#7BD5C2] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#F4FBF9]">
+              <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#F4FBF9]">
                 {isAr ? 'التواصل المباشر' : 'Direct Desk'}
               </span>
             </div>
@@ -141,13 +141,13 @@ export function ProtoContact() {
               {isAr ? 'لست متأكداً من أين تبدأ؟' : 'Not Sure Where to Start?'}{' '}
               <em className="italic text-[#9FE7D6]">{isAr ? 'ابدأ هنا.' : 'Start Here.'}</em>
             </h1>
-            <p className="text-[15px] sm:text-[16px] text-[#C6DCD5] leading-[1.72]">
+            <p className="text-[16.5px] sm:text-[18px] text-[#C6DCD5] leading-[1.72]">
               {isAr ? 'نرد خلال يوم عمل واحد.' : 'We reply within 1 business day.'}
             </p>
           </div>
 
           <div className="space-y-4 pt-6 border-t border-[#7BD5C2]/20">
-            <div className="mono-label text-[10px] text-[#9FE7D6]">
+            <div className="mono-label text-[14px] text-[#9FE7D6]">
               {isAr ? 'تواصل معنا بالطريقة التي تناسبك.' : 'Talk to Us Your Way.'}
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 divide-y sm:divide-y-0 lg:divide-x rtl:lg:divide-x-reverse divide-[#7BD5C2]/20">
@@ -160,7 +160,7 @@ export function ProtoContact() {
                 <div className="serif-brand text-xl text-[#F5F7F5] group-hover:text-[#7BD5C2] transition-colors">
                   {isAr ? 'مكالمة Zoom' : 'Zoom call'}
                 </div>
-                <p className="text-[13px] text-[#9EB9B0]">
+                <p className="text-[16px] text-[#9EB9B0]">
                   {isAr ? 'احجز 20 دقيقة مع الفريق المناسب.' : 'Book 20 minutes with the right desk.'}
                 </p>
               </button>
@@ -175,7 +175,7 @@ export function ProtoContact() {
                 <div className="serif-brand text-xl text-[#F5F7F5] group-hover:text-[#7BD5C2] transition-colors">
                   {isAr ? 'واتساب' : 'WhatsApp'}
                 </div>
-                <p className="text-[13px] text-[#9EB9B0]">
+                <p className="text-[16px] text-[#9EB9B0]">
                   {isAr ? 'رسالة سريعة مباشرة إلى فريقنا.' : 'Quick message directly to our desk.'}
                 </p>
               </a>
@@ -189,7 +189,7 @@ export function ProtoContact() {
                 <div className="serif-brand text-xl text-[#F5F7F5] group-hover:text-[#7BD5C2] transition-colors">
                   {isAr ? 'اسأل OptimIQ' : 'AI assistant'}
                 </div>
-                <p className="text-[13px] text-[#9EB9B0]">
+                <p className="text-[16px] text-[#9EB9B0]">
                   {isAr ? 'إجابات سريعة وتوجيه فوري.' : 'Instant routing and quick answers.'}
                 </p>
               </button>
@@ -202,7 +202,7 @@ export function ProtoContact() {
                 <div className="serif-brand text-xl text-[#F5F7F5] group-hover:text-[#7BD5C2] transition-colors">
                   {isAr ? 'رسالة' : 'Message'}
                 </div>
-                <p className="text-[13px] text-[#9EB9B0]">
+                <p className="text-[16px] text-[#9EB9B0]">
                   {isAr ? 'أرسل تفاصيلك وسنرد بالبريد أو الهاتف.' : 'Write to us and choose how we reply.'}
                 </p>
               </a>
@@ -236,7 +236,7 @@ export function ProtoContact() {
               href={tile.href}
               className={`group block pt-5 md:pt-0 space-y-2 ${i > 0 ? 'md:ps-8' : ''}`}
             >
-              <div className="mono-label text-[10px] text-[#1E6C5D]">{tile.label}</div>
+              <div className="mono-label text-[14px] text-[#1E6C5D]">{tile.label}</div>
               <div className="serif-brand text-2xl text-[#061A17] group-hover:text-[#1E6C5D] transition-colors">
                 {tile.cta}
               </div>
@@ -248,7 +248,7 @@ export function ProtoContact() {
       {/* What Happens Next */}
       <section className="py-12 surface-paper border-b border-[#C6D4CE]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="inline-flex items-center gap-2.5 text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+          <div className="inline-flex items-center gap-2.5 text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
             <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
             <span>{isAr ? 'ماذا يحدث بعد ذلك.' : 'What Happens Next.'}</span>
           </div>
@@ -277,12 +277,12 @@ export function ProtoContact() {
               ],
             ].map(([n, h, p]) => (
               <div key={n} className="flex items-start gap-4">
-                <span className="w-8 h-8 bg-[#061A17] text-[#7BD5C2] flex items-center justify-center mono-label text-[10px] flex-shrink-0">
+                <span className="w-8 h-8 bg-[#061A17] text-[#7BD5C2] flex items-center justify-center mono-label text-[14px] flex-shrink-0">
                   {n}
                 </span>
                 <div className="space-y-1">
-                  <div className="text-[15px] font-semibold text-[#061A17]">{h}</div>
-                  <p className="text-[13.5px] text-[#47615A]">{p}</p>
+                  <div className="text-[16.5px] font-semibold text-[#061A17]">{h}</div>
+                  <p className="text-[16.5px] text-[#47615A]">{p}</p>
                 </div>
               </div>
             ))}
@@ -295,7 +295,7 @@ export function ProtoContact() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-14 lg:gap-20 items-start">
           <form onSubmit={handleSubmit} className="lg:col-span-7 space-y-8" noValidate>
             <div className="pb-4 border-b border-[#9FB5AD] space-y-1">
-              <div className="mono-label text-[10px] text-[#1E6C5D]">
+              <div className="mono-label text-[14px] text-[#1E6C5D]">
                 {isAr ? 'مراسلة مباشرة' : 'Inquiry Form'}
               </div>
               <h2 className="serif-brand text-3xl font-normal text-[#061A17]">
@@ -317,7 +317,7 @@ export function ProtoContact() {
 
             <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
               <div>
-                <label htmlFor="ct-name" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+                <label htmlFor="ct-name" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'الاسم الكامل *' : 'Full name *'}
                 </label>
                 <input
@@ -332,7 +332,7 @@ export function ProtoContact() {
                 />
               </div>
               <div>
-                <label htmlFor="ct-email" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+                <label htmlFor="ct-email" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'البريد الإلكتروني *' : 'Email *'}
                 </label>
                 <input
@@ -350,7 +350,7 @@ export function ProtoContact() {
 
             <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
               <div>
-                <label htmlFor="ct-phone" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+                <label htmlFor="ct-phone" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'الهاتف / واتساب' : 'Phone / WhatsApp'}
                 </label>
                 <input
@@ -364,7 +364,7 @@ export function ProtoContact() {
                 />
               </div>
               <div>
-                <label htmlFor="ct-role" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+                <label htmlFor="ct-role" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                   {isAr ? 'أنا *' : 'I am a *'}
                 </label>
                 <select
@@ -382,7 +382,7 @@ export function ProtoContact() {
             </div>
 
             <div className="space-y-2.5">
-              <span className="block mono-label text-[10px] text-[#1E6C5D]">
+              <span className="block mono-label text-[14px] text-[#1E6C5D]">
                 {isAr ? 'أفضل طريقة للرد' : 'Best way to reply'}
               </span>
               <div className="flex flex-wrap gap-x-6 gap-y-2 border-b border-[#B8C8C2]" role="group">
@@ -391,7 +391,7 @@ export function ProtoContact() {
                     key={ch}
                     type="button"
                     onClick={() => setReplyPref(ch)}
-                    className={`pb-3 text-[13px] transition-colors border-b-2 -mb-px ${
+                    className={`pb-3 text-[16px] transition-colors border-b-2 -mb-px ${
                       replyPref === ch
                         ? 'border-[#061A17] text-[#061A17] font-semibold'
                         : 'border-transparent text-[#47615A] hover:text-[#061A17]'
@@ -404,7 +404,7 @@ export function ProtoContact() {
             </div>
 
             <div>
-              <label htmlFor="ct-msg" className="block text-[12.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
+              <label htmlFor="ct-msg" className="block text-[15.5px] font-semibold tracking-[-0.005em] text-[#0C2E2A] mb-1.5">
                 {isAr ? 'الرسالة *' : 'Message *'}
               </label>
               <textarea
@@ -419,7 +419,7 @@ export function ProtoContact() {
             </div>
 
             {error && (
-              <div role="alert" className="py-3 border-b border-red-400 text-red-900 text-xs font-semibold">
+              <div role="alert" className="py-3 border-b border-red-400 text-red-900 text-[14.5px] font-semibold">
                 {error}
               </div>
             )}
@@ -429,7 +429,7 @@ export function ProtoContact() {
                 type="submit"
                 disabled={submitting}
                 aria-busy={submitting}
-                className="btn-deep-teal rounded-[2px] px-8 py-4 text-[13px] disabled:opacity-60 inline-flex items-center gap-2 min-h-[48px]"
+                className="btn-deep-teal rounded-[2px] px-8 py-4 text-[16px] disabled:opacity-60 inline-flex items-center gap-2 min-h-[48px]"
               >
                 {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
                 <span>
@@ -438,7 +438,7 @@ export function ProtoContact() {
                     : isAr ? 'إرسال الرسالة' : 'Send Message'}
                 </span>
               </button>
-              <p className="text-[13px] text-[#47615A]">
+              <p className="text-[16px] text-[#47615A]">
                 {isAr
                   ? 'نستخدم بياناتك للرد عليك فقط. اطّلع على '
                   : 'We use your details only to reply to you. See our '}
@@ -453,7 +453,7 @@ export function ProtoContact() {
           {/* Open typographic directory */}
           <div className="lg:col-span-5 lg:ps-8 lg:border-s border-[#B8C8C2] space-y-10">
             <div className="space-y-2">
-              <div className="mono-label text-[10px] text-[#1E6C5D]">
+              <div className="mono-label text-[14px] text-[#1E6C5D]">
                 {isAr ? 'قنوات الاتصال المباشرة' : 'Direct Advisory Desks'}
               </div>
               <h3 className="serif-brand text-3xl font-normal text-[#061A17]">
@@ -461,9 +461,9 @@ export function ProtoContact() {
               </h3>
             </div>
 
-            <div className="divide-y divide-[#B8C8C2] border-t border-b border-[#B8C8C2] text-[14px]">
+            <div className="divide-y divide-[#B8C8C2] border-t border-b border-[#B8C8C2] text-[17.5px]">
               <div className="py-5 space-y-1.5">
-                <div className="mono-label text-[10px] text-[#1E6C5D]">
+                <div className="mono-label text-[14px] text-[#1E6C5D]">
                   {isAr ? 'العملاء والشراكات' : 'Clients & partnerships'}
                 </div>
                 <a
@@ -476,7 +476,7 @@ export function ProtoContact() {
               </div>
 
               <div className="py-5 space-y-1.5">
-                <div className="mono-label text-[10px] text-[#1E6C5D]">
+                <div className="mono-label text-[14px] text-[#1E6C5D]">
                   {isAr ? 'المستشارون والخبراء ومديرو المشاريع' : 'Consultants, advisors and PMs'}
                 </div>
                 <a
@@ -489,7 +489,7 @@ export function ProtoContact() {
               </div>
 
               <div className="py-5 space-y-1.5">
-                <div className="mono-label text-[10px] text-[#1E6C5D]">
+                <div className="mono-label text-[14px] text-[#1E6C5D]">
                   {isAr ? 'الهاتف وواتساب' : 'Phone and WhatsApp'}
                 </div>
                 <div className="flex flex-wrap items-center gap-4">
@@ -504,7 +504,7 @@ export function ProtoContact() {
                     href={SITE_CONFIG.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center min-h-[28px] text-[13px] font-semibold text-[#1E6C5D] underline underline-offset-4"
+                    className="inline-flex items-center min-h-[28px] text-[16px] font-semibold text-[#1E6C5D] underline underline-offset-4"
                   >
                     {isAr ? 'واتساب ←' : 'WhatsApp →'}
                   </a>
@@ -512,29 +512,29 @@ export function ProtoContact() {
               </div>
 
               <div className="py-5 space-y-1.5">
-                <div className="mono-label text-[10px] text-[#1E6C5D]">
+                <div className="mono-label text-[14px] text-[#1E6C5D]">
                   {isAr ? 'ساعات العمل' : 'Working hours'}
                 </div>
-                <div className="text-[14.5px] text-[#061A17] font-medium">
+                <div className="text-[16px] text-[#061A17] font-medium">
                   {isAr ? SITE_CONFIG.workingHoursAr : SITE_CONFIG.workingHoursEn}
                 </div>
               </div>
 
               <div className="py-5 space-y-3">
-                <div className="mono-label text-[10px] text-[#1E6C5D]">
+                <div className="mono-label text-[14px] text-[#1E6C5D]">
                   {isAr ? 'تفضّل الحديث مباشرة؟' : 'Prefer to talk?'}
                 </div>
                 <button
                   type="button"
                   onClick={openBooking}
-                  className="btn-deep-teal rounded-[2px] px-5 py-2.5 text-[12.5px] min-h-[44px]"
+                  className="btn-deep-teal rounded-[2px] px-5 py-2.5 text-[15.5px] min-h-[44px]"
                 >
                   {isAr ? 'احجز مكالمة لمدة 20 دقيقة' : 'Book a 20-minute call'}
                 </button>
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-3 mono-label text-[10px] text-[#061A17]">
+            <div className="flex flex-wrap gap-3 mono-label text-[14px] text-[#061A17]">
               <span>{isAr ? 'الهند' : 'India'}</span>
               <span className="text-[#2E8C77]">·</span>
               <span>{isAr ? 'الإمارات' : 'UAE'}</span>

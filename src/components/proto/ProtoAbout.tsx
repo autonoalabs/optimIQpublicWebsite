@@ -138,7 +138,7 @@ export function ProtoAbout() {
           <EditorialReveal className="lg:col-span-6 space-y-7">
             <div className="flex items-center gap-3">
               <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+              <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'قصتنا' : 'Our Story'}
               </span>
             </div>
@@ -146,7 +146,7 @@ export function ProtoAbout() {
               {isAr ? 'قصتنا.' : 'Our'}{' '}
               {!isAr && <em className="italic text-[#1E6C5D]">Story.</em>}
             </h2>
-            <div className="space-y-4 text-[15px] sm:text-[16px] text-[#47615A] leading-[1.78] max-w-lg">
+            <div className="space-y-4 text-[16.5px] sm:text-[18px] text-[#47615A] leading-[1.78] max-w-lg">
               <p>
                 {isAr
                   ? 'في الخليج وخارجه، لا تزال قرارات اختيار المستشارين تعتمد على سيرة ذاتية أو توصية أو اجتماع أول مريح.'
@@ -196,7 +196,7 @@ export function ProtoAbout() {
           <div className="space-y-3 max-w-3xl">
             <div className="flex items-center gap-3">
               <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+              <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'غايتنا' : 'Our Purpose'}
               </span>
             </div>
@@ -208,11 +208,11 @@ export function ProtoAbout() {
           <div className="grid md:grid-cols-3 gap-10 border-t border-[#B8C8C2] pt-10">
             {values.map((p) => (
               <div key={p.idx} className="space-y-2.5">
-                <span className="mono-label text-[10px] text-[#2E8C77]">{p.idx}</span>
+                <span className="mono-label text-[14px] text-[#2E8C77]">{p.idx}</span>
                 <h3 className="serif-brand text-2xl font-normal text-[#061A17]">
                   {isAr ? p.ar : p.en}
                 </h3>
-                <p className="text-[14px] text-[#47615A] leading-relaxed">
+                <p className="text-[17.5px] text-[#47615A] leading-relaxed">
                   {isAr ? p.subAr : p.subEn}
                 </p>
               </div>
@@ -227,14 +227,14 @@ export function ProtoAbout() {
           <EditorialReveal className="space-y-3 max-w-2xl">
             <div className="flex items-center gap-3">
               <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+              <span className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
                 {isAr ? 'القيادة' : 'Leadership'}
               </span>
             </div>
             <h2 className="serif-brand text-3xl sm:text-[2.7rem] font-normal text-[#061A17]">
               {isAr ? 'الفريق خلف OptimIQ.' : 'The People Behind OptimIQ.'}
             </h2>
-            <p className="text-[15px] text-[#47615A]">
+            <p className="text-[16.5px] text-[#47615A]">
               {isAr
                 ? 'أربعة أدوار قيادية متكاملة تقود المعايير والحوكمة وجودة التسليم.'
                 : 'Four complementary leadership groups overseeing standards, governance and delivery.'}
@@ -246,14 +246,14 @@ export function ProtoAbout() {
               <div key={item.code} className="space-y-3">
                 <div
                   aria-hidden="true"
-                  className="w-12 h-12 rounded-[2px] bg-[#061A17] text-[#7BD5C2] flex items-center justify-center mono-label text-[13px] font-semibold"
+                  className="w-12 h-12 rounded-[2px] bg-[#061A17] text-[#7BD5C2] flex items-center justify-center mono-label text-[16px] font-semibold"
                 >
                   {item.code}
                 </div>
                 <h3 className="serif-brand text-2xl font-normal text-[#061A17]">
                   {isAr ? item.roleAr : item.roleEn}
                 </h3>
-                <p className="text-[14px] text-[#47615A] leading-relaxed">
+                <p className="text-[17.5px] text-[#47615A] leading-relaxed">
                   {isAr ? item.descAr : item.descEn}
                 </p>
               </div>
@@ -270,12 +270,12 @@ export function ProtoAbout() {
               <NineArcRiseMark className="w-14 h-14 flex-shrink-0" />
               <div className="flex flex-col">
                 <BrandWordmark className="text-3xl sm:text-4xl leading-[1.08]" />
-                <BrandTagline isAr={isAr} className="text-[11px] sm:text-[12px] mt-1.5" />
+                <BrandTagline isAr={isAr} className="text-[14.5px] sm:text-[15px] mt-1.5" />
               </div>
             </div>
 
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-2.5 text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#F4FBF9]">
+              <div className="inline-flex items-center gap-2.5 text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#F4FBF9]">
                 <span className="w-5 h-[2px] bg-[#7BD5C2] flex-shrink-0" aria-hidden="true" />
                 <span>{isAr ? 'أين نعمل' : 'Where We Work'}</span>
               </div>
@@ -288,7 +288,7 @@ export function ProtoAbout() {
                 ].map((loc) => (
                   <span
                     key={loc.label}
-                    className={`inline-flex items-center gap-2.5 px-4 py-2.5 rounded-[2px] mono-label text-[11px] ${
+                    className={`inline-flex items-center gap-2.5 px-4 py-2.5 rounded-[2px] mono-label text-[14.5px] ${
                       loc.active
                         ? 'border border-[#7BD5C2]/40 bg-[#0C2E2A]/80 text-[#F5F7F5]'
                         : 'border border-dashed border-[#7BD5C2]/35 text-[#9FE7D6] opacity-75'
@@ -314,7 +314,7 @@ export function ProtoAbout() {
       {/* Three Doors */}
       <section id="about-doors" className="py-20 lg:py-24 surface-paper border-b border-[#C6D4CE] scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="inline-flex items-center gap-2.5 text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
+          <div className="inline-flex items-center gap-2.5 text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.015em] text-[#061A17]">
             <span className="w-5 h-[2px] bg-[#2E8C77] flex-shrink-0" aria-hidden="true" />
             <span>{isAr ? 'أين موقعك معنا؟' : 'Where Do You Fit?'}</span>
           </div>
@@ -343,12 +343,12 @@ export function ProtoAbout() {
               },
             ].map((door) => (
               <Link key={door.idx} href={door.href} className="group space-y-3 block">
-                <span className="mono-label text-[10px] text-[#2E8C77]">{door.idx}</span>
+                <span className="mono-label text-[14px] text-[#2E8C77]">{door.idx}</span>
                 <h3 className="serif-brand text-2xl sm:text-3xl font-normal text-[#061A17]">
                   {door.title}
                 </h3>
-                <p className="text-[14px] text-[#47615A]">{door.desc}</p>
-                <span className="inline-block text-[13px] font-semibold text-[#061A17] border-b border-[#9FB5AD] group-hover:border-[#061A17] group-hover:text-[#1E6C5D] pb-1 transition-colors">
+                <p className="text-[17.5px] text-[#47615A]">{door.desc}</p>
+                <span className="inline-block text-[16px] font-semibold text-[#061A17] border-b border-[#9FB5AD] group-hover:border-[#061A17] group-hover:text-[#1E6C5D] pb-1 transition-colors">
                   {door.cta}
                 </span>
               </Link>
